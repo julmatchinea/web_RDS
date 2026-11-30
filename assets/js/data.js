@@ -84,7 +84,7 @@ window.RDS = {
     { key: "damas", name: "Damas", icon: "heart", leaders: "Yajaira Burgos", photo: "assets/img/equipo/equipo-02.jpg", desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida." },
     { key: "caballeros", name: "Caballeros", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/equipo/equipo-01.jpg", desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad." },
     { key: "matrimonios", name: "Matrimonios", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas." },
-    { key: "evangelismo", name: "Evangelismo", icon: "megaphone", leaders: "Néstor & Haren Hernández", photo: "assets/img/equipo/equipo-06.jpg", desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo." },
+    { key: "evangelismo", name: "Evangelismo", icon: "megaphone", leaders: "Néstor & Karen Hernández", photo: "assets/img/equipo/equipo-06.jpg", desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo." },
     { key: "misiones", name: "Misiones", icon: "globe", leaders: "Daniel & Ileana Martínez", desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos." },
     { key: "servicio", name: "Servicio & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/equipo/equipo-07.jpg", desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia." },
     { key: "media", name: "Media & Creativo", icon: "camera", leaders: "Kaylee Concepción", desc: "Transmisiones, diseño, fotografía y redes para llevar el mensaje más lejos." },
