@@ -45,7 +45,8 @@ Luego abre http://localhost:8080
 
 - [ ] Revisar las descripciones de cada ministerio con sus líderes (son borradores).
 - [x] Foto actualizada de los Pastores Jimiro & Lucy Feliciano.
-- [ ] Fotos individuales del equipo pastoral y líderes (hoy se muestran iniciales).
+- [x] Fotos del staff pastoral y de 7 ministerios (`assets/img/equipo/`).
+- [ ] Fotos pendientes: Iglesia de Niños, Matrimonios, Misiones, Media & Creativo y Grisel Paz (Secretaria). Para agregar una, guarda la foto en `assets/img/equipo/` y añade `photo: "assets/img/equipo/archivo.jpg"` en `data.js`.
 - [ ] Confirmar horas y lugar de los eventos de diciembre (hoy dicen "Hora por confirmar").
 - [ ] Conectar los formularios a un servicio (Formspree, Tithe.ly, Planning Center…). Hoy abren el correo del visitante con el mensaje listo.
 - [ ] Confirmar texto de "Estacionamiento", idiomas y duración del servicio en Planifica tu visita.

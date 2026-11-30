@@ -29,6 +29,8 @@
     apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>',
     android: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2zm11 11 2.5 2.5-11.3 6.4 8.8-8.9zm3.8-3.6 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.8-2.8 2.8-2.2zM5.8 1.9l11.3 6.4-2.5 2.5-8.8-8.9z"/></svg>',
     kids: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M4 11l2 2M20 11l-2 2"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a5 5 0 0 0-4-4.9"/></svg>',
+    megaphone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>',
     youth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
@@ -353,8 +355,12 @@
   function renderMinistries() {
     $$("[data-ministries]").forEach(g => {
       const limit = +g.dataset.limit || D.ministries.length;
-      g.innerHTML = D.ministries.slice(0, limit).map((m, i) => `
-        <article class="min-card reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}" id="${m.key}">
+      // En vistas resumidas (Inicio) se muestran primero los que tienen foto
+      const list = g.dataset.limit ? [...D.ministries].sort((a, b) => !!b.photo - !!a.photo) : D.ministries;
+      g.innerHTML = list.slice(0, limit).map((m, i) => `
+        <article class="min-card has-photo reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}" id="${m.key}">
+          ${m.photo ? `<div class="min-photo"><img src="${m.photo}" alt="${m.leaders}" loading="lazy"></div>`
+                    : `<div class="min-photo placeholder" aria-hidden="true">${I[m.icon] || I.heart}<span>RDS</span></div>`}
           <div class="ico">${I[m.icon] || I.heart}</div>
           <h3>${m.name}</h3>
           <p>${m.desc}</p>
@@ -367,7 +373,11 @@
   }
   function renderTeam() {
     $$("[data-team]").forEach(g => {
-      g.innerHTML = D.staff.map(p => `
+      g.innerHTML = D.staff.map(p => p.photo ? `
+        <figure class="person-card reveal">
+          <div class="pc-photo"><img src="${p.photo}" alt="${p.name}" loading="lazy"></div>
+          <figcaption><h3>${p.name}</h3><p>${p.role}</p></figcaption>
+        </figure>` : `
         <div class="person reveal"><div class="avatar" aria-hidden="true">${initials(p.name)}</div>
         <div><h3>${p.name}</h3><p>${p.role}</p></div></div>`).join("");
     });

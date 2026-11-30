@@ -75,28 +75,31 @@ window.RDS = {
     { id: "QiqWzT8MlhY", title: "Mi Redentor", speaker: "Iglesia RDS", dur: "3:06:08", tags: ["Servicios"] }
   ],
 
-  /* Ministerios — descripciones en borrador: revisar con cada líder */
+  /* Ministerios — descripciones en borrador: revisar con cada líder.
+     photo: foto del líder (opcional). Fotos del equipo en assets/img/equipo/ */
   ministries: [
     { key: "ninos", name: "Iglesia de Niños", icon: "kids", leaders: "Rev. Martha Chinea", desc: "Un lugar seguro y divertido donde los niños conocen a Jesús con enseñanza a su nivel cada domingo." },
-    { key: "jovenes", name: "Jóvenes", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma." },
-    { key: "damas", name: "Damas", icon: "heart", leaders: "Yajaira Burgos", desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida." },
-    { key: "caballeros", name: "Caballeros", icon: "shield", leaders: "Roberto Santana", desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad." },
+    { key: "jovenes", name: "Jóvenes", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", photo: "assets/img/equipo/equipo-03.jpg", desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma." },
+    { key: "jovenes-adultos", name: "Jóvenes Adultos", icon: "users", leaders: "Jhoel & Joanna Patterson", photo: "assets/img/equipo/equipo-04.jpg", desc: "Comunidad para jóvenes adultos que buscan crecer en su fe, su propósito y sus relaciones." },
+    { key: "damas", name: "Damas", icon: "heart", leaders: "Yajaira Burgos", photo: "assets/img/equipo/equipo-02.jpg", desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida." },
+    { key: "caballeros", name: "Caballeros", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/equipo/equipo-01.jpg", desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad." },
     { key: "matrimonios", name: "Matrimonios", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas." },
-    { key: "misiones", name: "Misiones", icon: "globe", leaders: "Daniel & Ileana Martínez", desc: "Llevamos el evangelio a las naciones y servimos a nuestra ciudad con el amor de Cristo." },
-    { key: "servicio", name: "Servicio & ProTemplo", icon: "hands", leaders: "Joel & Lizmary Concepción", desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia." },
+    { key: "evangelismo", name: "Evangelismo", icon: "megaphone", leaders: "Néstor & Haren Hernández", photo: "assets/img/equipo/equipo-06.jpg", desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo." },
+    { key: "misiones", name: "Misiones", icon: "globe", leaders: "Daniel & Ileana Martínez", desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos." },
+    { key: "servicio", name: "Servicio & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/equipo/equipo-07.jpg", desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia." },
     { key: "media", name: "Media & Creativo", icon: "camera", leaders: "Kaylee Concepción", desc: "Transmisiones, diseño, fotografía y redes para llevar el mensaje más lejos." },
-    { key: "seguridad", name: "Seguridad", icon: "lock", leaders: "Alex Seda", desc: "Cuidamos a cada familia para que todos puedan adorar en un ambiente seguro." }
+    { key: "seguridad", name: "Seguridad", icon: "lock", leaders: "Alex Seda", photo: "assets/img/equipo/equipo-05.jpg", desc: "Cuidamos a cada familia para que todos puedan adorar en un ambiente seguro." }
   ],
 
   /* Liderazgo */
   seniorPastors: { name: "Dr. Rev. Jimiro & Lucy Feliciano", role: "Pastores Principales" },
   staff: [
-    { name: "Evang. José & Evelyn Zárate", role: "Staff Pastoral" },
-    { name: "Rev. Julio & Martha Chinea", role: "Staff Pastoral" },
-    { name: "Dr. Edwin & Lady Alberto", role: "Staff Pastoral" },
-    { name: "Rev. Fernando & María Costas", role: "Staff Pastoral" },
-    { name: "Rev. Martha Lovato", role: "Staff Pastoral" },
-    { name: "Grisel Paz", role: "Secretaria RDS" },
-    { name: "Gilbert Torres", role: "Tesorero" }
+    { name: "Evang. José & Evelyn Zárate", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-10.jpg" },
+    { name: "Rev. Julio & Martha Chinea", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-12.jpg" },
+    { name: "Dr. Edwin & Lady Alberto", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-09.jpg" },
+    { name: "Rev. Fernando & María Costas", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-11.jpg" },
+    { name: "Rev. Martha Lovato", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-08.jpg" },
+    { name: "Yuleimy García", role: "Tesorera", photo: "assets/img/equipo/equipo-13.jpg" },
+    { name: "Grisel Paz", role: "Secretaria RDS" }
   ]
 };
