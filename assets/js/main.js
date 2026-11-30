@@ -49,6 +49,7 @@
     return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
   }
   function fmtTime(hhmm) {
+    if (!hhmm) return "Hora por confirmar";
     const [h, m] = hhmm.split(":").map(Number);
     const ap = h >= 12 ? "pm" : "am";
     return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${ap}`;
@@ -387,25 +388,32 @@
       const dt = new Date(y, m - 1, dd);
       if (dt >= from && dt <= to) list.push({ ...e, date: dt, special: true });
     });
-    return list.sort((a, b) => a.date - b.date || a.time.localeCompare(b.time));
+    return list.sort((a, b) => a.date - b.date || (b.special - a.special) || (a.time || "99").localeCompare(b.time || "99"));
   }
+  const evTime = e => e.time ? fmtTime(e.time) : "Hora por confirmar";
+  const evLabel = e => (e.time ? fmtTime(e.time) + " " : "") + e.title;
   function renderUpcoming() {
     $$("[data-upcoming]").forEach(g => {
       const now = churchNow(); const start = new Date(now); start.setHours(0, 0, 0, 0);
       const end = new Date(start); end.setDate(end.getDate() + 21);
-      const evs = buildEvents(start, end).filter(e => {
-        const [h, m] = e.time.split(":").map(Number);
+      let evs = buildEvents(start, end).filter(e => {
+        const [h, m] = (e.time || "23:59").split(":").map(Number);
         const t = new Date(e.date); t.setHours(h, m); return t > now;
-      }).slice(0, +g.dataset.limit || 6);
+      });
+      // Primero los eventos especiales, luego los servicios semanales que quepan
+      const limit = +g.dataset.limit || 6;
+      const specials = evs.filter(e => e.special);
+      const regular = evs.filter(e => !e.special).slice(0, Math.max(2, limit - specials.length));
+      evs = [...specials, ...regular].sort((a, b) => a.date - b.date).slice(0, limit);
       const photos = ["f05", "f10", "f20", "f15", "f06", "f21"];
       g.innerHTML = evs.map((e, i) => `
         <a class="event-card" href="eventos.html">
           <div class="thumb"><img src="${e.img || `assets/img/fotos/${photos[i % photos.length]}.jpg`}" alt="" loading="lazy">
             <div class="date-chip"><small>${MON_SHORT[e.date.getMonth()]}</small><b>${e.date.getDate()}</b></div></div>
           <div class="body">
-            ${e.special ? '<span class="pill gold">Evento especial</span>' : '<span class="pill">Cada semana</span>'}
+            ${e.special ? `<span class="pill gold">${e.tag || "Evento especial"}</span>` : '<span class="pill">Cada semana</span>'}
             <h3>${e.title}</h3>
-            <div class="meta"><span>${cap(DAYS[e.date.getDay()])} · ${fmtTime(e.time)}</span><span>${e.place || "RDS Fort Myers"}</span></div>
+            <div class="meta"><span>${cap(DAYS[e.date.getDay()])} · ${evTime(e)}</span><span>${e.place || "RDS Fort Myers"}</span></div>
           </div>
         </a>`).join("");
     });
@@ -430,7 +438,7 @@
         const dayEvs = evs.filter(e => e.date.toDateString() === d.toDateString());
         html += `<div class="day${d.getMonth() !== m ? " out" : ""}${d.getTime() === today.getTime() ? " today" : ""}">
           <span class="num">${d.getDate()}</span>
-          ${dayEvs.map(e => `<span class="ev${e.special ? " special" : ""}" title="${e.title} · ${fmtTime(e.time)}">${fmtTime(e.time)} ${e.title}</span>`).join("")}
+          ${dayEvs.map(e => `<span class="ev${e.special ? " special" : ""}" title="${e.title} · ${evTime(e)}">${evLabel(e)}</span>`).join("")}
         </div>`;
       }
       host.innerHTML = html;
@@ -439,7 +447,7 @@
         agenda.innerHTML = monthEvs.map(e => `
           <div class="agenda-item">
             <div class="d"><small>${DAYS_SHORT[e.date.getDay()]}</small><b>${e.date.getDate()}</b><small>${MON_SHORT[e.date.getMonth()]}</small></div>
-            <div><h3>${e.title} ${e.special ? '<span class="pill gold">Especial</span>' : ""}</h3><p>${fmtTime(e.time)} · ${e.place || "Santuario principal"}${e.desc ? " — " + e.desc : ""}</p></div>
+            <div><h3>${e.title} ${e.special ? `<span class="pill gold">${e.tag || "Especial"}</span>` : ""}</h3><p>${evTime(e)} · ${e.place || "Santuario principal"}${e.desc ? " — " + e.desc : ""}</p></div>
             <a class="btn btn-outline" href="${icsHref(e)}" download="rds-evento.ics">+ Calendario</a>
           </div>`).join("") || "<p>No hay más eventos este mes.</p>";
       }
@@ -454,14 +462,50 @@
     draw();
   }
   function icsHref(e) {
-    const [h, mi] = e.time.split(":").map(Number);
-    const s = new Date(e.date); s.setHours(h, mi);
-    const en = new Date(s.getTime() + 90 * 60000);
-    const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
+    const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    const f = d => `${ymd(d)}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
+    let when;
+    if (e.time) {
+      const [h, mi] = e.time.split(":").map(Number);
+      const s = new Date(e.date); s.setHours(h, mi);
+      const en = new Date(s.getTime() + 90 * 60000);
+      when = [`DTSTART;TZID=${TZ}:${f(s)}`, `DTEND;TZID=${TZ}:${f(en)}`];
+    } else {
+      const next = new Date(e.date); next.setDate(next.getDate() + 1);
+      when = [`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(next)}`];
+    }
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RDS//ES", "BEGIN:VEVENT",
-      `DTSTART;TZID=${TZ}:${f(s)}`, `DTEND;TZID=${TZ}:${f(en)}`, `SUMMARY:${e.title} — Iglesia Rosa de Sarón`,
+      ...when, `SUMMARY:${e.title} — Iglesia Rosa de Sarón`,
       `LOCATION:${D.church.mapsQuery}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  }
+
+  /* ---------- Tema del mes ---------- */
+  function renderMonthTheme() {
+    const t = D.monthTheme;
+    if (!t) return;
+    const now = churchNow();
+    // Se muestra desde la última semana del mes anterior hasta el final del mes del tema
+    const start = new Date(t.year, t.month, 1); start.setDate(start.getDate() - 7);
+    const end = new Date(t.year, t.month + 1, 1);
+    const active = now >= start && now < end;
+    $$("[data-month-theme]").forEach(el => {
+      if (!active) { el.hidden = true; return; }
+      $$("[data-mt]", el).forEach(x => {
+        const k = x.dataset.mt;
+        if (k === "month") x.textContent = cap(MONTHS[t.month]);
+        else if (k === "flyer") { x.src = t.flyer; if (x.parentElement.dataset.lightbox !== undefined) x.parentElement.dataset.lightbox = t.flyer; }
+        else x.textContent = t[k];
+      });
+      const list = $("[data-mt-events]", el);
+      if (list) {
+        const evs = D.events.filter(e => { const [y, m] = e.date.split("-").map(Number); return y === t.year && m - 1 === t.month; });
+        list.innerHTML = evs.map(e => {
+          const d = new Date(...e.date.split("-").map((n, i) => i === 1 ? n - 1 : +n));
+          return `<li><span class="d">${d.getDate()}</span><span><b>${e.title}</b><small>${e.tag ? e.tag + " · " : ""}${cap(DAYS[d.getDay()])}</small></span></li>`;
+        }).join("");
+      }
+    });
   }
 
   /* ---------- Galería con lightbox ---------- */
@@ -524,6 +568,7 @@
   renderMinistries();
   renderTeam();
   renderUpcoming();
+  renderMonthTheme();
   initCalendar();
   initHeader();
   initLive();

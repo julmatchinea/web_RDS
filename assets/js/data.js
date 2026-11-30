@@ -9,11 +9,21 @@ window.RDS = {
     affiliation: "Asambleas de Dios",
     phone: "(239) 694-8777",
     phoneHref: "tel:+12396948777",
-    email: "rdscreativeteam@gmail.com",
+    email: "rds@rosadesaron.com",
+    emailHref: "mailto:rds@rosadesaron.com",
     address: "13235 Palm Beach Blvd",
     city: "Fort Myers, FL 33905",
     mapsQuery: "13235 Palm Beach Blvd, Fort Myers, FL 33905",
     theme2026: { title: "Dios tu Sanador", verse: "Yo soy Jehová tu sanador.", ref: "Éxodo 15:26" }
+  },
+
+  /* Tema del mes (aparece en Inicio y Eventos). month: 0 = enero … 11 = diciembre */
+  monthTheme: {
+    year: 2026, month: 11,
+    title: "Gozo",
+    verse: "Alégrense siempre en el Señor; otra vez digo: ¡Alégrense!",
+    ref: "Filipenses 4:4",
+    flyer: "assets/img/eventos-diciembre-2026.jpg"
   },
 
   links: {
@@ -34,9 +44,14 @@ window.RDS = {
     { day: 6, time: "06:00", dur: 90, name: "Ayuno & Oración", short: "Ayuno y oración", desc: "Comenzamos el fin de semana buscando el rostro de Dios.", live: false }
   ],
 
-  /* Eventos especiales: agrega aquí. date: "AAAA-MM-DD" */
+  /* Eventos especiales: agrega aquí. date: "AAAA-MM-DD" · time: "HH:MM" (déjalo "" si la hora no está confirmada) */
   events: [
-    // { date: "2026-12-24", time: "19:00", title: "Servicio de Nochebuena", place: "Santuario principal", img: "assets/img/fotos/f05.jpg", desc: "Celebra con nosotros el nacimiento de Jesús.", link: "contacto.html" },
+    { date: "2026-12-05", time: "", title: "Banquete Navideño", tag: "Evento seccional", place: "Por confirmar", img: "assets/img/fotos/f13.jpg", desc: "Banquete navideño del evento seccional." },
+    { date: "2026-12-12", time: "", title: "Taller de Capacitación con Pastor Chinea", tag: "Capacitación", place: "RDS Fort Myers", img: "assets/img/fotos/f12.jpg", desc: "Taller de capacitación con el Pastor Chinea." },
+    { date: "2026-12-13", time: "", title: "RDS Actividad Navideña", tag: "Children's Church", place: "RDS Fort Myers", img: "assets/img/fotos/f09.jpg", desc: "Actividad navideña de la Iglesia de Niños." },
+    { date: "2026-12-16", time: "", title: "RDS Nuestro Convivio Navideño", tag: "Toda la familia", place: "RDS Fort Myers", img: "assets/img/fotos/f17.jpg", desc: "Convivio navideño de la familia RDS." },
+    { date: "2026-12-18", time: "", title: "CAS Toy Drive · Preparaciones", tag: "Alcance comunitario", place: "RDS Fort Myers", img: "assets/img/fotos/f20.jpg", desc: "Preparación de los juguetes para la entrega." },
+    { date: "2026-12-19", time: "", title: "CAS Toy Drive · Entrega de juguetes", tag: "Alcance comunitario", place: "RDS Fort Myers", img: "assets/img/fotos/f11.jpg", desc: "Entrega de juguetes a las familias de la comunidad." }
   ],
 
   /* Mensajes recientes (YouTube) — el primero aparece destacado */

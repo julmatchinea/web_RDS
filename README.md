@@ -23,10 +23,11 @@ Sitio estático: **HTML + CSS + JavaScript**, sin dependencias ni proceso de com
 Casi todo el contenido vive en **`assets/js/data.js`**:
 
 - `services` — horarios semanales (se usan en el hero, el calendario, el contador y el indicador "En vivo").
-- `events` — eventos especiales. Agrega uno así:
+- `events` — eventos especiales. Agrega uno así (deja `time: ""` si la hora no está confirmada):
   ```js
-  { date: "2026-12-24", time: "19:00", title: "Servicio de Nochebuena", place: "Santuario principal", img: "assets/img/fotos/f05.jpg", desc: "…" }
+  { date: "2026-12-24", time: "19:00", title: "Servicio de Nochebuena", tag: "Navidad", place: "Santuario principal", img: "assets/img/fotos/f05.jpg", desc: "…" }
   ```
+- `monthTheme` — tema del mes (aparece como distintivo en Inicio y como sección en Eventos con el volante). Para cambiar de mes, actualiza `year`, `month` (0 = enero … 11 = diciembre), `title`, `verse`, `ref` y `flyer`.
 - `messages` — prédicas de YouTube (el primero aparece destacado en Inicio y Mensajes). Solo se necesita el ID del video (`youtube.com/watch?v=ESTE_ID`).
 - `ministries`, `seniorPastors`, `staff` — ministerios y liderazgo.
 - `links` — redes sociales, enlace de ofrendas, apps.
@@ -43,9 +44,11 @@ Luego abre http://localhost:8080
 ## Pendientes antes de publicar
 
 - [ ] Revisar las descripciones de cada ministerio con sus líderes (son borradores).
-- [ ] Fotos individuales de pastores y líderes (hoy se muestran iniciales).
+- [x] Foto actualizada de los Pastores Jimiro & Lucy Feliciano.
+- [ ] Fotos individuales del equipo pastoral y líderes (hoy se muestran iniciales).
+- [ ] Confirmar horas y lugar de los eventos de diciembre (hoy dicen "Hora por confirmar").
 - [ ] Conectar los formularios a un servicio (Formspree, Tithe.ly, Planning Center…). Hoy abren el correo del visitante con el mensaje listo.
 - [ ] Confirmar texto de "Estacionamiento", idiomas y duración del servicio en Planifica tu visita.
-- [ ] Agregar eventos especiales (Navidad, Año Nuevo, etc.) en `data.js`.
+- [x] Eventos de diciembre 2026 y tema del mes "Gozo".
 - [ ] Varias miniaturas de YouTube repiten la misma imagen ("Iglesia de Tiatira"); conviene subir miniaturas propias por mensaje.
 - [ ] Elegir hosting y apuntar el dominio `rosadesaron.com`.
