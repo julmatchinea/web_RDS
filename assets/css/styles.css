@@ -428,6 +428,20 @@ section { position: relative; }
 .min-photo.placeholder svg { width: 38%; height: 38%; stroke-width: 1.2; }
 .min-photo.placeholder span { position: absolute; right: 1rem; bottom: .7rem; font-family: var(--font-display); font-style: italic; color: rgba(255, 255, 255, .25); font-size: 1.1rem; }
 .min-card.has-photo .ico { margin-top: -2.4rem; position: relative; box-shadow: 0 0 0 4px #fff; }
+/* Millennium Christian Academy */
+.mca { overflow: hidden; }
+.mca-badge { position: relative; display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem); }
+.mca-badge::before {
+  content: ""; position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 177, 59, .32), rgba(29, 63, 158, .25) 45%, transparent 70%);
+}
+.mca-badge img { position: relative; width: min(100%, 420px); height: auto; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .5)); animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-10px); } }
+.mca-facts { list-style: none; padding: 0; margin: 1.6rem 0 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.mca-facts li { padding: 1rem; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+.mca-facts b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-300); line-height: 1.1; }
+.mca-facts span { font-size: .82rem; opacity: .75; }
+@media (max-width: 520px) { .mca-facts { grid-template-columns: 1fr; } }
 .lead-pastors { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .lead-pastors img { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; box-shadow: var(--shadow); }
 
