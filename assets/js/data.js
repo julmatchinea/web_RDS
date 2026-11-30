@@ -94,7 +94,7 @@ window.RDS = {
   /* Liderazgo */
   seniorPastors: { name: "Dr. Rev. Jimiro & Lucy Feliciano", role: "Pastores Principales" },
   staff: [
-    { name: "Evang. José & Evelyn Zárate", role: "Pastor Ejecutivo", photo: "assets/img/equipo/equipo-10.jpg" },
+    { name: "Pastores José & Evelyn Zárate", role: "Pastor Ejecutivo", photo: "assets/img/equipo/equipo-10.jpg" },
     { name: "Rev. Julio & Martha Chinea", role: "Pastor de Operaciones", photo: "assets/img/equipo/equipo-12.jpg" },
     { name: "Dr. Edwin & Lady Alberto", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-09.jpg" },
     { name: "Rev. Fernando & María Costas", role: "Staff Pastoral", photo: "assets/img/equipo/equipo-11.jpg" },
