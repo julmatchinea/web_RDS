@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto y oración · Iglesia Rosa de Sarón</title>
+  <meta name="description" content="Escríbenos, pide oración o conéctate con un ministerio de la Iglesia Rosa de Sarón.">
+  <link rel="icon" href="assets/img/logo-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="bg"><img src="assets/img/fotos/f21.jpg" alt=""></div>
+      <div class="container">
+        <span class="eyebrow light">Contacto</span>
+        <h1>Estamos aquí para ti</h1>
+        <p class="lead">Escríbenos, pide oración o dinos cómo quieres conectarte. Nos encantaría saber de ti.</p>
+      </div>
+    </section>
+
+    <section class="section on-sand" id="oracion">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Hablemos</span>
+          <h2>¿Cómo podemos ayudarte?</h2>
+          <ul class="info-list" style="margin-top:2rem">
+            <li><span class="ico" data-icon="phone"></span><div><b>Llámanos</b><a data-href="church.phoneHref" data-fill="church.phone"></a></div></li>
+            <li><span class="ico" data-icon="mail"></span><div><b>Escríbenos</b><a href="mailto:rdscreativeteam@gmail.com" data-fill="church.email"></a></div></li>
+            <li><span class="ico" data-icon="pin"></span><div><b>Visítanos</b><span data-fill="church.address"></span><br><span data-fill="church.city"></span></div></li>
+          </ul>
+          <div class="socials" style="margin-top:2rem;color:var(--navy-900)"></div>
+        </div>
+
+        <div class="form-card reveal reveal-d1">
+          <div class="seg" role="tablist" aria-label="Tipo de mensaje">
+            <button role="tab" aria-selected="true" aria-controls="f-contacto" id="tab-c">Mensaje</button>
+            <button role="tab" aria-selected="false" aria-controls="f-oracion" id="tab-o" tabindex="-1">Pedir oración</button>
+            <button role="tab" aria-selected="false" aria-controls="f-conectar" id="tab-x" tabindex="-1">Conectarme</button>
+          </div>
+
+          <form id="f-contacto" role="tabpanel" aria-labelledby="tab-c" data-mailto="Mensaje desde la web de RDS">
+            <div class="form-grid">
+              <div><label for="c-nombre">Nombre</label><input id="c-nombre" name="Nombre" required autocomplete="name"></div>
+              <div><label for="c-email">Correo electrónico</label><input id="c-email" name="Correo" type="email" required autocomplete="email"></div>
+              <div class="full"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="Mensaje" required></textarea></div>
+            </div>
+            <button class="btn btn-gold" type="submit" style="margin-top:1rem">Enviar mensaje</button>
+            <div class="form-success" role="status">¡Gracias por escribirnos! Te responderemos pronto.</div>
+          </form>
+
+          <form id="f-oracion" role="tabpanel" aria-labelledby="tab-o" data-mailto="Petición de oración" hidden>
+            <div class="form-grid">
+              <div><label for="o-nombre">Nombre</label><input id="o-nombre" name="Nombre" autocomplete="name"></div>
+              <div><label for="o-email">Correo (opcional)</label><input id="o-email" name="Correo" type="email" autocomplete="email"></div>
+              <div class="full"><label for="o-pet">¿Por qué podemos orar?</label><textarea id="o-pet" name="Petición" required></textarea></div>
+              <div class="full"><label class="check"><input type="checkbox" name="Confidencial" value="Sí"> Mantener mi petición confidencial (solo el equipo pastoral)</label></div>
+            </div>
+            <button class="btn btn-gold" type="submit" style="margin-top:1rem">Enviar petición</button>
+            <div class="form-success" role="status">Recibimos tu petición. Estaremos orando por ti.</div>
+          </form>
+
+          <form id="f-conectar" role="tabpanel" aria-labelledby="tab-x" data-mailto="Quiero conectarme en RDS" hidden>
+            <div class="form-grid">
+              <div><label for="x-nombre">Nombre</label><input id="x-nombre" name="Nombre" required autocomplete="name"></div>
+              <div><label for="x-tel">Teléfono</label><input id="x-tel" name="Teléfono" type="tel" autocomplete="tel"></div>
+              <div class="full"><label for="x-email">Correo electrónico</label><input id="x-email" name="Correo" type="email" required autocomplete="email"></div>
+              <div class="full"><label for="x-int">Me interesa</label>
+                <select id="x-int" name="Interés">
+                  <option>Conocer más de la iglesia</option><option>Bautizarme</option><option>Servir en un ministerio</option>
+                  <option>Jóvenes</option><option>Damas</option><option>Caballeros</option><option>Matrimonios</option><option>Iglesia de Niños</option><option>Misiones</option>
+                </select></div>
+            </div>
+            <button class="btn btn-gold" type="submit" style="margin-top:1rem">Quiero conectarme</button>
+            <div class="form-success" role="status">¡Genial! Un líder se pondrá en contacto contigo.</div>
+          </form>
+          <p class="form-note">Al enviar se abrirá tu correo con la información lista para mandar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="map reveal" style="aspect-ratio:21/9">
+          <iframe title="Mapa de Iglesia Rosa de Sarón" loading="lazy" src="https://www.google.com/maps?q=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

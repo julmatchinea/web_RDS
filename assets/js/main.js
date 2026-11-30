@@ -1,0 +1,535 @@
+/* =========================================================
+   RDS — comportamiento del sitio
+   ========================================================= */
+(function () {
+  const D = window.RDS;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const TZ = "America/New_York";
+  const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const DAYS_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MON_SHORT = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+  /* ---------- Íconos ---------- */
+  const I = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 22h8M10 9.5v5l4-2.5z"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>',
+    phoneApp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+    church: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M10 4h4M6 22V11l6-4 6 4v11M3 22h18M10 22v-4a2 2 0 0 1 4 0v4"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>',
+    android: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2zm11 11 2.5 2.5-11.3 6.4 8.8-8.9zm3.8-3.6 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.8-2.8 2.8-2.2zM5.8 1.9l11.3 6.4-2.5 2.5-8.8-8.9z"/></svg>',
+    kids: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M4 11l2 2M20 11l-2 2"/></svg>',
+    youth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    rings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="m10 4 2-2 2 2"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    hands: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3.5L2.5 15a2 2 0 0 1 3.4-2L7 14"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    arrowL: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',
+    arrowR: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>'
+  };
+  window.RDS_ICONS = I;
+
+  /* ---------- Hora local de la iglesia (Fort Myers) ---------- */
+  function churchNow() {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).reduce((a, x) => (a[x.type] = x.value, a), {});
+    return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  }
+  function fmtTime(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    const ap = h >= 12 ? "pm" : "am";
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${ap}`;
+  }
+  function occurrence(s, base) {
+    const [h, m] = s.time.split(":").map(Number);
+    const d = new Date(base);
+    d.setDate(d.getDate() + ((s.day - d.getDay() + 7) % 7));
+    d.setHours(h, m, 0, 0);
+    return d;
+  }
+  function serviceStatus() {
+    const now = churchNow();
+    let liveNow = null, next = null;
+    D.services.forEach(s => {
+      for (const offset of [-7, 0, 7]) {
+        const base = new Date(now); base.setDate(base.getDate() + offset);
+        const start = occurrence(s, base);
+        const end = new Date(start.getTime() + s.dur * 60000);
+        if (now >= start && now < end) liveNow = { s, start, end };
+        if (start > now && (!next || start < next.start)) next = { s, start };
+      }
+    });
+    return { now, liveNow, next };
+  }
+
+  /* ---------- Header y footer compartidos ---------- */
+  const NAV = [
+    ["index.html", "Inicio"],
+    ["visita.html", "Planifica tu visita"],
+    ["nosotros.html", "Nosotros"],
+    ["ministerios.html", "Ministerios"],
+    ["mensajes.html", "Mensajes"],
+    ["eventos.html", "Eventos"],
+    ["contacto.html", "Contacto"]
+  ];
+  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+  function renderHeader() {
+    const host = $("#site-header");
+    if (!host) return;
+    const solid = host.dataset.solid === "true" ? " always-solid" : "";
+    const links = NAV.map(([h, t]) => `<a href="${h}"${h === page ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+    host.outerHTML = `
+      <a class="skip-link" href="#main">Saltar al contenido</a>
+      <header class="site-header${solid}" id="top">
+        <div class="bar">
+          <a class="brand" href="index.html" aria-label="Iglesia Rosa de Sarón — inicio">
+            <img src="assets/img/logo-rds.png" alt="" width="94" height="46">
+            <span class="brand-text"><strong>Rosa de Sarón</strong><span>Fort Myers · FL</span></span>
+          </a>
+          <nav class="main-nav" aria-label="Principal">${links}</nav>
+          <div class="header-actions">
+            <a class="live-pill" href="mensajes.html#en-vivo" data-live-pill><span class="dot"></span><span data-live-text>En línea</span></a>
+            <a class="btn btn-gold" href="ofrendar.html">Ofrendar</a>
+            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+          </div>
+        </div>
+      </header>
+      <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav aria-label="Menú móvil">${links}<a href="ofrendar.html">Ofrendar</a></nav>
+        <div class="meta">
+          <p>${D.church.address}<br>${D.church.city}</p>
+          <p><a href="${D.church.phoneHref}">${D.church.phone}</a></p>
+          <div class="socials">${socials()}</div>
+        </div>
+      </div>`;
+  }
+  function socials() {
+    return `<a href="${D.links.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${I.yt}</a>
+      <a href="${D.links.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${I.fb}</a>
+      <a href="${D.links.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>`;
+  }
+  function renderFooter() {
+    const host = $("#site-footer");
+    if (!host) return;
+    const sv = D.services.map(s => `<li><strong>${cap(DAYS[s.day])} ${fmtTime(s.time)}</strong><br><span>${s.name}</span></li>`).join("");
+    host.outerHTML = `
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <img src="assets/img/logo-rds.png" alt="RDS — Iglesia Rosa de Sarón" width="143" height="70">
+              <p>${D.church.tagline}. Existimos para anunciar las buenas nuevas de salvación de nuestro Señor Jesucristo y hacer discípulos a todas las naciones.</p>
+              <div class="socials">${socials()}</div>
+            </div>
+            <div>
+              <h4>Horarios</h4>
+              <ul>${sv}</ul>
+            </div>
+            <div>
+              <h4>Explora</h4>
+              <ul>${NAV.slice(1).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="ofrendar.html">Ofrendar</a></li></ul>
+            </div>
+            <div>
+              <h4>Visítanos</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.church.mapsQuery)}" target="_blank" rel="noopener">${D.church.address}<br>${D.church.city}</a></li>
+                <li><a href="${D.church.phoneHref}">${D.church.phone}</a></li>
+                <li><a href="mailto:${D.church.email}">${D.church.email}</a></li>
+              </ul>
+              <h4 style="margin-top:1.6rem">Recibe noticias</h4>
+              <form class="newsletter" data-mailto="Quiero recibir noticias de RDS">
+                <label class="sr-only" for="nl-email">Correo electrónico</label>
+                <input id="nl-email" type="email" name="email" placeholder="tu@correo.com" required>
+                <button class="btn btn-gold" type="submit">Suscribirme</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© ${new Date().getFullYear()} Iglesia Rosa de Sarón · ${D.church.affiliation}</span>
+            <span>Hecho con ♥ por RDS Creative Team</span>
+          </div>
+        </div>
+      </footer>
+      <div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+        <button class="close" aria-label="Cerrar">✕</button>
+        <button class="prev" aria-label="Anterior">${I.arrowL}</button>
+        <img alt="">
+        <button class="next" aria-label="Siguiente">${I.arrowR}</button>
+      </div>`;
+  }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- Menú móvil y header al hacer scroll ---------- */
+  function initHeader() {
+    const header = $(".site-header");
+    const toggle = $(".menu-toggle");
+    const menu = $("#mobile-menu");
+    const onScroll = () => header && header.classList.toggle("solid", window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (toggle) toggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      menu.setAttribute("aria-hidden", !open);
+    });
+    $$("#mobile-menu a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("menu-open"); });
+  }
+
+  /* ---------- En vivo / próximo servicio ---------- */
+  function initLive() {
+    const update = () => {
+      const { now, liveNow, next } = serviceStatus();
+      const live = liveNow && liveNow.s.live;
+      $$("[data-live-pill]").forEach(p => p.classList.toggle("is-live", !!live));
+      $$("[data-live-text]").forEach(t => t.textContent = live ? "En vivo ahora" : "En línea");
+      $$("[data-countdown]").forEach(el => {
+        if (liveNow) {
+          el.innerHTML = `<b>¡Estamos reunidos ahora!</b> ${liveNow.s.name}${liveNow.s.live ? ` · <a href="mensajes.html#en-vivo" style="color:inherit">Míralo en vivo</a>` : ""}`;
+          return;
+        }
+        if (!next) return;
+        let diff = Math.max(0, next.start - now) / 1000;
+        const d = Math.floor(diff / 86400); diff -= d * 86400;
+        const h = Math.floor(diff / 3600); diff -= h * 3600;
+        const m = Math.floor(diff / 60); const s = Math.floor(diff - m * 60);
+        const parts = (d ? `${d}d ` : "") + `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+        el.innerHTML = `Próximo: <strong>${next.s.name}</strong> · ${cap(DAYS[next.start.getDay()])} ${fmtTime(next.s.time)}<br>Comienza en <b>${parts}</b>`;
+      });
+    };
+    update();
+    setInterval(update, 1000);
+  }
+
+  /* ---------- Listas de servicios ---------- */
+  function renderServiceLists() {
+    $$("[data-services]").forEach(ul => {
+      ul.innerHTML = [...D.services].sort((a, b) => a.day - b.day)
+        .map(s => `<li><strong>${cap(DAYS[s.day])}</strong><span>${fmtTime(s.time)} · ${s.short}</span></li>`).join("");
+    });
+  }
+
+  /* ---------- Animación al aparecer ---------- */
+  function initReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(e => io.observe(e));
+  }
+
+  /* ---------- Carruseles ---------- */
+  function initRails() {
+    $$("[data-rail-prev],[data-rail-next]").forEach(btn => {
+      const rail = $(btn.dataset.railPrev || btn.dataset.railNext);
+      btn.addEventListener("click", () => {
+        const card = rail.firstElementChild;
+        const step = card ? card.getBoundingClientRect().width + 20 : 300;
+        rail.scrollBy({ left: btn.hasAttribute("data-rail-next") ? step : -step, behavior: "smooth" });
+      });
+    });
+  }
+
+  /* ---------- Pestañas (próximo paso, formularios) ---------- */
+  function initTabs() {
+    $$("[role=tablist]").forEach(list => {
+      const tabs = $$("[role=tab]", list);
+      const select = t => {
+        tabs.forEach(x => {
+          const on = x === t;
+          x.setAttribute("aria-selected", on);
+          x.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(x.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => select(t));
+        t.addEventListener("keydown", e => {
+          const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (dir) { e.preventDefault(); const n = tabs[(i + dir + tabs.length) % tabs.length]; n.focus(); select(n); }
+        });
+      });
+    });
+  }
+
+  /* ---------- Video ligero (carga YouTube al hacer clic) ---------- */
+  function videoHTML(id, title, opts = {}) {
+    const src = opts.live
+      ? `https://www.youtube.com/embed/live_stream?channel=${D.links.youtubeChannelId}&autoplay=1`
+      : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    const poster = opts.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    return `<div class="video" data-src="${src}">
+      <img class="poster" src="${poster}" alt="" loading="lazy">
+      <button class="play" aria-label="Reproducir: ${title.replace(/"/g, "&quot;")}"><span>${I.play}</span></button>
+    </div>`;
+  }
+  function initVideos(root = document) {
+    $$(".video[data-src]", root).forEach(v => {
+      const b = $("button.play", v);
+      if (!b || b.dataset.bound) return;
+      b.dataset.bound = "1";
+      b.addEventListener("click", () => {
+        v.innerHTML = `<iframe src="${v.dataset.src}" title="Video de Iglesia Rosa de Sarón" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      });
+    });
+  }
+
+  /* ---------- Mensajes ---------- */
+  function msgCard(m) {
+    return `<button class="msg-card reveal" data-play="${m.id}" data-title="${m.title.replace(/"/g, "&quot;")}">
+      <div class="thumb"><img src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="" loading="lazy"><span class="dur">${m.dur}</span></div>
+      <h3>${m.title}</h3>
+      <span class="meta">${m.speaker} · ${m.tags.join(" · ")}</span>
+    </button>`;
+  }
+  function renderMessages() {
+    const feat = $("[data-msg-feature]");
+    if (feat) {
+      const m = D.messages[0];
+      feat.innerHTML = videoHTML(m.id, m.title);
+      const t = $("[data-msg-feature-title]"); if (t) t.textContent = m.title;
+      const s = $("[data-msg-feature-speaker]"); if (s) s.textContent = `${m.speaker} · ${m.dur}`;
+    }
+    $$("[data-msg-list]").forEach(list => {
+      const limit = +list.dataset.limit || D.messages.length;
+      const start = +list.dataset.start || 0;
+      const draw = tag => {
+        const items = D.messages.slice(start).filter(m => !tag || tag === "Todos" || m.tags.includes(tag)).slice(0, limit);
+        list.innerHTML = items.map(msgCard).join("") || `<p>No hay mensajes en esta categoría todavía.</p>`;
+        $$(".reveal", list).forEach(e => e.classList.add("in"));
+        bindMsgClicks(list);
+      };
+      draw();
+      const filters = $(list.dataset.filters || "#none");
+      if (filters) {
+        const tags = ["Todos", ...new Set(D.messages.flatMap(m => m.tags))];
+        filters.innerHTML = tags.map((t, i) => `<button type="button" aria-pressed="${i === 0}">${t}</button>`).join("");
+        $$("button", filters).forEach(b => b.addEventListener("click", () => {
+          $$("button", filters).forEach(x => x.setAttribute("aria-pressed", x === b));
+          draw(b.textContent);
+        }));
+      }
+    });
+    const live = $("[data-live-embed]");
+    if (live) { live.innerHTML = videoHTML("live", "Transmisión en vivo", { live: true, poster: live.dataset.poster }); }
+    initVideos();
+  }
+  function bindMsgClicks(root) {
+    $$("[data-play]", root).forEach(b => b.addEventListener("click", () => {
+      const player = $("[data-msg-feature]");
+      if (player) {
+        player.innerHTML = videoHTML(b.dataset.play, b.dataset.title);
+        initVideos(player);
+        $("button.play", player).click();
+        const t = $("[data-msg-feature-title]"); if (t) t.textContent = b.dataset.title;
+        const m = D.messages.find(x => x.id === b.dataset.play);
+        const s = $("[data-msg-feature-speaker]"); if (s && m) s.textContent = `${m.speaker} · ${m.dur}`;
+        player.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        window.open(`https://www.youtube.com/watch?v=${b.dataset.play}`, "_blank", "noopener");
+      }
+    }));
+  }
+
+  /* ---------- Ministerios y liderazgo ---------- */
+  function renderMinistries() {
+    $$("[data-ministries]").forEach(g => {
+      const limit = +g.dataset.limit || D.ministries.length;
+      g.innerHTML = D.ministries.slice(0, limit).map((m, i) => `
+        <article class="min-card reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}" id="${m.key}">
+          <div class="ico">${I[m.icon] || I.heart}</div>
+          <h3>${m.name}</h3>
+          <p>${m.desc}</p>
+          <div class="leaders">${m.leaders}</div>
+        </article>`).join("");
+    });
+  }
+  function initials(name) {
+    return name.replace(/(Dr\.|Rev\.|Evang\.|Pastores)/g, "").trim().split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join("");
+  }
+  function renderTeam() {
+    $$("[data-team]").forEach(g => {
+      g.innerHTML = D.staff.map(p => `
+        <div class="person reveal"><div class="avatar" aria-hidden="true">${initials(p.name)}</div>
+        <div><h3>${p.name}</h3><p>${p.role}</p></div></div>`).join("");
+    });
+  }
+
+  /* ---------- Eventos: servicios recurrentes + especiales ---------- */
+  function buildEvents(from, to) {
+    const list = [];
+    const d = new Date(from); d.setHours(0, 0, 0, 0);
+    while (d <= to) {
+      D.services.forEach(s => {
+        if (d.getDay() === s.day) list.push({ date: new Date(d), time: s.time, title: s.name, desc: s.desc, place: "Santuario principal", special: false });
+      });
+      d.setDate(d.getDate() + 1);
+    }
+    D.events.forEach(e => {
+      const [y, m, dd] = e.date.split("-").map(Number);
+      const dt = new Date(y, m - 1, dd);
+      if (dt >= from && dt <= to) list.push({ ...e, date: dt, special: true });
+    });
+    return list.sort((a, b) => a.date - b.date || a.time.localeCompare(b.time));
+  }
+  function renderUpcoming() {
+    $$("[data-upcoming]").forEach(g => {
+      const now = churchNow(); const start = new Date(now); start.setHours(0, 0, 0, 0);
+      const end = new Date(start); end.setDate(end.getDate() + 21);
+      const evs = buildEvents(start, end).filter(e => {
+        const [h, m] = e.time.split(":").map(Number);
+        const t = new Date(e.date); t.setHours(h, m); return t > now;
+      }).slice(0, +g.dataset.limit || 6);
+      const photos = ["f05", "f10", "f20", "f15", "f06", "f21"];
+      g.innerHTML = evs.map((e, i) => `
+        <a class="event-card" href="eventos.html">
+          <div class="thumb"><img src="${e.img || `assets/img/fotos/${photos[i % photos.length]}.jpg`}" alt="" loading="lazy">
+            <div class="date-chip"><small>${MON_SHORT[e.date.getMonth()]}</small><b>${e.date.getDate()}</b></div></div>
+          <div class="body">
+            ${e.special ? '<span class="pill gold">Evento especial</span>' : '<span class="pill">Cada semana</span>'}
+            <h3>${e.title}</h3>
+            <div class="meta"><span>${cap(DAYS[e.date.getDay()])} · ${fmtTime(e.time)}</span><span>${e.place || "RDS Fort Myers"}</span></div>
+          </div>
+        </a>`).join("");
+    });
+  }
+  function initCalendar() {
+    const host = $("[data-calendar]");
+    if (!host) return;
+    const title = $("[data-cal-title]");
+    const agenda = $("[data-agenda]");
+    let view = churchNow(); view = new Date(view.getFullYear(), view.getMonth(), 1);
+    const today = churchNow(); today.setHours(0, 0, 0, 0);
+    const draw = () => {
+      const y = view.getFullYear(), m = view.getMonth();
+      title.textContent = `${MONTHS[m]} ${y}`;
+      const first = new Date(y, m, 1);
+      const gridStart = new Date(first); gridStart.setDate(1 - first.getDay());
+      const gridEnd = new Date(gridStart); gridEnd.setDate(gridStart.getDate() + 41);
+      const evs = buildEvents(gridStart, gridEnd);
+      let html = DAYS_SHORT.map(d => `<div class="dow">${d}</div>`).join("");
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(gridStart); d.setDate(gridStart.getDate() + i);
+        const dayEvs = evs.filter(e => e.date.toDateString() === d.toDateString());
+        html += `<div class="day${d.getMonth() !== m ? " out" : ""}${d.getTime() === today.getTime() ? " today" : ""}">
+          <span class="num">${d.getDate()}</span>
+          ${dayEvs.map(e => `<span class="ev${e.special ? " special" : ""}" title="${e.title} · ${fmtTime(e.time)}">${fmtTime(e.time)} ${e.title}</span>`).join("")}
+        </div>`;
+      }
+      host.innerHTML = html;
+      if (agenda) {
+        const monthEvs = evs.filter(e => e.date.getMonth() === m && e.date >= today);
+        agenda.innerHTML = monthEvs.map(e => `
+          <div class="agenda-item">
+            <div class="d"><small>${DAYS_SHORT[e.date.getDay()]}</small><b>${e.date.getDate()}</b><small>${MON_SHORT[e.date.getMonth()]}</small></div>
+            <div><h3>${e.title} ${e.special ? '<span class="pill gold">Especial</span>' : ""}</h3><p>${fmtTime(e.time)} · ${e.place || "Santuario principal"}${e.desc ? " — " + e.desc : ""}</p></div>
+            <a class="btn btn-outline" href="${icsHref(e)}" download="rds-evento.ics">+ Calendario</a>
+          </div>`).join("") || "<p>No hay más eventos este mes.</p>";
+      }
+    };
+    $("[data-cal-prev]").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); draw(); });
+    $("[data-cal-next]").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); draw(); });
+    $$("[data-view]").forEach(b => b.addEventListener("click", () => {
+      $$("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("[data-cal-wrap]").hidden = b.dataset.view !== "mes";
+      $("[data-agenda-wrap]").hidden = b.dataset.view !== "lista";
+    }));
+    draw();
+  }
+  function icsHref(e) {
+    const [h, mi] = e.time.split(":").map(Number);
+    const s = new Date(e.date); s.setHours(h, mi);
+    const en = new Date(s.getTime() + 90 * 60000);
+    const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RDS//ES", "BEGIN:VEVENT",
+      `DTSTART;TZID=${TZ}:${f(s)}`, `DTEND;TZID=${TZ}:${f(en)}`, `SUMMARY:${e.title} — Iglesia Rosa de Sarón`,
+      `LOCATION:${D.church.mapsQuery}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  }
+
+  /* ---------- Galería con lightbox ---------- */
+  function initLightbox() {
+    const lb = $(".lightbox");
+    const items = $$("[data-lightbox]");
+    if (!lb || !items.length) return;
+    const img = $("img", lb);
+    let idx = 0;
+    const show = i => { idx = (i + items.length) % items.length; img.src = items[idx].dataset.lightbox; lb.classList.add("open"); };
+    items.forEach((b, i) => b.addEventListener("click", () => show(i)));
+    $(".close", lb).addEventListener("click", () => lb.classList.remove("open"));
+    $(".prev", lb).addEventListener("click", () => show(idx - 1));
+    $(".next", lb).addEventListener("click", () => show(idx + 1));
+    lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowRight") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+  }
+
+  /* ---------- Formularios (sin servidor: abren el correo) ----------
+     Para recibirlos automáticamente, conecta un servicio como Formspree
+     o Tithe.ly/Planning Center y cambia el atributo action del <form>. */
+  function initForms() {
+    $$("form[data-mailto]").forEach(f => f.addEventListener("submit", e => {
+      if (f.getAttribute("action")) return; // usa el servicio conectado
+      e.preventDefault();
+      const fd = new FormData(f);
+      const body = [...fd.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
+      location.href = `mailto:${D.church.email}?subject=${encodeURIComponent(f.dataset.mailto)}&body=${encodeURIComponent(body)}`;
+      const ok = $(".form-success", f);
+      if (ok) ok.classList.add("show");
+      f.reset();
+    }));
+  }
+
+  /* ---------- Rellenar datos de contacto ---------- */
+  function fillData() {
+    $$("[data-fill]").forEach(el => {
+      const v = el.dataset.fill.split(".").reduce((o, k) => o && o[k], D);
+      if (v != null) el.textContent = v;
+    });
+    $$("[data-href]").forEach(el => {
+      const v = el.dataset.href.split(".").reduce((o, k) => o && o[k], D);
+      if (v) el.href = v;
+    });
+    $$("[data-icon]").forEach(el => el.innerHTML = I[el.dataset.icon] || "");
+    $$(".socials:empty").forEach(el => el.innerHTML = socials());
+  }
+
+  /* ---------- Inicio ---------- */
+  renderHeader();
+  renderFooter();
+  fillData();
+  renderServiceLists();
+  renderMessages();
+  renderMinistries();
+  renderTeam();
+  renderUpcoming();
+  initCalendar();
+  initHeader();
+  initLive();
+  initRails();
+  initTabs();
+  initLightbox();
+  initForms();
+  initReveal();
+})();

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos y calendario · Iglesia Rosa de Sarón</title>
+  <meta name="description" content="Calendario de servicios y eventos de la Iglesia Rosa de Sarón en Fort Myers.">
+  <link rel="icon" href="assets/img/logo-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="bg"><img src="assets/img/fotos/f05.jpg" alt=""></div>
+      <div class="container">
+        <span class="eyebrow light">Eventos</span>
+        <h1>Lo que viene en RDS</h1>
+        <p class="lead">Servicios, estudios, oración y eventos especiales. Agrega cualquier evento a tu calendario con un clic.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Próximos</span><h2>Esta semana y la próxima</h2></div></div>
+        <div class="rail" data-upcoming data-limit="8"></div>
+      </div>
+    </section>
+
+    <section class="section on-sand">
+      <div class="container">
+        <div class="cal-toolbar">
+          <h2 data-cal-title></h2>
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+            <div class="view-toggle" role="group" aria-label="Vista">
+              <button data-view="mes" aria-pressed="true">Mes</button>
+              <button data-view="lista" aria-pressed="false">Lista</button>
+            </div>
+            <div class="cal-nav">
+              <button data-cal-prev aria-label="Mes anterior">‹</button>
+              <button data-cal-next aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+        </div>
+        <div data-cal-wrap><div class="cal" data-calendar></div></div>
+        <div data-agenda-wrap hidden><div class="agenda" data-agenda></div></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajes y transmisión en vivo · Iglesia Rosa de Sarón</title>
+  <meta name="description" content="Mira en vivo y escucha las prédicas recientes de la Iglesia Rosa de Sarón en Fort Myers.">
+  <link rel="icon" href="assets/img/logo-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header" data-solid="true"></div>
+  <main id="main">
+    <section class="section on-dark" id="en-vivo" style="padding-top:calc(var(--header-h) + clamp(3rem,6vw,5rem))">
+      <div class="container msg-feature">
+        <div class="reveal" data-live-embed data-poster="assets/img/fotos/f07.jpg"></div>
+        <div class="reveal reveal-d1">
+          <span class="eyebrow">RDS en línea</span>
+          <h1 style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Adora con nosotros desde donde estés</h1>
+          <p class="lead">Transmitimos en vivo los domingos a las 10:30 am y los miércoles a las 7:30 pm.</p>
+          <div class="countdown" data-countdown aria-live="polite" style="border-top:0;padding-top:0;margin-bottom:1.5rem"></div>
+          <div class="hero-ctas">
+            <a class="btn btn-gold" data-href="links.youtube" target="_blank" rel="noopener"><span data-icon="yt"></span> YouTube</a>
+            <a class="btn btn-outline" data-href="links.facebook" target="_blank" rel="noopener"><span data-icon="fb"></span> Facebook</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Reproduciendo</span><h2 data-msg-feature-title></h2><p class="lead" data-msg-feature-speaker></p></div>
+        </div>
+        <div class="reveal" data-msg-feature style="max-width:1000px"></div>
+      </div>
+    </section>
+
+    <section class="section on-sand">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Biblioteca</span><h2>Mensajes recientes</h2></div><a class="link-arrow" data-href="links.youtube" target="_blank" rel="noopener">Ver todos en YouTube</a></div>
+        <div class="filters" id="msg-filters" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="msg-grid" data-msg-list data-filters="#msg-filters"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
