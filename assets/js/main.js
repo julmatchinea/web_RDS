@@ -135,6 +135,7 @@
       ["contacto.html#oracion", L("Bautismo", "Baptism")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
       ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
+      ["biblia.html", L("Biblia en un año", "Bible in a year")],
       ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")]
     ]},
     { t: L("Eventos", "Events"), h: "eventos.html", items: [
@@ -748,6 +749,122 @@
     }
   }
 
+  /* ---------- Biblia en un año ----------
+     Plan propio de RDS (toda la Biblia en 365 días):
+     · Antiguo Testamento (sin Salmos ni Proverbios): 2 o 3 capítulos al día
+     · Nuevo Testamento: 1 capítulo de lunes a viernes (260 capítulos = 260 días hábiles)
+     · Salmos: 1 al día, en ciclo · Proverbios: el capítulo que corresponde al día del mes
+     Cada lectura se abre en BibleGateway en una pestaña nueva. */
+  const BOOKS_OT = [["Génesis","Genesis",50],["Éxodo","Exodus",40],["Levítico","Leviticus",27],["Números","Numbers",36],["Deuteronomio","Deuteronomy",34],["Josué","Joshua",24],["Jueces","Judges",21],["Rut","Ruth",4],["1 Samuel","1 Samuel",31],["2 Samuel","2 Samuel",24],["1 Reyes","1 Kings",22],["2 Reyes","2 Kings",25],["1 Crónicas","1 Chronicles",29],["2 Crónicas","2 Chronicles",36],["Esdras","Ezra",10],["Nehemías","Nehemiah",13],["Ester","Esther",10],["Job","Job",42],["Eclesiastés","Ecclesiastes",12],["Cantares","Song of Songs",8],["Isaías","Isaiah",66],["Jeremías","Jeremiah",52],["Lamentaciones","Lamentations",5],["Ezequiel","Ezekiel",48],["Daniel","Daniel",12],["Oseas","Hosea",14],["Joel","Joel",3],["Amós","Amos",9],["Abdías","Obadiah",1],["Jonás","Jonah",4],["Miqueas","Micah",7],["Nahúm","Nahum",3],["Habacuc","Habakkuk",3],["Sofonías","Zephaniah",3],["Hageo","Haggai",2],["Zacarías","Zechariah",14],["Malaquías","Malachi",4]];
+  const BOOKS_NT = [["Mateo","Matthew",28],["Marcos","Mark",16],["Lucas","Luke",24],["Juan","John",21],["Hechos","Acts",28],["Romanos","Romans",16],["1 Corintios","1 Corinthians",16],["2 Corintios","2 Corinthians",13],["Gálatas","Galatians",6],["Efesios","Ephesians",6],["Filipenses","Philippians",4],["Colosenses","Colossians",4],["1 Tesalonicenses","1 Thessalonians",5],["2 Tesalonicenses","2 Thessalonians",3],["1 Timoteo","1 Timothy",6],["2 Timoteo","2 Timothy",4],["Tito","Titus",3],["Filemón","Philemon",1],["Hebreos","Hebrews",13],["Santiago","James",5],["1 Pedro","1 Peter",5],["2 Pedro","2 Peter",3],["1 Juan","1 John",5],["2 Juan","2 John",1],["3 Juan","3 John",1],["Judas","Jude",1],["Apocalipsis","Revelation",22]];
+  const chaptersOf = books => books.flatMap(([es, en, n]) => Array.from({ length: n }, (_, i) => [es, en, i + 1]));
+  const OT_CH = chaptersOf(BOOKS_OT), NT_CH = chaptersOf(BOOKS_NT);
+  const BIBLE_VERSIONS = EN ? [["NIV", "NIV"], ["NLT", "NLT"], ["KJV", "KJV"]] : [["RVR1960", "RVR1960"], ["NVI", "NVI"], ["NTV", "NTV"]];
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function passage(list) {
+    const groups = [];
+    list.forEach(([es, en, c]) => {
+      const g = groups[groups.length - 1];
+      if (g && g.en === en && g.to === c - 1) g.to = c; else groups.push({ es, en, from: c, to: c });
+    });
+    const part = (g, name, dash) => `${name} ${g.from}${g.to > g.from ? dash + g.to : ""}`;
+    return {
+      label: groups.map(g => part(g, EN ? g.en : g.es, "–")).join("; "),
+      query: groups.map(g => part(g, g.en, "-")).join("; ")
+    };
+  }
+  function readingsFor(date) {
+    const start = new Date(date.getFullYear(), 0, 1);
+    const idx = Math.min(364, Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 864e5));
+    const ot = OT_CH.slice(Math.floor(OT_CH.length * idx / 365), Math.floor(OT_CH.length * (idx + 1) / 365));
+    let wd = 0;
+    for (let i = 0; i < idx; i++) { const d = new Date(start); d.setDate(1 + i); if (d.getDay() % 6) wd++; }
+    const weekday = date.getDay() % 6 !== 0;
+    const list = [{ k: "ot", t: L("Antiguo Testamento", "Old Testament"), ...passage(ot) }];
+    if (weekday && wd < NT_CH.length) list.push({ k: "nt", t: L("Nuevo Testamento", "New Testament"), ...passage([NT_CH[wd]]) });
+    list.push({ k: "ps", t: L("Salmo", "Psalm"), ...passage([[L("Salmos", "Psalm"), "Psalm", (idx % 150) + 1]]) });
+    list.push({ k: "pr", t: L("Proverbio", "Proverb"), ...passage([[L("Proverbios", "Proverbs"), "Proverbs", date.getDate()]]) });
+    return list;
+  }
+  function initBiblePlan() {
+    const host = $("[data-bible]");
+    if (!host) return;
+    const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+    let version = store("rds-biblia-version") || BIBLE_VERSIONS[0][0];
+    if (!BIBLE_VERSIONS.some(([v]) => v === version)) version = BIBLE_VERSIONS[0][0];
+    const today = churchNow(); today.setHours(0, 0, 0, 0);
+    const fromHash = () => { const m = location.hash.match(/^#(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(today); };
+    let day = fromHash();
+    const url = q => `https://www.biblegateway.com/passage/?search=${encodeURIComponent(q)}&version=${version}`;
+    const fmtDay = (d, long) => long
+      ? (EN ? `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}` : `${cap(DAYS[d.getDay()])} ${d.getDate()} de ${MONTHS[d.getMonth()]}`)
+      : (EN ? `${MON_SHORT[d.getMonth()]} ${d.getDate()}` : `${d.getDate()} ${MON_SHORT[d.getMonth()].toLowerCase()}`);
+    const shift = n => { const d = new Date(day); d.setDate(d.getDate() + n); return d; };
+    const done = () => store("rds-biblia") || {};
+    const ext = ` target="_blank" rel="noopener"`;
+    const draw = () => {
+      const list = readingsFor(day);
+      const key = ymd(day);
+      const marks = done()[key] || [];
+      const full = list.map(r => r.query).join("; ");
+      const all = done();
+      const year = String(day.getFullYear());
+      const daysDone = Object.keys(all).filter(k => k.startsWith(year) && (all[k] || []).length >= readingsFor(new Date(...k.split("-").map((n, i) => i === 1 ? n - 1 : +n))).length).length;
+      const isToday = day.getTime() === today.getTime();
+      const dev = D.devotionals && D.devotionals[key];
+      $$("[data-bible-links]").forEach(ul => {
+        ul.innerHTML = list.map(r => `<li><a href="${url(r.query)}"${ext}>${r.label}</a></li>`).join("") +
+          `<li><a href="${url(full)}"${ext}>${L("Día completo", "Full day")}</a></li>`;
+      });
+      host.innerHTML = `
+        <div class="container">
+          <div class="bp-toolbar">
+            <div class="bp-days">
+              <button type="button" class="bp-day" data-shift="-1" aria-label="${L("Día anterior", "Previous day")}"><span class="chev chev-l" aria-hidden="true"></span>${fmtDay(shift(-1))}</button>
+              <span class="bp-day is-on" aria-current="date">${fmtDay(day)}</span>
+              <button type="button" class="bp-day" data-shift="1" aria-label="${L("Día siguiente", "Next day")}">${fmtDay(shift(1))}<span class="chev chev-r" aria-hidden="true"></span></button>
+              ${isToday ? "" : `<button type="button" class="bp-today" data-today>${L("Volver a hoy", "Back to today")}</button>`}
+            </div>
+            <div class="bp-versions" role="group" aria-label="${L("Versión de la Biblia", "Bible version")}">
+              ${BIBLE_VERSIONS.map(([v, t]) => `<button type="button" data-version="${v}" aria-pressed="${v === version}">${t}</button>`).join("")}
+            </div>
+          </div>
+          <h2 class="bp-date">${fmtDay(day, true)}</h2>
+          <p class="bp-sub">${L("Lecturas de hoy", "Today's readings")} · ${L("Día", "Day")} ${Math.min(365, Math.round((day - new Date(day.getFullYear(), 0, 1)) / 864e5) + 1)} ${L("de", "of")} 365</p>
+          <div class="bp-list">
+            ${list.map(r => `
+              <div class="bp-item${marks.includes(r.k) ? " is-done" : ""}">
+                <span class="bp-kind">${r.t}</span>
+                <a class="bp-ref" href="${url(r.query)}"${ext}>${r.label}<span class="bp-ext" aria-hidden="true">↗</span></a>
+                <label class="bp-check"><input type="checkbox" data-mark="${r.k}"${marks.includes(r.k) ? " checked" : ""}> ${L("Leído", "Read")}</label>
+              </div>`).join("")}
+          </div>
+          <div class="bp-actions">
+            <a class="btn btn-gold" href="${url(full)}"${ext}>${L("Leer el día completo", "Read the full day")}</a>
+            <span class="bp-progress"><b>${daysDone}</b> ${L(daysDone === 1 ? "día completado" : "días completados", daysDone === 1 ? "day completed" : "days completed")} ${L("en", "in")} ${year}</span>
+          </div>
+          <p class="bp-note">${L("Las lecturas se abren en BibleGateway en una pestaña nueva. Para regresar, cierra esa pestaña o toca la pestaña de RDS. Al volver, marca “Leído”: tu progreso se guarda en este dispositivo.", "Readings open on BibleGateway in a new tab. To come back, close that tab or tap the RDS tab. When you return, check “Read”: your progress is saved on this device.")}</p>
+          ${list.length === 3 ? `<p class="bp-note">${L("El Nuevo Testamento se lee de lunes a viernes. El fin de semana es buen momento para ponerte al día.", "The New Testament is read Monday to Friday. Weekends are a good time to catch up.")}</p>` : ""}
+          ${dev ? `<article class="bp-dev"><h2>${L("Devocional del día", "Daily devotional")}</h2>${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}${(tx(dev, "text") || "").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("")}</article>` : ""}
+        </div>`;
+      $$("[data-shift]", host).forEach(b => b.addEventListener("click", () => go(shift(+b.dataset.shift))));
+      $$("[data-today]", host).forEach(b => b.addEventListener("click", () => go(new Date(today))));
+      $$("[data-version]", host).forEach(b => b.addEventListener("click", () => { version = b.dataset.version; store("rds-biblia-version", version); draw(); }));
+      $$("[data-mark]", host).forEach(c => c.addEventListener("change", () => {
+        const all2 = done();
+        const set = new Set(all2[key] || []);
+        c.checked ? set.add(c.dataset.mark) : set.delete(c.dataset.mark);
+        all2[key] = [...set];
+        if (!all2[key].length) delete all2[key];
+        store("rds-biblia", all2);
+        draw();
+      }));
+    };
+    const go = d => { day = d; history.replaceState(null, "", "#" + ymd(d)); draw(); };
+    addEventListener("hashchange", () => { day = fromHash(); draw(); });
+    draw();
+  }
+
   /* ---------- Cinta de anuncios: se duplica para que gire sin cortes ---------- */
   function initPromos() {
     $$(".hl-track").forEach(t => {
@@ -776,5 +893,6 @@
   initLightbox();
   initForms();
   initFx();
+  initBiblePlan();
   initReveal();
 })();
