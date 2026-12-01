@@ -11,14 +11,14 @@
   <link rel="icon" href="assets/img/logo-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
     <section class="page-hero">
-      <div class="bg"><img src="assets/img/fotos/f21.jpg" alt=""></div>
+      <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container">
         <span class="eyebrow light">Contacto</span>
         <h1>Estamos aquí para ti</h1>
@@ -32,9 +32,9 @@
           <span class="eyebrow">Hablemos</span>
           <h2>¿Cómo podemos ayudarte?</h2>
           <ul class="info-list" style="margin-top:2rem">
-            <li><span class="ico" data-icon="phone"></span><div><b>Llámanos</b><a data-href="church.phoneHref" data-fill="church.phone"></a></div></li>
-            <li><span class="ico" data-icon="mail"></span><div><b>Escríbenos</b><a href="mailto:rds@rosadesaron.com" data-href="church.emailHref" data-fill="church.email"></a></div></li>
-            <li><span class="ico" data-icon="pin"></span><div><b>Visítanos</b><span data-fill="church.address"></span><br><span data-fill="church.city"></span></div></li>
+            <li><div><b>Llámanos</b><a data-href="church.phoneHref" data-fill="church.phone"></a></div></li>
+            <li><div><b>Escríbenos</b><a href="mailto:rds@rosadesaron.com" data-href="church.emailHref" data-fill="church.email"></a></div></li>
+            <li><div><b>Visítanos</b><span data-fill="church.address"></span><br><span data-fill="church.city"></span></div></li>
           </ul>
           <div class="socials" style="margin-top:2rem;color:var(--navy-900)"></div>
         </div>
@@ -88,9 +88,7 @@
 
     <section class="section">
       <div class="container">
-        <div class="map reveal" style="aspect-ratio:21/9">
-          <iframe title="Mapa de Iglesia Rosa de Sarón" loading="lazy" src="https://www.google.com/maps?q=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905&output=embed"></iframe>
-        </div>
+        <div class="map map-fx reveal" style="aspect-ratio:21/9" data-map-fx></div>
       </div>
     </section>
   </main>

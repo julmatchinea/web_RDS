@@ -11,14 +11,14 @@
   <link rel="icon" href="assets/img/logo-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
     <section class="page-hero">
-      <div class="bg"><img src="assets/img/fotos/f17.jpg" alt=""></div>
+      <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container">
         <span class="eyebrow light">Planifica tu visita</span>
         <h1>Te estamos esperando</h1>
@@ -39,10 +39,9 @@
             <div class="countdown" data-countdown aria-live="polite"></div>
           </div>
         </div>
-        <div class="photo-stack reveal reveal-d1">
-          <img src="assets/img/fotos/f15.jpg" alt="Servicio dominical en RDS" loading="lazy">
-          <img src="assets/img/fotos/f02.jpg" alt="Santa Cena" loading="lazy">
-          <div class="badge"><small>Domingo</small>10:30 am</div>
+        <div class="fx-panel reveal reveal-d1">
+          <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="fx-big"><small>Cada domingo</small><b>10:30<span>am</span></b><em>Servicio de Ministración</em></div>
         </div>
       </div>
     </section>
@@ -68,7 +67,10 @@
           <p>Nuestro equipo cuenta con servidores comprometidos y un ministerio de seguridad que cuida a cada familia.</p>
           <a class="link-arrow" href="ministerios.html#ninos">Conoce la Iglesia de Niños</a>
         </div>
-        <img class="reveal reveal-d1" src="assets/img/fotos/f09.jpg" alt="Familia de la iglesia en el servicio" style="border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover" loading="lazy">
+        <div class="fx-panel fx-light reveal reveal-d1" aria-hidden="true">
+          <div class="fx-bg"><i></i><i></i><i></i></div>
+          <div class="fx-big"><small>Domingos · 10:30 am</small><b>Iglesia de Niños</b><em>Un lugar seguro para aprender de Jesús</em></div>
+        </div>
       </div>
     </section>
 
@@ -78,14 +80,12 @@
           <span class="eyebrow">Ubicación</span>
           <h2>Cómo llegar</h2>
           <ul class="info-list" style="margin-top:1.5rem">
-            <li><span class="ico" data-icon="pin"></span><div><b>Dirección</b><span data-fill="church.address"></span>, <span data-fill="church.city"></span><br><a href="https://www.google.com/maps/dir/?api=1&destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener" style="color:var(--gold-300)">Abrir indicaciones →</a></div></li>
-            <li><span class="ico" data-icon="phone"></span><div><b>Teléfono</b><a data-href="church.phoneHref" data-fill="church.phone" style="color:var(--gold-300)"></a></div></li>
-            <li><span class="ico" data-icon="clock"></span><div><b>Estacionamiento</b>Estacionamiento gratuito en la propiedad de la iglesia.</div></li>
+            <li><div><b>Dirección</b><span data-fill="church.address"></span>, <span data-fill="church.city"></span><br><a href="https://www.google.com/maps/dir/?api=1&destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener" style="color:var(--gold-300)">Abrir indicaciones</a></div></li>
+            <li><div><b>Teléfono</b><a data-href="church.phoneHref" data-fill="church.phone" style="color:var(--gold-300)"></a></div></li>
+            <li><div><b>Estacionamiento</b>Estacionamiento gratuito en la propiedad de la iglesia.</div></li>
           </ul>
         </div>
-        <div class="map reveal reveal-d1">
-          <iframe title="Mapa de Iglesia Rosa de Sarón" loading="lazy" src="https://www.google.com/maps?q=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905&output=embed"></iframe>
-        </div>
+        <div class="map map-fx reveal reveal-d1" data-map-fx></div>
       </div>
     </section>
 

@@ -11,14 +11,14 @@
   <link rel="icon" href="../assets/img/logo-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
     <section class="page-hero">
-      <div class="bg"><img src="../assets/img/fotos/f17.jpg" alt=""></div>
+      <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container">
         <span class="eyebrow light">Plan your visit</span>
         <h1>We're expecting you</h1>
@@ -39,10 +39,9 @@
             <div class="countdown" data-countdown aria-live="polite"></div>
           </div>
         </div>
-        <div class="photo-stack reveal reveal-d1">
-          <img src="../assets/img/fotos/f15.jpg" alt="Sunday service at RDS" loading="lazy">
-          <img src="../assets/img/fotos/f02.jpg" alt="Communion" loading="lazy">
-          <div class="badge"><small>Sunday</small>10:30 am</div>
+        <div class="fx-panel reveal reveal-d1">
+          <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="fx-big"><small>Every Sunday</small><b>10:30<span>am</span></b><em>Sunday Worship Service</em></div>
         </div>
       </div>
     </section>
@@ -68,7 +67,10 @@
           <p>Our team is made up of committed volunteers and a security ministry that looks after every family.</p>
           <a class="link-arrow" href="ministerios.html#ninos">Meet Children's Church</a>
         </div>
-        <img class="reveal reveal-d1" src="../assets/img/fotos/f09.jpg" alt="A church family at the service" style="border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover" loading="lazy">
+        <div class="fx-panel fx-light reveal reveal-d1" aria-hidden="true">
+          <div class="fx-bg"><i></i><i></i><i></i></div>
+          <div class="fx-big"><small>Sundays · 10:30 am</small><b>Children's Church</b><em>A safe place to learn about Jesus</em></div>
+        </div>
       </div>
     </section>
 
@@ -78,14 +80,12 @@
           <span class="eyebrow">Location</span>
           <h2>Getting here</h2>
           <ul class="info-list" style="margin-top:1.5rem">
-            <li><span class="ico" data-icon="pin"></span><div><b>Address</b><span data-fill="church.address"></span>, <span data-fill="church.city"></span><br><a href="https://www.google.com/maps/dir/?api=1&destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener" style="color:var(--gold-300)">Get directions →</a></div></li>
-            <li><span class="ico" data-icon="phone"></span><div><b>Phone</b><a data-href="church.phoneHref" data-fill="church.phone" style="color:var(--gold-300)"></a></div></li>
-            <li><span class="ico" data-icon="clock"></span><div><b>Parking</b>Free parking on the church property.</div></li>
+            <li><div><b>Address</b><span data-fill="church.address"></span>, <span data-fill="church.city"></span><br><a href="https://www.google.com/maps/dir/?api=1&destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener" style="color:var(--gold-300)">Get directions</a></div></li>
+            <li><div><b>Phone</b><a data-href="church.phoneHref" data-fill="church.phone" style="color:var(--gold-300)"></a></div></li>
+            <li><div><b>Parking</b>Free parking on the church property.</div></li>
           </ul>
         </div>
-        <div class="map reveal reveal-d1">
-          <iframe title="Map to Rosa de Sarón Church" loading="lazy" src="https://www.google.com/maps?q=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905&output=embed"></iframe>
-        </div>
+        <div class="map map-fx reveal reveal-d1" data-map-fx></div>
       </div>
     </section>
 
