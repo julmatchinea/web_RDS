@@ -14,141 +14,132 @@
   <link rel="icon" href="../assets/img/logo-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
-  <!-- 1. NAVIGATION (built in main.js) -->
+<body class="home">
   <div id="site-header"></div>
 
   <main id="main">
-    <!-- 2. HERO -->
-    <section class="hero">
-      <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="container hero-copy">
-        <a class="theme-chip" href="eventos.html#tema-del-mes" data-month-theme>
-          <span><span data-mt="month"></span> · Theme of the month: <b data-mt="title"></b></span>
-          <span class="ref" data-mt="ref"></span>
+    <!-- 1. HERO -->
+    <section class="hl-hero">
+      <img class="hl-hero-img" src="../assets/img/fotos/f18.jpg" alt="The Rosa de Sarón congregation worshiping with hands raised" fetchpriority="high">
+      <div class="hl-hero-copy">
+        <h1>Welcome<br>home</h1>
+        <a class="btn btn-gold" href="visita.html">New to RDS?</a>
+      </div>
+    </section>
+
+    <!-- 2. THREE CARDS OVER PHOTO -->
+    <section class="hl-band">
+      <img class="hl-band-img" src="../assets/img/fotos/f17.jpg" alt="" loading="lazy">
+      <div class="container hl-cards">
+        <article class="hl-card">
+          <h2>Plan your visit</h2>
+          <p>We'd love for you to join us this Sunday at 10:30 am!</p>
+          <a class="btn btn-white" href="visita.html">Get directions</a>
+        </article>
+        <article class="hl-card">
+          <h2>Recent messages</h2>
+          <p>Watch the latest message or experience a full service online (in Spanish).</p>
+          <a class="btn btn-white" href="mensajes.html">Watch now</a>
+        </article>
+        <article class="hl-card">
+          <h2>Ask for prayer</h2>
+          <p>Tell us how we can pray for you. You are not alone.</p>
+          <a class="btn btn-white" href="contacto.html#oracion">Send a request</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. LATEST MESSAGE + MISSION + APP -->
+    <section class="section hl-latest">
+      <div class="container">
+        <h2 class="hl-title" data-msg-feature-title>Latest message</h2>
+        <p class="hl-meta" data-msg-feature-speaker></p>
+        <div class="hl-video reveal" data-msg-feature></div>
+        <p class="hl-mission">One church and one family that exists to make, train and send out disciples to fulfill the Great Commission.</p>
+        <div class="socials hl-socials"></div>
+        <div class="hl-app">
+          <img src="../assets/img/logo-rds.png" alt="" width="64" height="32">
+          <b>Get the<br>church app</b>
+        </div>
+        <div class="store-badges">
+          <a data-href="links.appIOS" target="_blank" rel="noopener"><span data-icon="apple"></span> App Store</a>
+          <a data-href="links.appAndroid" target="_blank" rel="noopener"><span data-icon="android"></span> Google Play</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FOR YOUR FAMILY -->
+    <section class="section hl-family">
+      <div class="container">
+        <h2 class="hl-kicker">For your family</h2>
+        <div class="hl-fam-grid">
+          <a class="hl-fam reveal" href="ministerios.html#ninos">
+            <span class="hl-fam-ico" data-icon="kids"></span>
+            <span><b>Children's Church</b>A safe and fun place where kids get to know Jesus every Sunday.</span>
+            <span class="hl-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="hl-fam reveal reveal-d1" href="ministerios.html#jovenes">
+            <span class="hl-fam-ico" data-icon="youth"></span>
+            <span><b>Youth</b>A generation passionate about God: worship, the Word and friendship.</span>
+            <span class="hl-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="hl-fam reveal" href="ministerios.html#jovenes-adultos">
+            <span class="hl-fam-ico" data-icon="users"></span>
+            <span><b>Young Adults</b>A community to grow in faith, purpose and relationships.</span>
+            <span class="hl-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="hl-fam reveal reveal-d1" href="ministerios.html#matrimonios">
+            <span class="hl-fam-ico" data-icon="rings"></span>
+            <span><b>Marriages</b>Strong marriages built on biblical principles and fellowship.</span>
+            <span class="hl-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ANNOUNCEMENTS STRIP -->
+    <section class="hl-promos" aria-label="Announcements">
+      <div class="hl-track">
+        <a class="hl-promo c-navy" href="eventos.html#tema-del-mes"><small>2026 Theme</small><b>God Your Healer</b><span>Exodus 15:26</span></a>
+        <a class="hl-promo c-photo" href="eventos.html"><img src="../assets/img/fotos/f20.jpg" alt="" loading="lazy"><b>Christmas at RDS</b><span>See December events</span></a>
+        <a class="hl-promo c-lime" href="ministerios.html"><small>Wednesday · 7:30 pm</small><b>Ministries Meeting</b><span>Find your place</span></a>
+        <a class="hl-promo c-blue" href="ministerios.html#mca"><small>K–12 · Bilingual</small><b>Millennium Christian Academy</b><span>Meet the academy</span></a>
+        <a class="hl-promo c-green" href="eventos.html"><small>Saturday · 6:00 am</small><b>Fasting &amp; Prayer</b><span>Join us</span></a>
+        <a class="hl-promo c-photo" href="mensajes.html#en-vivo"><img src="../assets/img/fotos/f07.jpg" alt="" loading="lazy"><b>RDS online</b><span>Live Sunday and Wednesday</span></a>
+      </div>
+    </section>
+
+    <!-- 6. NEXT STEPS -->
+    <section class="section hl-steps">
+      <div class="container hl-steps-grid">
+        <a class="hl-step reveal" href="contacto.html#oracion">
+          <img src="../assets/img/fotos/f03.jpg" alt="" loading="lazy">
+          <span class="hl-step-txt"><b>Baptism</b>Celebrate your decision to follow Jesus.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
-        <span class="eyebrow">Welcome home · Fort Myers, FL</span>
-        <h1 class="hero-title" aria-label="One Church, One Family, One Mission">
-          <span class="ln" aria-hidden="true">One Church.</span>
-          <span class="ln" aria-hidden="true">One Family.</span>
-          <span class="ln shine" aria-hidden="true">One Mission.</span>
-        </h1>
-        <p class="hero-sub">A place to encounter God, be welcomed as family and discover your purpose in Christ.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-gold" href="visita.html">Plan your visit</a>
-          <a class="btn btn-white" href="#ultimo-mensaje">Watch latest message</a>
-        </div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true"></div>
-    </section>
-
-    <!-- Moving ribbon: the 5 purposes -->
-    <div class="marquee" aria-label="Celebrate, Communicate, Incorporate, Educate, Demonstrate">
-      <div class="track" aria-hidden="true">
-        <span>Celebrate</span><span>Communicate</span><span>Incorporate</span><span>Educate</span><span>Demonstrate</span><span>One Church, One Family, One Mission</span>
-        <span>Celebrate</span><span>Communicate</span><span>Incorporate</span><span>Educate</span><span>Demonstrate</span><span>One Church, One Family, One Mission</span>
-      </div>
-    </div>
-
-    <!-- 3. PRACTICAL INFO -->
-    <section class="section" id="informacion">
-      <div class="container">
-        <div class="section-head">
-          <div class="reveal">
-            <span class="eyebrow">Plan your visit</span>
-            <h2>Everything you need for your first Sunday</h2>
-            <p class="lead">Service times, location and what to expect. We'll be waiting for you at the door.</p>
-          </div>
-          <a class="link-arrow" href="visita.html">Full visitor guide</a>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-stack">
-            <div class="card card-dark service-card reveal">
-              <h3 class="label">Service times</h3>
-              <ul class="service-list" data-services></ul>
-              <div class="countdown" data-countdown aria-live="polite"></div>
-            </div>
-            <div class="card reveal reveal-d1">
-              <h3>Address</h3>
-              <p class="addr"><span data-fill="church.address"></span></p>
-              <p class="addr-sub"><span data-fill="church.city"></span> · <a data-href="church.phoneHref" data-fill="church.phone"></a></p>
-              <div class="row-actions">
-                <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener">Get directions</a>
-                <a class="btn btn-outline" href="visita.html#avisanos">Let us know you're coming</a>
-              </div>
-            </div>
-          </div>
-          <div class="map map-fx reveal reveal-d2" data-map-fx></div>
-        </div>
-
-        <h3 class="subhead reveal">What to expect</h3>
-        <div class="expect-mini">
-          <article class="reveal"><h3>What to wear</h3><p>Come as you feel comfortable. What matters most is that you're here.</p></article>
-          <article class="reveal reveal-d1"><h3>Kids</h3><p>Children's Church during the Sunday service: a safe place where they learn about Jesus.</p></article>
-          <article class="reveal reveal-d2"><h3>Parking</h3><p>Free parking on the church property. Arrive 15 minutes early to settle in.</p></article>
-          <article class="reveal reveal-d3"><h3>Length</h3><p>About two hours: worship, the Word and a time of ministry.</p></article>
-        </div>
-        <p class="form-note" style="margin-top:1rem">Our services are mainly in Spanish.</p>
-      </div>
-    </section>
-
-    <!-- 4. LATEST MESSAGE -->
-    <section class="section on-gray" id="ultimo-mensaje">
-      <div class="container">
-        <div class="msg-feature">
-          <div class="reveal" data-msg-feature></div>
-          <div class="reveal reveal-d1">
-            <span class="eyebrow">Latest message</span>
-            <h2 data-msg-feature-title>Recent message</h2>
-            <p class="lead" data-msg-feature-speaker></p>
-            <p class="series-tag" data-series></p>
-            <p>Missed the service? Watch the full sermon (in Spanish) and share it with someone who needs it.</p>
-            <div class="hero-ctas">
-              <a class="btn btn-dark" href="mensajes.html">Message archive</a>
-              <a class="btn btn-outline" href="mensajes.html#en-vivo">Watch live</a>
-            </div>
-          </div>
-        </div>
-        <h3 class="subhead reveal" style="margin-bottom:1.2rem">Previous messages</h3>
-        <div class="msg-grid three" data-msg-list data-start="1" data-limit="3"></div>
-      </div>
-    </section>
-
-    <!-- 5. NEXT STEPS -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="reveal">
-            <span class="eyebrow">Next steps</span>
-            <h2>Find your place in the RDS family</h2>
-          </div>
-        </div>
-        <div class="steps-grid" id="pasos">
-          <a class="step-card reveal" href="ministerios.html">
-            <span class="num">01</span><span class="tag">Ministries</span><h3>Join a ministry</h3><p>Women, men, youth, young adults, marriages and more. No one walks alone.</p><span class="link-arrow">See ministries</span>
-          </a>
-          <a class="step-card reveal reveal-d1" href="contacto.html#oracion">
-            <span class="num">02</span><span class="tag">Volunteer</span><h3>Serve on a team</h3><p>Welcome, ProTemplo, kids, media, security. Use your gifts to serve.</p><span class="link-arrow">I want to serve</span>
-          </a>
-          <a class="step-card reveal reveal-d2" href="eventos.html">
-            <span class="num">03</span><span class="tag">Discipleship</span><h3>Grow in your faith</h3><p>Every Wednesday at 7:30 pm our ministries meet to grow together.</p><span class="link-arrow">See calendar</span>
-          </a>
-          <a class="step-card reveal reveal-d3" href="contacto.html#oracion">
-            <span class="num">04</span><span class="tag">Prayer</span><h3>Ask for prayer</h3><p>Tell us how we can pray for you. Our team is here for you.</p><span class="link-arrow">Send a request</span>
-          </a>
-          <a class="step-card reveal" href="ofrendar.html">
-            <span class="num">05</span><span class="tag">Generosity</span><h3>Give with purpose</h3><p>Give online, through the app or in person.</p><span class="link-arrow">Ways to give</span>
-          </a>
-        </div>
+        <a class="hl-step reveal reveal-d1" href="ministerios.html">
+          <img src="../assets/img/fotos/f13.jpg" alt="" loading="lazy">
+          <span class="hl-step-txt"><b>Ministries</b>Find your place in the RDS family.</span><span class="hl-go" aria-hidden="true"></span>
+        </a>
+        <div class="hl-step hl-step-solid reveal"><b>Take your<br>next step.</b></div>
+        <a class="hl-step reveal reveal-d1" href="ministerios.html#servicio">
+          <img src="../assets/img/fotos/f20.jpg" alt="" loading="lazy">
+          <span class="hl-step-txt"><b>Serve on a team</b>Use your gifts to make a difference.</span><span class="hl-go" aria-hidden="true"></span>
+        </a>
+        <a class="hl-step reveal" href="visita.html">
+          <img src="../assets/img/fotos/f05.jpg" alt="" loading="lazy">
+          <span class="hl-step-txt"><b>Plan your visit</b>Service times, directions and what to expect.</span><span class="hl-go" aria-hidden="true"></span>
+        </a>
+        <a class="hl-step reveal reveal-d1" href="ofrendar.html">
+          <img src="../assets/img/fotos/f19.jpg" alt="" loading="lazy">
+          <span class="hl-step-txt"><b>Give</b>Give with purpose, sow in faith.</span><span class="hl-go" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- 6. FOOTER (built in main.js) -->
   <div id="site-footer"></div>
   <script src="../assets/js/data.js"></script>
   <script src="../assets/js/main.js"></script>

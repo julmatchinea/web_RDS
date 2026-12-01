@@ -113,11 +113,37 @@
   const otherLang = EN ? "../" + page : "en/" + page;
   const langLink = cls => `<a class="${cls}" href="${otherLang}" hreflang="${EN ? "es" : "en"}" lang="${EN ? "es" : "en"}" aria-label="${EN ? "Ver en español" : "View in English"}">${EN ? "ES" : "EN"}</a>`;
 
+  /* Grupos de enlaces (menú de pantalla completa y pie de página) */
+  const GROUPS = [
+    [L("Nosotros", "About"), [
+      ["nosotros.html", L("Quiénes somos", "About RDS")],
+      ["nosotros.html#liderazgo", L("Liderazgo", "Leadership")],
+      ["ministerios.html", L("Ministerios", "Ministries")],
+      ["ministerios.html#ninos", L("Iglesia de Niños", "Children's Church")],
+      ["ministerios.html#jovenes", L("Jóvenes", "Youth")],
+      ["ministerios.html#mca", "Millennium Christian Academy"],
+      ["contacto.html", L("Contáctanos", "Contact us")]
+    ]],
+    [L("Siguientes pasos", "Next steps"), [
+      ["visita.html", L("Planifica tu visita", "Plan your visit")],
+      ["contacto.html#oracion", L("Bautismo", "Baptism")],
+      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
+      ["contacto.html#oracion", L("Oración", "Prayer")],
+      ["eventos.html", L("Eventos", "Events")],
+      ["ofrendar.html", L("Ofrendar", "Give")]
+    ]],
+    [L("Ver", "Watch"), [
+      ["mensajes.html", L("Mensajes", "Messages")],
+      [LIVE_HREF, L("Ver en vivo", "Watch live")],
+      [D.links.youtube, "YouTube", true],
+      [D.links.facebook, "Facebook", true]
+    ]]
+  ];
+  const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
+
   function renderHeader() {
     const host = $("#site-header");
     if (!host) return;
-    const cur = h => (h === page ? ' aria-current="page"' : "");
-    const links = NAV.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
     const livePill = `<a class="live-pill" href="${LIVE_HREF}" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${L("En línea", "Online")}</span></a>`;
     host.outerHTML = `
       <a class="skip-link" href="#main">${L("Saltar al contenido", "Skip to content")}</a>
@@ -125,24 +151,27 @@
         <div class="bar">
           <a class="brand" href="index.html" aria-label="${L("Iglesia Rosa de Sarón — inicio", "Rosa de Sarón Church — home")}">
             <img src="${B}assets/img/logo-rds.png" alt="" width="86" height="42">
-            <span class="brand-text"><strong>Rosa de Sarón</strong><span>Fort Myers · FL</span></span>
+            <span class="brand-text"><strong>Rosa de Sarón</strong></span>
           </a>
-          <nav class="main-nav" aria-label="${L("Principal", "Main")}">${links}</nav>
+          <a class="new-link" href="visita.html">${L("¿Nuevo en RDS?", "New to RDS?")}<span class="chev chev-r" aria-hidden="true"></span></a>
           <div class="header-actions">
             ${langLink("lang-switch")}
             ${livePill}
-            <a class="btn btn-gold btn-give" href="ofrendar.html">${L("Ofrendar", "Give")}</a>
             <button class="menu-toggle" aria-label="${L("Abrir menú", "Open menu")}" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
           </div>
         </div>
       </header>
       <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-        <nav aria-label="${L("Menú móvil", "Mobile menu")}">${links}</nav>
-        <nav class="secondary" aria-label="${L("Más enlaces", "More links")}"><a href="ofrendar.html">${L("Ofrendar", "Give")}</a><a href="${LIVE_HREF}">${L("Ver en vivo", "Watch live")}</a><a href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a></nav>
-        <div class="meta">
-          <p>${D.church.address}<br>${D.church.city}</p>
-          <p><a href="${D.church.phoneHref}">${D.church.phone}</a></p>
-          <div class="socials">${socials()}</div>
+        <div class="menu-inner">
+          <div class="menu-cols">
+            ${GROUPS.map(([title, items]) => `<div><h4>${title}</h4><ul>${items.map(groupLink).join("")}</ul></div>`).join("")}
+          </div>
+          <div class="menu-foot">
+            <a class="btn btn-gold" href="visita.html">${L("Planifica tu visita", "Plan your visit")}</a>
+            <a class="btn btn-outline" href="ofrendar.html">${L("Ofrendar", "Give")}</a>
+            <a class="menu-lang" href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a>
+            <div class="socials">${socials()}</div>
+          </div>
         </div>
       </div>`;
   }
@@ -154,47 +183,27 @@
   function renderFooter() {
     const host = $("#site-footer");
     if (!host) return;
-    const quick = [...NAV, ["ofrendar.html", L("Ofrendar", "Give")]];
+    const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.church.mapsQuery)}`;
     host.outerHTML = `
       <footer class="site-footer">
         <div class="container">
           <div class="footer-top">
+            ${GROUPS.map(([title, items]) => `<div><h4>${title}</h4><ul>${items.map(groupLink).join("")}</ul></div>`).join("")}
             <div class="footer-brand">
               <img src="${B}assets/img/logo-rds.png" alt="RDS — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}" width="118" height="58">
-              <p>${tx(D.church, "tagline")}. ${L("Existimos para anunciar las buenas nuevas de salvación de nuestro Señor Jesucristo y hacer discípulos a todas las naciones.", "We exist to proclaim the good news of salvation in our Lord Jesus Christ and to make disciples of all nations.")}</p>
               <div class="socials">${socials()}</div>
-            </div>
-            <div>
-              <h4>${L("Enlaces rápidos", "Quick links")}</h4>
-              <ul>${quick.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="${LIVE_HREF}">${L("Ver en vivo", "Watch live")}</a></li><li><a href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a></li></ul>
-            </div>
-            <div>
-              <h4>${L("Contacto", "Contact")}</h4>
-              <ul>
-                <li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.church.mapsQuery)}" target="_blank" rel="noopener">${D.church.address}<br>${D.church.city}</a></li>
-                <li><a href="${D.church.phoneHref}">${D.church.phone}</a></li>
-                <li><a href="mailto:${D.church.email}">${D.church.email}</a></li>
-              </ul>
-              <h4 style="margin-top:1.6rem">${L("Horarios", "Service times")}</h4>
-              <ul>${[...D.services].sort((a, b) => a.day - b.day).map(s => `<li>${cap(DAYS[s.day])} ${fmtTime(s.time)}</li>`).join("")}</ul>
-            </div>
-            <div>
-              <h4>${L("Boletín", "Newsletter")}</h4>
-              <p>${L("Recibe noticias, eventos y el mensaje de la semana en tu correo.", "Get news, events and the weekly message in your inbox.")}</p>
               <form class="newsletter" data-mailto="${L("Quiero recibir el boletín de RDS", "I want to receive the RDS newsletter")}">
-                <label class="sr-only" for="nl-email">${L("Correo electrónico", "Email")}</label>
-                <input id="nl-email" type="email" name="email" placeholder="${L("tu@correo.com", "you@email.com")}" required>
-                <button class="btn btn-gold" type="submit">${L("Suscribirme", "Subscribe")}</button>
+                <label for="nl-email">${L("Recibe noticias de RDS", "Get RDS updates")}</label>
+                <div><input id="nl-email" type="email" name="email" placeholder="${L("tu@correo.com", "you@email.com")}" required>
+                <button class="btn btn-gold" type="submit">${L("Suscribirme", "Subscribe")}</button></div>
               </form>
             </div>
           </div>
-          ${D.faith ? `<div class="footer-faith">
-            <h4>${L("Declaración de fe", "Statement of faith")}</h4>
-            <div><p>${tx(D, "faith")}</p><a href="nosotros.html">${L("Conoce lo que creemos", "Learn what we believe")}</a></div>
-          </div>` : ""}
           <div class="footer-bottom">
-            <span>© ${new Date().getFullYear()} ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")} · ${tx(D.church, "affiliation")}</span>
-            <span>${L("Diseñado por", "Designed by")} RDS Creative Team</span>
+            <a class="btn btn-light" href="contacto.html">${L("Contáctanos", "Contact us")}</a>
+            <a href="${D.church.phoneHref}">${D.church.phone}</a>
+            <a href="${maps}" target="_blank" rel="noopener">${D.church.address}, ${D.church.city}</a>
+            <span class="copy">© ${new Date().getFullYear()} ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")} · ${tx(D.church, "affiliation")}</span>
           </div>
         </div>
       </footer>
@@ -680,7 +689,7 @@
         el.addEventListener("pointerleave", () => { el.style.transition = ""; el.style.transform = ""; });
       });
     }
-    const header = $(".site-header");
+    const header = null;
     if (header) {
       const bar = document.createElement("span");
       bar.className = "progress";
@@ -694,7 +703,15 @@
     }
   }
 
+  /* ---------- Cinta de anuncios: se duplica para que gire sin cortes ---------- */
+  function initPromos() {
+    $$(".hl-track").forEach(t => {
+      [...t.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; t.appendChild(k); });
+    });
+  }
+
   /* ---------- Inicio ---------- */
+  initPromos();
   renderHeader();
   initMapFx();
   renderFooter();
