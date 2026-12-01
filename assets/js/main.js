@@ -113,67 +113,112 @@
   const otherLang = EN ? "../" + page : "en/" + page;
   const langLink = cls => `<a class="${cls}" href="${otherLang}" hreflang="${EN ? "es" : "en"}" lang="${EN ? "es" : "en"}" aria-label="${EN ? "Ver en español" : "View in English"}">${EN ? "ES" : "EN"}</a>`;
 
-  /* Grupos de enlaces (menú de pantalla completa y pie de página) */
-  const GROUPS = [
-    [L("Nosotros", "About"), [
-      ["nosotros.html", L("Quiénes somos", "About RDS")],
-      ["nosotros.html#liderazgo", L("Liderazgo", "Leadership")],
+  /* Barra principal: los que tienen "items" se despliegan */
+  const MENU = [
+    { t: L("Inicio", "Home"), h: "index.html" },
+    { t: L("Localización", "Location"), h: "visita.html#mapa" },
+    { t: L("Nosotros", "About"), h: "nosotros.html", items: [
+      ["nosotros.html#identidad", L("Quiénes somos", "Who we are")],
+      ["nosotros.html#mision", L("Misión y visión", "Mission & vision")],
+      ["nosotros.html#valores", L("Lo que creemos", "What we believe")],
+      ["nosotros.html#liderazgo", L("Pastores principales", "Senior pastors")],
+      ["nosotros.html#equipo", L("Equipo pastoral", "Pastoral team")],
       ["ministerios.html", L("Ministerios", "Ministries")],
-      ["ministerios.html#ninos", L("Iglesia de Niños", "Children's Church")],
-      ["ministerios.html#jovenes", L("Jóvenes", "Youth")],
       ["ministerios.html#mca", "Millennium Christian Academy"],
       ["contacto.html", L("Contáctanos", "Contact us")]
-    ]],
-    [L("Siguientes pasos", "Next steps"), [
+    ]},
+    { t: L("Próximos pasos", "Next steps"), h: "visita.html", items: [
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
+      ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
+      ["visita.html#ninos", L("Iglesia de Niños", "Children's Church")],
+      ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
       ["contacto.html#oracion", L("Bautismo", "Baptism")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
-      ["contacto.html#oracion", L("Oración", "Prayer")],
-      ["eventos.html", L("Eventos", "Events")],
-      ["ofrendar.html", L("Ofrendar", "Give")]
-    ]],
-    [L("Ver", "Watch"), [
-      ["mensajes.html", L("Mensajes", "Messages")],
+      ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
+      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")]
+    ]},
+    { t: L("Eventos", "Events"), h: "eventos.html", items: [
+      ["eventos.html#proximos", L("Próximos eventos", "Upcoming events")],
+      ["eventos.html#tema-del-mes", L("Tema del mes", "Theme of the month")],
+      ["eventos.html#calendario", L("Calendario", "Calendar")],
+      ["visita.html#horarios", L("Horarios de servicio", "Service times")]
+    ]},
+    { t: L("En línea", "Online"), h: "mensajes.html", live: true, items: [
       [LIVE_HREF, L("Ver en vivo", "Watch live")],
+      ["mensajes.html", L("Mensajes", "Messages")],
       [D.links.youtube, "YouTube", true],
-      [D.links.facebook, "Facebook", true]
-    ]]
+      [D.links.facebook, "Facebook", true],
+      [D.links.instagram, "Instagram", true]
+    ]},
+    { t: L("Donar", "Give"), h: "ofrendar.html", btn: true }
   ];
+  const GROUPS = MENU.filter(m => m.items).map(m => [m.t, m.items]);
   const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
+  const here = h => h.split("#")[0] === page;
 
   function renderHeader() {
     const host = $("#site-header");
     if (!host) return;
-    const livePill = `<a class="live-pill" href="${LIVE_HREF}" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${L("En línea", "Online")}</span></a>`;
+    const nav = MENU.map((m, i) => {
+      if (m.btn) return `<a class="btn btn-gold nav-give" href="${m.h}">${m.t}</a>`;
+      const label = m.live ? `<span class="live-dot" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${m.t}</span></span>` : m.t;
+      if (!m.items) return `<a class="nav-top" href="${m.h}"${here(m.h) && !m.h.includes("#") ? ' aria-current="page"' : ""}>${label}</a>`;
+      const on = m.items.some(([h]) => here(h)) ? " is-current" : "";
+      return `<div class="nav-item${on}">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="sub-${i}">${label}<span class="caret" aria-hidden="true"></span></button>
+          <div class="sub" id="sub-${i}"><ul>${m.items.map(groupLink).join("")}</ul></div>
+        </div>`;
+    }).join("");
     host.outerHTML = `
       <a class="skip-link" href="#main">${L("Saltar al contenido", "Skip to content")}</a>
       <header class="site-header" id="top">
         <div class="bar">
-          <a class="brand" href="index.html" aria-label="${L("Iglesia Rosa de Sarón — inicio", "Rosa de Sarón Church — home")}">
-            <img src="${B}assets/img/logo-rds.png" alt="" width="86" height="42">
-            <span class="brand-text"><strong>Rosa de Sarón</strong></span>
-          </a>
-          <a class="new-link" href="visita.html">${L("¿Nuevo en RDS?", "New to RDS?")}<span class="chev chev-r" aria-hidden="true"></span></a>
+          <div class="bar-left">
+            <a class="brand" href="index.html" aria-label="${L("Iglesia Rosa de Sarón — inicio", "Rosa de Sarón Church — home")}">
+              <img src="${B}assets/img/logo-rds.png" alt="" width="86" height="42">
+              <span class="brand-text"><strong>Rosa de Sarón</strong></span>
+            </a>
+            <a class="new-link" href="visita.html">${L("¿Nuevo en RDS?", "New to RDS?")}<span class="chev chev-r" aria-hidden="true"></span></a>
+          </div>
+          <nav class="main-nav" aria-label="${L("Principal", "Main")}">${nav}</nav>
           <div class="header-actions">
             ${langLink("lang-switch")}
-            ${livePill}
             <button class="menu-toggle" aria-label="${L("Abrir menú", "Open menu")}" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
           </div>
         </div>
       </header>
       <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <div class="menu-inner">
+          <nav class="menu-quick" aria-label="${L("Accesos", "Quick links")}">${MENU.filter(m => !m.items && !m.btn).map(m => `<a href="${m.h}">${m.t}</a>`).join("")}</nav>
           <div class="menu-cols">
             ${GROUPS.map(([title, items]) => `<div><h4>${title}</h4><ul>${items.map(groupLink).join("")}</ul></div>`).join("")}
           </div>
           <div class="menu-foot">
-            <a class="btn btn-gold" href="visita.html">${L("Planifica tu visita", "Plan your visit")}</a>
-            <a class="btn btn-outline" href="ofrendar.html">${L("Ofrendar", "Give")}</a>
+            <a class="btn btn-gold" href="ofrendar.html">${L("Donar", "Give")}</a>
+            <a class="btn btn-outline" href="visita.html">${L("Planifica tu visita", "Plan your visit")}</a>
             <a class="menu-lang" href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a>
             <div class="socials">${socials()}</div>
           </div>
         </div>
       </div>`;
+  }
+  /* Menús desplegables: se abren al pasar el mouse o con clic/toque; se cierran con Esc o al hacer clic afuera */
+  function initDropdowns() {
+    const items = $$(".nav-item");
+    const close = except => items.forEach(it => { if (it !== except) { it.classList.remove("open"); $(".nav-top", it).setAttribute("aria-expanded", "false"); } });
+    items.forEach(it => {
+      const btn = $(".nav-top", it);
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const open = !it.classList.contains("open");
+        close(it);
+        it.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open);
+      });
+      it.addEventListener("mouseleave", () => { it.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+    });
+    document.addEventListener("click", () => close());
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   }
   function socials() {
     return `<a class="yt" href="${D.links.youtube}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">${I.yt}</a>
@@ -713,6 +758,7 @@
   /* ---------- Inicio ---------- */
   initPromos();
   renderHeader();
+  initDropdowns();
   initMapFx();
   renderFooter();
   fillData();
