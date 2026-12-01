@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
+  <title>Contact and prayer · Rosa de Sarón Church</title>
+  <meta name="description" content="Write to us, send a prayer request or connect with a ministry at Rosa de Sarón Church.">
+  <link rel="alternate" hreflang="es" href="../contacto.html">
+  <link rel="alternate" hreflang="en" href="contacto.html">
+  <link rel="icon" href="../assets/img/logo-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="bg"><img src="../assets/img/fotos/f21.jpg" alt=""></div>
+      <div class="container">
+        <span class="eyebrow light">Contact</span>
+        <h1>We're here for you</h1>
+        <p class="lead">Write to us, ask for prayer or tell us how you'd like to connect. We'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section on-sand" id="oracion">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Let's talk</span>
+          <h2>How can we help you?</h2>
+          <ul class="info-list" style="margin-top:2rem">
+            <li><span class="ico" data-icon="phone"></span><div><b>Call us</b><a data-href="church.phoneHref" data-fill="church.phone"></a></div></li>
+            <li><span class="ico" data-icon="mail"></span><div><b>Email us</b><a href="mailto:rds@rosadesaron.com" data-href="church.emailHref" data-fill="church.email"></a></div></li>
+            <li><span class="ico" data-icon="pin"></span><div><b>Visit us</b><span data-fill="church.address"></span><br><span data-fill="church.city"></span></div></li>
+          </ul>
+          <div class="socials" style="margin-top:2rem;color:var(--navy-900)"></div>
+        </div>
+
+        <div class="form-card reveal reveal-d1">
+          <div class="seg" role="tablist" aria-label="Message type">
+            <button role="tab" aria-selected="true" aria-controls="f-contacto" id="tab-c">Message</button>
+            <button role="tab" aria-selected="false" aria-controls="f-oracion" id="tab-o" tabindex="-1">Prayer request</button>
+            <button role="tab" aria-selected="false" aria-controls="f-conectar" id="tab-x" tabindex="-1">Connect</button>
+          </div>
+
+          <form id="f-contacto" role="tabpanel" aria-labelledby="tab-c" data-mailto="Message from the RDS website">
+            <div class="form-grid">
+              <div><label for="c-nombre">Name</label><input id="c-nombre" name="Name" required autocomplete="name"></div>
+              <div><label for="c-email">Email</label><input id="c-email" name="Email" type="email" required autocomplete="email"></div>
+              <div class="full"><label for="c-msg">Message</label><textarea id="c-msg" name="Message" required></textarea></div>
+            </div>
+            <button class="btn btn-gold" type="submit" style="margin-top:1rem">Send message</button>
+            <div class="form-success" role="status">Thank you for writing! We'll get back to you soon.</div>
+          </form>
+
+          <form id="f-oracion" role="tabpanel" aria-labelledby="tab-o" data-mailto="Prayer request" hidden>
+            <div class="form-grid">
+              <div><label for="o-nombre">Name</label><input id="o-nombre" name="Name" autocomplete="name"></div>
+              <div><label for="o-email">Email (optional)</label><input id="o-email" name="Email" type="email" autocomplete="email"></div>
+              <div class="full"><label for="o-pet">What can we pray for?</label><textarea id="o-pet" name="Request" required></textarea></div>
+              <div class="full"><label class="check"><input type="checkbox" name="Confidential" value="Yes"> Keep my request confidential (pastoral team only)</label></div>
+            </div>
+            <button class="btn btn-gold" type="submit" style="margin-top:1rem">Send request</button>
+            <div class="form-success" role="status">We received your request. We'll be praying for you.</div>
+          </form>
+
+          <form id="f-conectar" role="tabpanel" aria-labelledby="tab-x" data-mailto="I want to connect at RDS" hidden>
+            <div class="form-grid">
+              <div><label for="x-nombre">Name</label><input id="x-nombre" name="Name" required autocomplete="name"></div>
+              <div><label for="x-tel">Phone</label><input id="x-tel" name="Phone" type="tel" autocomplete="tel"></div>
+              <div class="full"><label for="x-email">Email</label><input id="x-email" name="Email" type="email" required autocomplete="email"></div>
+              <div class="full"><label for="x-int">I'm interested in</label>
+                <select id="x-int" name="Interest">
+                  <option>Learning more about the church</option><option>Getting baptized</option><option>Serving in a ministry</option>
+                  <option>Youth</option><option>Young Adults</option><option>Evangelism</option><option>Women</option><option>Men</option><option>Marriages</option><option>Children's Church</option><option>Missions</option>
+                </select></div>
+            </div>
+            <button class="btn btn-gold" type="submit" style="margin-top:1rem">I want to connect</button>
+            <div class="form-success" role="status">Great! A leader will get in touch with you.</div>
+          </form>
+          <p class="form-note">When you send, your email app will open with the information ready to go.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="map reveal" style="aspect-ratio:21/9">
+          <iframe title="Map to Rosa de Sarón Church" loading="lazy" src="https://www.google.com/maps?q=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

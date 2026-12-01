@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
+  <title>Events and calendar · Rosa de Sarón Church</title>
+  <meta name="description" content="Calendar of services and events at Rosa de Sarón Church in Fort Myers.">
+  <link rel="alternate" hreflang="es" href="../eventos.html">
+  <link rel="alternate" hreflang="en" href="eventos.html">
+  <link rel="icon" href="../assets/img/logo-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="bg"><img src="../assets/img/fotos/f05.jpg" alt=""></div>
+      <div class="container">
+        <span class="eyebrow light">Events</span>
+        <h1>What's next at RDS</h1>
+        <p class="lead">Services, prayer, ministries and special events. Add any event to your calendar with one click.</p>
+      </div>
+    </section>
+
+    <section class="section on-dark" id="tema-del-mes" data-month-theme>
+      <div class="container month-theme">
+        <button class="flyer reveal" data-lightbox="" aria-label="View this month's flyer larger"><img data-mt="flyer" alt="Flyer with this month's activities at RDS" loading="lazy"></button>
+        <div class="reveal reveal-d1">
+          <span class="eyebrow"><span data-mt="month"></span> at RDS · Theme of the month</span>
+          <p class="big" data-mt="title"></p>
+          <blockquote>“<span data-mt="verse"></span>”<cite data-mt="ref"></cite></blockquote>
+          <ul class="mt-list" data-mt-events></ul>
+          <p style="margin-top:1.5rem;opacity:.75;font-size:.9rem">Join us for these activities! Times will be announced soon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Upcoming</span><h2>What's next at RDS</h2></div></div>
+        <div class="rail" data-upcoming data-limit="8"></div>
+      </div>
+    </section>
+
+    <section class="section on-sand">
+      <div class="container">
+        <div class="cal-toolbar">
+          <h2 data-cal-title></h2>
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+            <div class="view-toggle" role="group" aria-label="View">
+              <button data-view="mes" aria-pressed="true">Month</button>
+              <button data-view="lista" aria-pressed="false">List</button>
+            </div>
+            <div class="cal-nav">
+              <button data-cal-prev aria-label="Previous month">‹</button>
+              <button data-cal-next aria-label="Next month">›</button>
+            </div>
+          </div>
+        </div>
+        <div data-cal-wrap><div class="cal" data-calendar></div></div>
+        <div data-agenda-wrap hidden><div class="agenda" data-agenda></div></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

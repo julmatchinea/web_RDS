@@ -6,10 +6,22 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const TZ = "America/New_York";
-  const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  const DAYS_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-  const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  const MON_SHORT = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  /* ---------- Idioma: las páginas en inglés viven en /en/ con <html lang="en"> ---------- */
+  const EN = (document.documentElement.lang || "").startsWith("en");
+  const B = EN ? "../" : "";                       // ruta hasta la carpeta assets
+  const asset = p => !p || /^(https?:|data:|\.\.\/)/.test(p) ? p : B + p;
+  const tx = (o, k) => (EN && o && o[k + "_en"] != null ? o[k + "_en"] : o && o[k]);
+  const L = (es, en) => (EN ? en : es);
+  const DAYS = EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+                  : ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const DAYS_SHORT = EN ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const MONTHS = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+                    : ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MON_SHORT = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+                       : ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const TAGS_EN = { "Vida cristiana": "Christian Living", "Servicios": "Services", "Profecía": "Prophecy", "Discipulado": "Discipleship" };
+  const tagName = t => (EN && TAGS_EN[t]) || t;
+  const speaker = s => (EN && s === "Iglesia RDS" ? "RDS Church" : s);
 
   /* ---------- Íconos ---------- */
   const I = {
@@ -51,7 +63,7 @@
     return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
   }
   function fmtTime(hhmm) {
-    if (!hhmm) return "Hora por confirmar";
+    if (!hhmm) return L("Hora por confirmar", "Time TBA");
     const [h, m] = hhmm.split(":").map(Number);
     const ap = h >= 12 ? "pm" : "am";
     return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${ap}`;
@@ -80,15 +92,18 @@
 
   /* ---------- Header y footer compartidos ---------- */
   const NAV = [
-    ["index.html", "Inicio"],
-    ["visita.html", "Planifica tu visita"],
-    ["nosotros.html", "Nosotros"],
-    ["ministerios.html", "Ministerios"],
-    ["mensajes.html", "Mensajes"],
-    ["eventos.html", "Eventos"],
-    ["contacto.html", "Contacto"]
+    ["index.html", L("Inicio", "Home")],
+    ["visita.html", L("Planifica tu visita", "Plan your visit")],
+    ["nosotros.html", L("Nosotros", "About")],
+    ["ministerios.html", L("Ministerios", "Ministries")],
+    ["mensajes.html", L("Mensajes", "Messages")],
+    ["eventos.html", L("Eventos", "Events")],
+    ["contacto.html", L("Contacto", "Contact")]
   ];
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  // Enlace a la misma página en el otro idioma
+  const otherLang = EN ? "../" + page : "en/" + page;
+  const langLink = cls => `<a class="${cls}" href="${otherLang}" hreflang="${EN ? "es" : "en"}" lang="${EN ? "es" : "en"}" aria-label="${EN ? "Ver en español" : "View in English"}">${EN ? "ES" : "EN"}</a>`;
 
   function renderHeader() {
     const host = $("#site-header");
@@ -96,23 +111,24 @@
     const solid = host.dataset.solid === "true" ? " always-solid" : "";
     const links = NAV.map(([h, t]) => `<a href="${h}"${h === page ? ' aria-current="page"' : ""}>${t}</a>`).join("");
     host.outerHTML = `
-      <a class="skip-link" href="#main">Saltar al contenido</a>
+      <a class="skip-link" href="#main">${L("Saltar al contenido", "Skip to content")}</a>
       <header class="site-header${solid}" id="top">
         <div class="bar">
-          <a class="brand" href="index.html" aria-label="Iglesia Rosa de Sarón — inicio">
-            <img src="assets/img/logo-rds.png" alt="" width="94" height="46">
+          <a class="brand" href="index.html" aria-label="${L("Iglesia Rosa de Sarón — inicio", "Rosa de Sarón Church — home")}">
+            <img src="${B}assets/img/logo-rds.png" alt="" width="94" height="46">
             <span class="brand-text"><strong>Rosa de Sarón</strong><span>Fort Myers · FL</span></span>
           </a>
-          <nav class="main-nav" aria-label="Principal">${links}</nav>
+          <nav class="main-nav" aria-label="${L("Principal", "Main")}">${links}</nav>
           <div class="header-actions">
-            <a class="live-pill" href="mensajes.html#en-vivo" data-live-pill><span class="dot"></span><span data-live-text>En línea</span></a>
-            <a class="btn btn-gold" href="ofrendar.html">Ofrendar</a>
-            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+            ${langLink("lang-switch")}
+            <a class="live-pill" href="mensajes.html#en-vivo" data-live-pill><span class="dot"></span><span data-live-text>${L("En línea", "Online")}</span></a>
+            <a class="btn btn-gold" href="ofrendar.html">${L("Ofrendar", "Give")}</a>
+            <button class="menu-toggle" aria-label="${L("Abrir menú", "Open menu")}" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
           </div>
         </div>
       </header>
       <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-        <nav aria-label="Menú móvil">${links}<a href="ofrendar.html">Ofrendar</a></nav>
+        <nav aria-label="${L("Menú móvil", "Mobile menu")}">${links}<a href="ofrendar.html">${L("Ofrendar", "Give")}</a><a href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a></nav>
         <div class="meta">
           <p>${D.church.address}<br>${D.church.city}</p>
           <p><a href="${D.church.phoneHref}">${D.church.phone}</a></p>
@@ -128,50 +144,50 @@
   function renderFooter() {
     const host = $("#site-footer");
     if (!host) return;
-    const sv = D.services.map(s => `<li><strong>${cap(DAYS[s.day])} ${fmtTime(s.time)}</strong><br><span>${s.name}</span></li>`).join("");
+    const sv = D.services.map(s => `<li><strong>${cap(DAYS[s.day])} ${fmtTime(s.time)}</strong><br><span>${tx(s, "name")}</span></li>`).join("");
     host.outerHTML = `
       <footer class="site-footer">
         <div class="container">
           <div class="footer-top">
             <div class="footer-brand">
-              <img src="assets/img/logo-rds.png" alt="RDS — Iglesia Rosa de Sarón" width="143" height="70">
-              <p>${D.church.tagline}. Existimos para anunciar las buenas nuevas de salvación de nuestro Señor Jesucristo y hacer discípulos a todas las naciones.</p>
+              <img src="${B}assets/img/logo-rds.png" alt="RDS — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}" width="143" height="70">
+              <p>${tx(D.church, "tagline")}. ${L("Existimos para anunciar las buenas nuevas de salvación de nuestro Señor Jesucristo y hacer discípulos a todas las naciones.", "We exist to proclaim the good news of salvation in our Lord Jesus Christ and to make disciples of all nations.")}</p>
               <div class="socials">${socials()}</div>
             </div>
             <div>
-              <h4>Horarios</h4>
+              <h4>${L("Horarios", "Service times")}</h4>
               <ul>${sv}</ul>
             </div>
             <div>
-              <h4>Explora</h4>
-              <ul>${NAV.slice(1).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="ofrendar.html">Ofrendar</a></li></ul>
+              <h4>${L("Explora", "Explore")}</h4>
+              <ul>${NAV.slice(1).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}<li><a href="ofrendar.html">${L("Ofrendar", "Give")}</a></li><li><a href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a></li></ul>
             </div>
             <div>
-              <h4>Visítanos</h4>
+              <h4>${L("Visítanos", "Visit us")}</h4>
               <ul>
                 <li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.church.mapsQuery)}" target="_blank" rel="noopener">${D.church.address}<br>${D.church.city}</a></li>
                 <li><a href="${D.church.phoneHref}">${D.church.phone}</a></li>
                 <li><a href="mailto:${D.church.email}">${D.church.email}</a></li>
               </ul>
-              <h4 style="margin-top:1.6rem">Recibe noticias</h4>
-              <form class="newsletter" data-mailto="Quiero recibir noticias de RDS">
-                <label class="sr-only" for="nl-email">Correo electrónico</label>
-                <input id="nl-email" type="email" name="email" placeholder="tu@correo.com" required>
-                <button class="btn btn-gold" type="submit">Suscribirme</button>
+              <h4 style="margin-top:1.6rem">${L("Recibe noticias", "Get updates")}</h4>
+              <form class="newsletter" data-mailto="${L("Quiero recibir noticias de RDS", "I want to receive RDS updates")}">
+                <label class="sr-only" for="nl-email">${L("Correo electrónico", "Email")}</label>
+                <input id="nl-email" type="email" name="email" placeholder="${L("tu@correo.com", "you@email.com")}" required>
+                <button class="btn btn-gold" type="submit">${L("Suscribirme", "Subscribe")}</button>
               </form>
             </div>
           </div>
           <div class="footer-bottom">
-            <span>© ${new Date().getFullYear()} Iglesia Rosa de Sarón · ${D.church.affiliation}</span>
-            <span>Hecho con ♥ por RDS Creative Team</span>
+            <span>© ${new Date().getFullYear()} ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")} · ${tx(D.church, "affiliation")}</span>
+            <span>${L("Hecho con ♥ por", "Made with ♥ by")} RDS Creative Team</span>
           </div>
         </div>
       </footer>
-      <div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-        <button class="close" aria-label="Cerrar">✕</button>
-        <button class="prev" aria-label="Anterior">${I.arrowL}</button>
+      <div class="lightbox" role="dialog" aria-modal="true" aria-label="${L("Foto ampliada", "Enlarged photo")}">
+        <button class="close" aria-label="${L("Cerrar", "Close")}">✕</button>
+        <button class="prev" aria-label="${L("Anterior", "Previous")}">${I.arrowL}</button>
         <img alt="">
-        <button class="next" aria-label="Siguiente">${I.arrowR}</button>
+        <button class="next" aria-label="${L("Siguiente", "Next")}">${I.arrowR}</button>
       </div>`;
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -187,7 +203,7 @@
     if (toggle) toggle.addEventListener("click", () => {
       const open = document.body.classList.toggle("menu-open");
       toggle.setAttribute("aria-expanded", open);
-      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      toggle.setAttribute("aria-label", open ? L("Cerrar menú", "Close menu") : L("Abrir menú", "Open menu"));
       menu.setAttribute("aria-hidden", !open);
     });
     $$("#mobile-menu a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
@@ -200,10 +216,10 @@
       const { now, liveNow, next } = serviceStatus();
       const live = liveNow && liveNow.s.live;
       $$("[data-live-pill]").forEach(p => p.classList.toggle("is-live", !!live));
-      $$("[data-live-text]").forEach(t => t.textContent = live ? "En vivo ahora" : "En línea");
+      $$("[data-live-text]").forEach(t => t.textContent = live ? L("En vivo ahora", "Live now") : L("En línea", "Online"));
       $$("[data-countdown]").forEach(el => {
         if (liveNow) {
-          el.innerHTML = `<b>¡Estamos reunidos ahora!</b> ${liveNow.s.name}${liveNow.s.live ? ` · <a href="mensajes.html#en-vivo" style="color:inherit">Míralo en vivo</a>` : ""}`;
+          el.innerHTML = `<b>${L("¡Estamos reunidos ahora!", "We're gathered right now!")}</b> ${tx(liveNow.s, "name")}${liveNow.s.live ? ` · <a href="mensajes.html#en-vivo" style="color:inherit">${L("Míralo en vivo", "Watch live")}</a>` : ""}`;
           return;
         }
         if (!next) return;
@@ -212,7 +228,7 @@
         const h = Math.floor(diff / 3600); diff -= h * 3600;
         const m = Math.floor(diff / 60); const s = Math.floor(diff - m * 60);
         const parts = (d ? `${d}d ` : "") + `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-        el.innerHTML = `Próximo: <strong>${next.s.name}</strong> · ${cap(DAYS[next.start.getDay()])} ${fmtTime(next.s.time)}<br>Comienza en <b>${parts}</b>`;
+        el.innerHTML = `${L("Próximo", "Next")}: <strong>${tx(next.s, "name")}</strong> · ${cap(DAYS[next.start.getDay()])} ${fmtTime(next.s.time)}<br>${L("Comienza en", "Starts in")} <b>${parts}</b>`;
       });
     };
     update();
@@ -223,7 +239,7 @@
   function renderServiceLists() {
     $$("[data-services]").forEach(ul => {
       ul.innerHTML = [...D.services].sort((a, b) => a.day - b.day)
-        .map(s => `<li><strong>${cap(DAYS[s.day])}</strong><span>${fmtTime(s.time)} · ${s.short}</span></li>`).join("");
+        .map(s => `<li><strong>${cap(DAYS[s.day])}</strong><span>${fmtTime(s.time)} · ${tx(s, "short")}</span></li>`).join("");
     });
   }
 
@@ -280,7 +296,7 @@
     const poster = opts.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     return `<div class="video" data-src="${src}">
       <img class="poster" src="${poster}" alt="" loading="lazy">
-      <button class="play" aria-label="Reproducir: ${title.replace(/"/g, "&quot;")}"><span>${I.play}</span></button>
+      <button class="play" aria-label="${L("Reproducir", "Play")}: ${title.replace(/"/g, "&quot;")}"><span>${I.play}</span></button>
     </div>`;
   }
   function initVideos(root = document) {
@@ -289,7 +305,7 @@
       if (!b || b.dataset.bound) return;
       b.dataset.bound = "1";
       b.addEventListener("click", () => {
-        v.innerHTML = `<iframe src="${v.dataset.src}" title="Video de Iglesia Rosa de Sarón" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        v.innerHTML = `<iframe src="${v.dataset.src}" title="${L("Video de Iglesia Rosa de Sarón", "Rosa de Sarón Church video")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       });
     });
   }
@@ -299,7 +315,7 @@
     return `<button class="msg-card reveal" data-play="${m.id}" data-title="${m.title.replace(/"/g, "&quot;")}">
       <div class="thumb"><img src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="" loading="lazy"><span class="dur">${m.dur}</span></div>
       <h3>${m.title}</h3>
-      <span class="meta">${m.speaker} · ${m.tags.join(" · ")}</span>
+      <span class="meta">${speaker(m.speaker)} · ${m.tags.map(tagName).join(" · ")}</span>
     </button>`;
   }
   function renderMessages() {
@@ -308,30 +324,30 @@
       const m = D.messages[0];
       feat.innerHTML = videoHTML(m.id, m.title);
       const t = $("[data-msg-feature-title]"); if (t) t.textContent = m.title;
-      const s = $("[data-msg-feature-speaker]"); if (s) s.textContent = `${m.speaker} · ${m.dur}`;
+      const s = $("[data-msg-feature-speaker]"); if (s) s.textContent = `${speaker(m.speaker)} · ${m.dur}`;
     }
     $$("[data-msg-list]").forEach(list => {
       const limit = +list.dataset.limit || D.messages.length;
       const start = +list.dataset.start || 0;
       const draw = tag => {
-        const items = D.messages.slice(start).filter(m => !tag || tag === "Todos" || m.tags.includes(tag)).slice(0, limit);
-        list.innerHTML = items.map(msgCard).join("") || `<p>No hay mensajes en esta categoría todavía.</p>`;
+        const items = D.messages.slice(start).filter(m => !tag || m.tags.includes(tag)).slice(0, limit);
+        list.innerHTML = items.map(msgCard).join("") || `<p>${L("No hay mensajes en esta categoría todavía.", "No messages in this category yet.")}</p>`;
         $$(".reveal", list).forEach(e => e.classList.add("in"));
         bindMsgClicks(list);
       };
       draw();
       const filters = $(list.dataset.filters || "#none");
       if (filters) {
-        const tags = ["Todos", ...new Set(D.messages.flatMap(m => m.tags))];
-        filters.innerHTML = tags.map((t, i) => `<button type="button" aria-pressed="${i === 0}">${t}</button>`).join("");
+        const tags = ["", ...new Set(D.messages.flatMap(m => m.tags))];
+        filters.innerHTML = tags.map((t, i) => `<button type="button" data-tag="${t}" aria-pressed="${i === 0}">${t ? tagName(t) : L("Todos", "All")}</button>`).join("");
         $$("button", filters).forEach(b => b.addEventListener("click", () => {
           $$("button", filters).forEach(x => x.setAttribute("aria-pressed", x === b));
-          draw(b.textContent);
+          draw(b.dataset.tag);
         }));
       }
     });
     const live = $("[data-live-embed]");
-    if (live) { live.innerHTML = videoHTML("live", "Transmisión en vivo", { live: true, poster: live.dataset.poster }); }
+    if (live) { live.innerHTML = videoHTML("live", L("Transmisión en vivo", "Live stream"), { live: true, poster: live.dataset.poster }); }
     initVideos();
   }
   function bindMsgClicks(root) {
@@ -343,7 +359,7 @@
         $("button.play", player).click();
         const t = $("[data-msg-feature-title]"); if (t) t.textContent = b.dataset.title;
         const m = D.messages.find(x => x.id === b.dataset.play);
-        const s = $("[data-msg-feature-speaker]"); if (s && m) s.textContent = `${m.speaker} · ${m.dur}`;
+        const s = $("[data-msg-feature-speaker]"); if (s && m) s.textContent = `${speaker(m.speaker)} · ${m.dur}`;
         player.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
         window.open(`https://www.youtube.com/watch?v=${b.dataset.play}`, "_blank", "noopener");
@@ -359,12 +375,12 @@
       const list = g.dataset.limit ? [...D.ministries].sort((a, b) => !!b.photo - !!a.photo) : D.ministries;
       g.innerHTML = list.slice(0, limit).map((m, i) => `
         <article class="min-card has-photo reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}" id="${m.key}">
-          ${m.photo ? `<div class="min-photo"><img src="${m.photo}" alt="${m.leaders}" loading="lazy"></div>`
+          ${m.photo ? `<div class="min-photo"><img src="${asset(m.photo)}" alt="${tx(m, "leaders")}" loading="lazy"></div>`
                     : `<div class="min-photo placeholder" aria-hidden="true">${I[m.icon] || I.heart}<span>RDS</span></div>`}
           <div class="ico">${I[m.icon] || I.heart}</div>
-          <h3>${m.name}</h3>
-          <p>${m.desc}</p>
-          <div class="leaders">${m.leaders}</div>
+          <h3>${tx(m, "name")}</h3>
+          <p>${tx(m, "desc")}</p>
+          <div class="leaders">${tx(m, "leaders")}</div>
         </article>`).join("");
     });
   }
@@ -375,11 +391,11 @@
     $$("[data-team]").forEach(g => {
       g.innerHTML = D.staff.map(p => p.photo ? `
         <figure class="person-card reveal">
-          <div class="pc-photo"><img src="${p.photo}" alt="${p.name}" loading="lazy"></div>
-          <figcaption><h3>${p.name}</h3><p>${p.role}</p></figcaption>
+          <div class="pc-photo"><img src="${asset(p.photo)}" alt="${tx(p, "name")}" loading="lazy"></div>
+          <figcaption><h3>${tx(p, "name")}</h3><p>${tx(p, "role")}</p></figcaption>
         </figure>` : `
         <div class="person reveal"><div class="avatar" aria-hidden="true">${initials(p.name)}</div>
-        <div><h3>${p.name}</h3><p>${p.role}</p></div></div>`).join("");
+        <div><h3>${tx(p, "name")}</h3><p>${tx(p, "role")}</p></div></div>`).join("");
     });
   }
 
@@ -389,18 +405,18 @@
     const d = new Date(from); d.setHours(0, 0, 0, 0);
     while (d <= to) {
       D.services.forEach(s => {
-        if (d.getDay() === s.day) list.push({ date: new Date(d), time: s.time, title: s.name, desc: s.desc, place: "Santuario principal", special: false });
+        if (d.getDay() === s.day) list.push({ date: new Date(d), time: s.time, title: tx(s, "name"), desc: tx(s, "desc"), place: L("Santuario principal", "Main sanctuary"), special: false });
       });
       d.setDate(d.getDate() + 1);
     }
     D.events.forEach(e => {
       const [y, m, dd] = e.date.split("-").map(Number);
       const dt = new Date(y, m - 1, dd);
-      if (dt >= from && dt <= to) list.push({ ...e, date: dt, special: true });
+      if (dt >= from && dt <= to) list.push({ ...e, title: tx(e, "title"), tag: tx(e, "tag"), place: tx(e, "place"), desc: tx(e, "desc"), img: asset(e.img), date: dt, special: true });
     });
     return list.sort((a, b) => a.date - b.date || (b.special - a.special) || (a.time || "99").localeCompare(b.time || "99"));
   }
-  const evTime = e => e.time ? fmtTime(e.time) : "Hora por confirmar";
+  const evTime = e => fmtTime(e.time);
   const evLabel = e => (e.time ? fmtTime(e.time) + " " : "") + e.title;
   function renderUpcoming() {
     $$("[data-upcoming]").forEach(g => {
@@ -418,10 +434,10 @@
       const photos = ["f05", "f10", "f20", "f15", "f06", "f21"];
       g.innerHTML = evs.map((e, i) => `
         <a class="event-card" href="eventos.html">
-          <div class="thumb"><img src="${e.img || `assets/img/fotos/${photos[i % photos.length]}.jpg`}" alt="" loading="lazy">
+          <div class="thumb"><img src="${e.img || `${B}assets/img/fotos/${photos[i % photos.length]}.jpg`}" alt="" loading="lazy">
             <div class="date-chip"><small>${MON_SHORT[e.date.getMonth()]}</small><b>${e.date.getDate()}</b></div></div>
           <div class="body">
-            ${e.special ? `<span class="pill gold">${e.tag || "Evento especial"}</span>` : '<span class="pill">Cada semana</span>'}
+            ${e.special ? `<span class="pill gold">${e.tag || L("Evento especial", "Special event")}</span>` : `<span class="pill">${L("Cada semana", "Every week")}</span>`}
             <h3>${e.title}</h3>
             <div class="meta"><span>${cap(DAYS[e.date.getDay()])} · ${evTime(e)}</span><span>${e.place || "RDS Fort Myers"}</span></div>
           </div>
@@ -437,7 +453,7 @@
     const today = churchNow(); today.setHours(0, 0, 0, 0);
     const draw = () => {
       const y = view.getFullYear(), m = view.getMonth();
-      title.textContent = `${MONTHS[m]} ${y}`;
+      title.textContent = `${cap(MONTHS[m])} ${y}`;
       const first = new Date(y, m, 1);
       const gridStart = new Date(first); gridStart.setDate(1 - first.getDay());
       const gridEnd = new Date(gridStart); gridEnd.setDate(gridStart.getDate() + 41);
@@ -457,9 +473,9 @@
         agenda.innerHTML = monthEvs.map(e => `
           <div class="agenda-item">
             <div class="d"><small>${DAYS_SHORT[e.date.getDay()]}</small><b>${e.date.getDate()}</b><small>${MON_SHORT[e.date.getMonth()]}</small></div>
-            <div><h3>${e.title} ${e.special ? `<span class="pill gold">${e.tag || "Especial"}</span>` : ""}</h3><p>${evTime(e)} · ${e.place || "Santuario principal"}${e.desc ? " — " + e.desc : ""}</p></div>
-            <a class="btn btn-outline" href="${icsHref(e)}" download="rds-evento.ics">+ Calendario</a>
-          </div>`).join("") || "<p>No hay más eventos este mes.</p>";
+            <div><h3>${e.title} ${e.special ? `<span class="pill gold">${e.tag || L("Especial", "Special")}</span>` : ""}</h3><p>${evTime(e)} · ${e.place || L("Santuario principal", "Main sanctuary")}${e.desc ? " — " + e.desc : ""}</p></div>
+            <a class="btn btn-outline" href="${icsHref(e)}" download="rds-evento.ics">+ ${L("Calendario", "Calendar")}</a>
+          </div>`).join("") || `<p>${L("No hay más eventos este mes.", "No more events this month.")}</p>`;
       }
     };
     $("[data-cal-prev]").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); draw(); });
@@ -485,7 +501,7 @@
       when = [`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(next)}`];
     }
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RDS//ES", "BEGIN:VEVENT",
-      ...when, `SUMMARY:${e.title} — Iglesia Rosa de Sarón`,
+      ...when, `SUMMARY:${e.title} — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}`,
       `LOCATION:${D.church.mapsQuery}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
   }
@@ -504,15 +520,15 @@
       $$("[data-mt]", el).forEach(x => {
         const k = x.dataset.mt;
         if (k === "month") x.textContent = cap(MONTHS[t.month]);
-        else if (k === "flyer") { x.src = t.flyer; if (x.parentElement.dataset.lightbox !== undefined) x.parentElement.dataset.lightbox = t.flyer; }
-        else x.textContent = t[k];
+        else if (k === "flyer") { x.src = asset(t.flyer); if (x.parentElement.dataset.lightbox !== undefined) x.parentElement.dataset.lightbox = asset(t.flyer); }
+        else x.textContent = tx(t, k);
       });
       const list = $("[data-mt-events]", el);
       if (list) {
         const evs = D.events.filter(e => { const [y, m] = e.date.split("-").map(Number); return y === t.year && m - 1 === t.month; });
         list.innerHTML = evs.map(e => {
           const d = new Date(...e.date.split("-").map((n, i) => i === 1 ? n - 1 : +n));
-          return `<li><span class="d">${d.getDate()}</span><span><b>${e.title}</b><small>${e.tag ? e.tag + " · " : ""}${cap(DAYS[d.getDay()])}</small></span></li>`;
+          return `<li><span class="d">${d.getDate()}</span><span><b>${tx(e, "title")}</b><small>${e.tag ? tx(e, "tag") + " · " : ""}${cap(DAYS[d.getDay()])}</small></span></li>`;
         }).join("");
       }
     });
@@ -558,7 +574,8 @@
   /* ---------- Rellenar datos de contacto ---------- */
   function fillData() {
     $$("[data-fill]").forEach(el => {
-      const v = el.dataset.fill.split(".").reduce((o, k) => o && o[k], D);
+      const path = el.dataset.fill.split("."), last = path.pop();
+      const v = tx(path.reduce((o, k) => o && o[k], D), last);
       if (v != null) el.textContent = v;
     });
     $$("[data-href]").forEach(el => {

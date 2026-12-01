@@ -65,7 +65,7 @@ p { margin: 0 0 1em; }
 .on-dark .eyebrow, .eyebrow.light { color: var(--gold-300); }
 .lead { font-size: clamp(1.08rem, 1.6vw, 1.3rem); color: var(--ink-2); max-width: 62ch; }
 .on-dark .lead { color: rgba(255, 255, 255, .78); }
-em.gold, .gold { color: var(--gold); font-style: italic; }
+em.gold, .gold { color: var(--gold); font-style: normal; }
 
 /* ---------- Botones ---------- */
 .btn {
@@ -119,6 +119,12 @@ em.gold, .gold { color: var(--gold); font-style: italic; }
 }
 .brand { flex: none; } .brand-text strong { white-space: nowrap; }
 .menu-toggle { flex: none; }
+.lang-switch {
+  flex: none; display: inline-grid; place-items: center; min-width: 42px; height: 34px; padding: 0 .6rem;
+  border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .45); font-size: .8rem; font-weight: 700;
+  letter-spacing: .08em; text-decoration: none; transition: background .2s, border-color .2s, color .2s;
+}
+.lang-switch:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-950); }
 .live-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa3b8; }
 .live-pill.is-live { background: #d62839; }
 .live-pill.is-live .dot { background: #fff; animation: pulse 1.4s infinite; }
@@ -178,7 +184,6 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
   filter: blur(10px);
 }
 .hero h1 { max-width: 14ch; text-shadow: 0 2px 4px rgba(0, 0, 0, .45), 0 10px 40px rgba(0, 0, 0, .55); }
-.hero h1 em { font-style: italic; color: var(--gold-300); }
 .hero .lead { color: rgba(255, 255, 255, .85); margin-bottom: 2rem; }
 
 /* Titular en tres líneas: la palabra clave de cada línea se ilumina por turnos */
@@ -186,17 +191,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
 .hero-title .ln { display: block; opacity: 0; transform: translateY(26px); animation: lineIn .9s var(--ease) forwards; }
 .hero-title .ln:nth-child(2) { animation-delay: .15s; }
 .hero-title .ln:nth-child(3) { animation-delay: .3s; }
-.hero-title em { position: relative; font-style: italic; color: var(--gold-300); }
-.hero-title em::after {
-  content: ""; position: absolute; left: 0; right: .1em; bottom: .02em; height: .09em; border-radius: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-300)); transform: scaleX(0); transform-origin: left;
-  animation: hlBar 9s infinite;
-}
-.hero-title .ln:nth-child(1) em::after { animation-delay: 1s; }
-.hero-title .ln:nth-child(2) em::after { animation-delay: 4s; }
-.hero-title .ln:nth-child(3) em::after { animation-delay: 7s; }
 @keyframes lineIn { to { opacity: 1; transform: none; } }
-@keyframes hlBar { 0%, 100% { transform: scaleX(0); } 6%, 30% { transform: scaleX(1); } 36% { transform: scaleX(0); transform-origin: right; } }
 .hero-sub {
   font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.55; color: rgba(255, 255, 255, .9); max-width: 34ch; margin-bottom: 2rem;
   padding-left: 1.1rem; border-left: 3px solid var(--gold); text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
@@ -213,7 +208,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
 }
 .theme-chip:hover { background: rgba(231, 177, 59, .26); }
 .theme-chip .spark { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy-950); font-size: .8rem; }
-.theme-chip b { color: var(--gold-300); font-family: var(--font-display); font-style: italic; font-size: 1.05rem; font-weight: 600; }
+.theme-chip b { color: var(--gold-300); font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
 .theme-chip .ref { opacity: .7; font-size: .8rem; }
 [hidden] { display: none !important; }
 
@@ -223,7 +218,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
 .month-theme .flyer { border: 0; padding: 0; background: none; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .4s var(--ease); }
 .month-theme .flyer:hover { transform: rotate(-1deg) scale(1.02); }
 .month-theme .flyer img { width: 100%; }
-.month-theme .big { font-family: var(--font-display); font-style: italic; font-size: clamp(3.5rem, 9vw, 7rem); line-height: .9; color: var(--gold); margin: 0 0 1rem; }
+.month-theme .big { font-family: var(--font-display); font-size: clamp(3.5rem, 9vw, 7rem); line-height: .9; color: var(--gold); margin: 0 0 1rem; }
 .month-theme blockquote { margin: 0 0 2rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.3; }
 .month-theme blockquote cite { display: block; font-family: var(--font-body); font-style: normal; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-300); margin-top: .7rem; }
 .mt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
@@ -426,7 +421,7 @@ section { position: relative; }
   background: radial-gradient(circle at 30% 20%, var(--royal), var(--navy-900) 70%);
 }
 .min-photo.placeholder svg { width: 38%; height: 38%; stroke-width: 1.2; }
-.min-photo.placeholder span { position: absolute; right: 1rem; bottom: .7rem; font-family: var(--font-display); font-style: italic; color: rgba(255, 255, 255, .25); font-size: 1.1rem; }
+.min-photo.placeholder span { position: absolute; right: 1rem; bottom: .7rem; font-family: var(--font-display); color: rgba(255, 255, 255, .25); font-size: 1.1rem; }
 .min-card.has-photo .ico { margin-top: -2.4rem; position: relative; box-shadow: 0 0 0 4px #fff; }
 /* Millennium Christian Academy */
 .mca { overflow: hidden; }

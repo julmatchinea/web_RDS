@@ -18,6 +18,11 @@ Sitio estático: **HTML + CSS + JavaScript**, sin dependencias ni proceso de com
 | `ofrendar.html` | Ofrendar en línea (Tithe.ly), por la app, en persona (QR) |
 | `contacto.html` | Contacto, petición de oración y "quiero conectarme" + mapa |
 
+### Versión en inglés
+
+Las mismas 8 páginas están traducidas en la carpeta **`en/`** (por ejemplo `en/index.html`). El botón **EN / ES** del menú lleva a la misma página en el otro idioma.
+Si cambias un texto en una página en español, cambia también su copia en `en/`. En `data.js`, los campos que terminan en `_en` (por ejemplo `title_en`) son el texto en inglés; si falta, se muestra el texto en español.
+
 ## Cómo actualizar el contenido
 
 Casi todo el contenido vive en **`assets/js/data.js`**:

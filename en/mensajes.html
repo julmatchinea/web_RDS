@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
+  <title>Messages and live stream · Rosa de Sarón Church</title>
+  <meta name="description" content="Watch live and listen to recent sermons from Rosa de Sarón Church in Fort Myers.">
+  <link rel="alternate" hreflang="es" href="../mensajes.html">
+  <link rel="alternate" hreflang="en" href="mensajes.html">
+  <link rel="icon" href="../assets/img/logo-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header" data-solid="true"></div>
+  <main id="main">
+    <section class="section on-dark" id="en-vivo" style="padding-top:calc(var(--header-h) + clamp(3rem,6vw,5rem))">
+      <div class="container msg-feature">
+        <div class="reveal" data-live-embed data-poster="../assets/img/fotos/f07.jpg"></div>
+        <div class="reveal reveal-d1">
+          <span class="eyebrow">RDS online</span>
+          <h1 style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Worship with us wherever you are</h1>
+          <p class="lead">We stream live on Sundays at 10:30 am and Wednesdays at 7:30 pm. Services are in Spanish.</p>
+          <div class="countdown" data-countdown aria-live="polite" style="border-top:0;padding-top:0;margin-bottom:1.5rem"></div>
+          <div class="hero-ctas">
+            <a class="btn btn-gold" data-href="links.youtube" target="_blank" rel="noopener"><span data-icon="yt"></span> YouTube</a>
+            <a class="btn btn-outline" data-href="links.facebook" target="_blank" rel="noopener"><span data-icon="fb"></span> Facebook</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Now playing</span><h2 data-msg-feature-title></h2><p class="lead" data-msg-feature-speaker></p></div>
+        </div>
+        <div class="reveal" data-msg-feature style="max-width:1000px"></div>
+      </div>
+    </section>
+
+    <section class="section on-sand">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Library · in Spanish</span><h2>Recent messages</h2></div><a class="link-arrow" data-href="links.youtube" target="_blank" rel="noopener">See all on YouTube</a></div>
+        <div class="filters" id="msg-filters" role="group" aria-label="Filter by category"></div>
+        <div class="msg-grid" data-msg-list data-filters="#msg-filters"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
