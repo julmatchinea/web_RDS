@@ -38,10 +38,18 @@ window.RDS = {
   currentSeries: { title: "Dios tu Sanador", title_en: "God Your Healer", note: "Tema 2026", note_en: "2026 theme" },
 
   /* Declaración de fe (pie de página) — BORRADOR: revisar con el Pastor */
-  /* Devocionales de RDS para la página "Biblia en un año" (opcional).
+  /* Devocionales de RDS para la página "Biblia en un año".
+     Se suben de 7 en 7 (cada domingo en la tarde). Cada uno aparece SOLO cuando llega su fecha.
      Clave = fecha "AAAA-MM-DD". Separa los párrafos con una línea en blanco (\n\n).
+     Los campos _en (inglés) son opcionales: si faltan, la página en inglés muestra el español.
      Ejemplo:
-     "2027-01-01": { author: "Pastor Jimiro Feliciano", text: "Primer párrafo...\n\nSegundo párrafo...", text_en: "First paragraph..." } */
+     "2027-01-04": {
+       title: "Un nuevo comienzo", title_en: "A new beginning",
+       verse: "He aquí, yo hago nuevas todas las cosas.", verse_en: "Behold, I am making all things new.",
+       ref: "Apocalipsis 21:5", ref_en: "Revelation 21:5",
+       author: "Pastor Jimiro Feliciano",
+       text: "Primer párrafo...\n\nSegundo párrafo...", text_en: "First paragraph...\n\nSecond paragraph..."
+     }, */
   devotionals: {},
 
   faith: "Creemos en un solo Dios verdadero, revelado como Padre, Hijo y Espíritu Santo; en la Biblia como la Palabra inspirada de Dios; en la salvación por gracia, por medio de la fe en Jesucristo, quien murió y resucitó; en el bautismo en el Espíritu Santo, en la sanidad divina y en el regreso de nuestro Señor. Como iglesia de las Asambleas de Dios, afirmamos sus 16 Verdades Fundamentales.",

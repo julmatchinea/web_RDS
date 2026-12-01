@@ -811,7 +811,8 @@
       const year = String(day.getFullYear());
       const daysDone = Object.keys(all).filter(k => k.startsWith(year) && (all[k] || []).length >= readingsFor(new Date(...k.split("-").map((n, i) => i === 1 ? n - 1 : +n))).length).length;
       const isToday = day.getTime() === today.getTime();
-      const dev = D.devotionals && D.devotionals[key];
+      const dev = key <= ymd(today) && D.devotionals && D.devotionals[key];
+      const devSoon = !dev && key > ymd(today) && D.devotionals && D.devotionals[key];
       $$("[data-bible-links]").forEach(ul => {
         ul.innerHTML = list.map(r => `<li><a href="${url(r.query)}"${ext}>${r.label}</a></li>`).join("") +
           `<li><a href="${url(full)}"${ext}>${L("Día completo", "Full day")}</a></li>`;
@@ -845,7 +846,13 @@
           </div>
           <p class="bp-note">${L("Las lecturas se abren en BibleGateway en una pestaña nueva. Para regresar, cierra esa pestaña o toca la pestaña de RDS. Al volver, marca “Leído”: tu progreso se guarda en este dispositivo.", "Readings open on BibleGateway in a new tab. To come back, close that tab or tap the RDS tab. When you return, check “Read”: your progress is saved on this device.")}</p>
           ${list.length === 3 ? `<p class="bp-note">${L("El Nuevo Testamento se lee de lunes a viernes. El fin de semana es buen momento para ponerte al día.", "The New Testament is read Monday to Friday. Weekends are a good time to catch up.")}</p>` : ""}
-          ${dev ? `<article class="bp-dev"><h2>${L("Devocional del día", "Daily devotional")}</h2>${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}${(tx(dev, "text") || "").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("")}</article>` : ""}
+          ${dev ? `<article class="bp-dev">
+            <span class="bp-kind">${L("Devocional del día", "Daily devotional")}</span>
+            <h2>${tx(dev, "title") || L("Devocional del día", "Daily devotional")}</h2>
+            ${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}
+            ${tx(dev, "verse") ? `<blockquote class="bp-verse">“${tx(dev, "verse")}”${tx(dev, "ref") ? `<cite>${tx(dev, "ref")}</cite>` : ""}</blockquote>` : ""}
+            ${(tx(dev, "text") || "").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("")}
+          </article>` : devSoon ? `<p class="bp-soon">${L("El devocional de este día estará disponible el", "This day's devotional will be available on")} ${fmtDay(day, true)}.</p>` : ""}
         </div>`;
       $$("[data-shift]", host).forEach(b => b.addEventListener("click", () => go(shift(+b.dataset.shift))));
       $$("[data-today]", host).forEach(b => b.addEventListener("click", () => go(new Date(today))));
