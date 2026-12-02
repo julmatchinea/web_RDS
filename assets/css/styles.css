@@ -1127,3 +1127,131 @@ button.bp-day:hover { background: var(--sky-50); }
 
 /* Pantallas medianas: solo el logo, para que el nombre no choque con el menú */
 @media (min-width: 1021px) and (max-width: 1320px) { .brand-text { display: none; } }
+
+/* ---------- Nosotros: Quiénes somos, Misión y visión, Lo que creemos, Valores ---------- */
+:root { --rds-red: #d7262c; --rds-blue: #2456d6; }
+.ab-hero-verse { margin: 1.4rem 0 0; padding: .9rem 1.2rem; border-left: 4px solid var(--sky); background: rgba(255, 255, 255, .1); border-radius: 0 8px 8px 0; max-width: 48ch; color: #fff; font-weight: 500; }
+.ab-hero-verse cite, .ab-quote cite { display: block; margin-top: .4rem; font-style: normal; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
+
+/* Quiénes somos */
+.ab-facts { display: flex; flex-wrap: wrap; gap: 1.2rem 2.8rem; margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.ab-facts div { display: flex; flex-direction: column; }
+.ab-facts b { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; color: var(--navy-900); line-height: 1; }
+.ab-facts span { font-size: .92rem; color: var(--ink-2); margin-top: .4rem; }
+.ab-logo { background: var(--gray-50); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.ab-logo img { display: block; width: min(320px, 80%); height: auto; margin: 0 auto 1.4rem; }
+.ab-logo h3 { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--royal-600); margin: 0 0 .8rem; }
+.ab-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.ab-parts li { background: #fff; border-radius: 10px; padding: .9rem 1.1rem; border-left: 5px solid var(--c); transition: transform .25s var(--ease), box-shadow .25s; }
+.ab-parts li:hover { transform: translateX(5px); box-shadow: 0 12px 26px -14px rgba(6, 53, 75, .35); }
+.ab-parts b { display: block; color: var(--c); font-size: 1.05rem; }
+.ab-parts span { color: var(--ink-2); font-size: .95rem; }
+.ab-tagline { margin: 1.1rem 0 0; text-align: center; font-weight: 700; color: var(--navy-900); }
+
+/* Lema: tres bloques de color */
+.ab-motto { display: grid; grid-template-columns: repeat(3, 1fr); }
+.ab-motto a { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(220px, 26vw, 330px); padding: clamp(1.4rem, 3vw, 2.4rem); text-decoration: none; color: #fff; background: var(--c); transition: filter .25s; }
+.ab-motto a:hover { filter: brightness(1.15); }
+.ab-motto small { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.ab-motto b { font-size: clamp(2.1rem, 4.4vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: .45rem 0 .7rem; }
+.ab-motto span { max-width: 30ch; opacity: .92; }
+.ab-motto a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Misión */
+.ab-head { max-width: 780px; margin-bottom: 2.4rem; }
+.ab-statement { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -.02em; color: var(--navy-900); line-height: 1.25; margin: .4rem 0 1.1rem; }
+.ab-quote { margin: 0; padding: .9rem 1.2rem; border-left: 4px solid var(--royal-600); background: #fff; border-radius: 0 8px 8px 0; color: var(--navy-900); font-weight: 500; }
+.ab-quote cite { color: var(--royal-600); }
+.ab-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.ab-card { background: #fff; border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2rem); border-top: 6px solid var(--c); box-shadow: 0 2px 14px rgba(6, 53, 75, .08); transition: transform .3s var(--ease), box-shadow .3s; }
+.ab-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(6, 53, 75, .3); }
+.ab-num { font-size: 2.6rem; font-weight: 800; color: var(--c); line-height: 1; letter-spacing: -.04em; }
+.ab-card h3 { font-size: 1.35rem; margin: .6rem 0 .25rem; }
+.ab-ref { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 .8rem; }
+.ab-card p:last-child { color: var(--ink-2); margin: 0; }
+
+/* Visión */
+.ab-vision { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+.ab-vision-card { background: var(--navy-900); color: #fff; border-radius: var(--radius); padding: clamp(1.8rem, 4vw, 3rem); display: flex; flex-direction: column; justify-content: center; }
+.ab-vision-card h2 { color: #fff; margin: .3rem 0 0; }
+.ab-vision-card p { font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 600; line-height: 1.4; margin: 1rem 0 0; color: #fff; }
+.ab-found { display: grid; gap: 1.2rem; }
+.ab-found article { background: #fff; border-radius: var(--radius); padding: 1.4rem 1.6rem; border: 1px solid var(--line); }
+.ab-found h3 { font-size: 1.1rem; margin: 0 0 .9rem; }
+.ab-found h3 small { color: var(--ink-2); font-weight: 600; font-size: .85rem; margin-left: .35rem; }
+.ab-found ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.ab-found li { display: grid; grid-template-columns: 1fr 28px 1fr; align-items: center; gap: .8rem; padding: .6rem .9rem; border-radius: 8px; background: var(--gray-50); transition: background .2s; }
+.ab-found li:hover { background: var(--sky-50); }
+.ab-found li i { position: relative; height: 2px; background: var(--royal-600); }
+.ab-found li i::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 2px solid var(--royal-600); border-right: 2px solid var(--royal-600); transform: rotate(45deg); }
+.ab-found li b { color: var(--royal-600); }
+
+/* Propósito en acción */
+.ab-subhead { margin: clamp(3rem, 6vw, 4.5rem) 0 1.4rem; max-width: 720px; }
+.ab-subhead h2 { margin-bottom: .3rem; }
+.ab-subhead p { color: var(--ink-2); margin: 0; }
+.ab-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.ab-step { background: #fff; border-radius: var(--radius); padding: 1.6rem; border: 1.5px solid var(--line); transition: border-color .25s, transform .3s var(--ease); }
+.ab-step:hover { border-color: var(--royal-600); transform: translateY(-3px); }
+.ab-step span { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--navy-900); color: #fff; font-weight: 800; transition: background .25s; }
+.ab-step:hover span { background: var(--royal-600); }
+.ab-step h3 { margin: .9rem 0 .4rem; font-size: 1.3rem; }
+.ab-step p { margin: 0; color: var(--ink-2); }
+
+/* Lo que creemos */
+.ab-truths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.ab-truth { background: var(--gray-50); border-radius: var(--radius); padding: 1.5rem; transition: background .25s, color .25s, transform .3s var(--ease); }
+.ab-truth:hover { background: var(--navy-900); color: #fff; transform: translateY(-4px); }
+.ab-truth b { display: block; font-size: 2.2rem; font-weight: 800; color: var(--royal-600); line-height: 1; transition: color .25s; }
+.ab-truth h3 { font-size: 1.15rem; margin: .8rem 0 .5rem; transition: color .25s; }
+.ab-truth p { margin: 0; color: var(--ink-2); font-size: .98rem; transition: color .25s; }
+.ab-truth:hover b { color: var(--sky); }
+.ab-truth:hover h3 { color: #fff; }
+.ab-truth:hover p { color: rgba(255, 255, 255, .85); }
+.ab-ord { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+.ab-ord article { border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.2rem); color: #fff; background: var(--c); transition: transform .3s var(--ease); }
+.ab-ord article:hover { transform: translateY(-4px); }
+.ab-ord small { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.ab-ord h3 { font-size: 1.5rem; margin: .3rem 0 .8rem; color: #fff; }
+.ab-ord ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .6rem; }
+.ab-note { margin: 1.4rem 0 0; color: var(--ink-2); max-width: 80ch; }
+
+/* Valores (fondo oscuro, con pestañas) */
+#valores .seg { background: rgba(255, 255, 255, .1); }
+#valores .seg button { color: rgba(255, 255, 255, .82); font: inherit; font-weight: 700; cursor: pointer; }
+#valores .seg button[aria-selected="true"] { background: #fff; color: var(--navy-900); }
+.ab-chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .8rem; }
+.ab-chips[hidden] { display: none; }
+.ab-chips li { padding: 1.15rem 1.25rem; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); font-weight: 600; font-size: 1.05rem; transition: background .2s, color .2s, transform .25s var(--ease); }
+.ab-chips li:hover { background: #fff; color: var(--navy-900); transform: translateY(-3px); }
+.ab-chips b { display: block; font-size: .8rem; letter-spacing: .08em; color: var(--sky); margin-bottom: .35rem; }
+.ab-chips li:hover b { color: var(--royal-600); }
+.ab-panel-intro { color: rgba(255, 255, 255, .8); margin: 0 0 1.2rem; max-width: 70ch; }
+
+@media (max-width: 900px) {
+  .ab-three, .ab-steps, .ab-vision, .ab-ord, .ab-motto { grid-template-columns: 1fr; }
+  .ab-motto a { min-height: 180px; }
+  .ab-truths { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .ab-truths { grid-template-columns: 1fr; }
+  .ab-found li { grid-template-columns: 1fr 22px 1fr; gap: .5rem; font-size: .95rem; }
+}
+#mision .ab-vision-card .eyebrow { color: var(--sky); }
+.ab-chips.c3 { grid-template-columns: repeat(3, 1fr); }
+.ab-chips.c4 { grid-template-columns: repeat(4, 1fr); }
+.ab-chips.c5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1020px) { .ab-chips.c4, .ab-chips.c5 { grid-template-columns: repeat(2, 1fr); } .ab-chips.c3 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .ab-chips.c3, .ab-chips.c4, .ab-chips.c5 { grid-template-columns: 1fr 1fr; } }
+
+/* Nosotros corto + página "Lo que creemos" */
+.ab-vision-solo { grid-template-columns: 1fr; }
+.ab-truths-short .ab-truth { text-decoration: none; color: var(--ink); display: block; }
+.ab-truths-short .ab-truth h3 { margin-bottom: 0; }
+.ab-more { margin-top: 1.8rem; display: inline-flex; align-items: center; gap: .6rem; }
+.ab-found-2 { grid-template-columns: 1fr 1fr; }
+.ab-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
+.ab-jump a { color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .45); transition: background .2s, color .2s, border-color .2s; }
+.ab-jump a:hover { background: #fff; color: var(--navy-900); border-color: #fff; }
+#ordenanzas, #proposito { scroll-margin-top: 100px; }
+@media (max-width: 900px) { .ab-found-2 { grid-template-columns: 1fr; } }

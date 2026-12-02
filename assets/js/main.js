@@ -120,7 +120,8 @@
     { t: L("Nosotros", "About"), h: "nosotros.html", items: [
       ["nosotros.html#identidad", L("Quiénes somos", "Who we are")],
       ["nosotros.html#mision", L("Misión y visión", "Mission & vision")],
-      ["nosotros.html#valores", L("Lo que creemos", "What we believe")],
+      ["creemos.html", L("Lo que creemos", "What we believe")],
+      ["creemos.html#valores", L("Nuestros valores", "Our values")],
       ["nosotros.html#liderazgo", L("Pastores principales", "Senior pastors")],
       ["nosotros.html#equipo", L("Equipo pastoral", "Pastoral team")],
       ["ministerios.html", L("Ministerios", "Ministries")],

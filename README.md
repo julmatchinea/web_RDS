@@ -11,7 +11,8 @@ Sitio estático: **HTML + CSS + JavaScript**, sin dependencias ni proceso de com
 |---|---|
 | `index.html` | Inicio: hero, horarios con cuenta regresiva, formas de conectar, último mensaje, 5 propósitos, próximos eventos, tema del año, ministerios, galería, ofrendas, mapa |
 | `visita.html` | Planifica tu visita: horarios, qué esperar, niños, mapa, preguntas frecuentes, formulario "avísanos que vienes" |
-| `nosotros.html` | Identidad, misión, visión, pilares, valores cardinales, pastores y equipo pastoral |
+| `nosotros.html` | Quiénes somos, lema, misión, visión, resumen de lo que creemos, pastores y equipo pastoral |
+| `creemos.html` | Lo que creemos: verdades cardinales, ordenanzas, fundamentos, propósito en acción, valores y ritmo de vida |
 | `ministerios.html` | Todos los ministerios con sus líderes + Millennium Christian Academy |
 | `mensajes.html` | Transmisión en vivo (YouTube) + biblioteca de mensajes con filtros |
 | `eventos.html` | Próximos eventos + calendario mensual / lista, botón "agregar a mi calendario" |
