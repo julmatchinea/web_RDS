@@ -176,7 +176,7 @@
         <div class="bar">
           <div class="bar-left">
             <a class="brand" href="index.html" aria-label="${L("Iglesia Rosa de Sarón — inicio", "Rosa de Sarón Church — home")}">
-              <img src="${B}assets/img/logo-rds.png" alt="" width="86" height="42">
+              <img src="${B}assets/img/logo-rds.png" alt="" width="81" height="42">
               <span class="brand-text"><strong>Rosa de Sarón</strong></span>
             </a>
             <a class="new-link" href="visita.html">${L("¿Nuevo en RDS?", "New to RDS?")}<span class="chev chev-r" aria-hidden="true"></span></a>
@@ -236,7 +236,7 @@
           <div class="footer-top">
             ${GROUPS.map(([title, items]) => `<div><h4>${title}</h4><ul>${items.map(groupLink).join("")}</ul></div>`).join("")}
             <div class="footer-brand">
-              <img src="${B}assets/img/logo-rds.png" alt="RDS — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}" width="118" height="58">
+              <img src="${B}assets/img/logo-rds.png" alt="RDS — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}" width="112" height="58">
               <div class="socials">${socials()}</div>
               <form class="newsletter" data-mailto="${L("Quiero recibir el boletín de RDS", "I want to receive the RDS newsletter")}">
                 <label for="nl-email">${L("Recibe noticias de RDS", "Get RDS updates")}</label>
