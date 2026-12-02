@@ -185,7 +185,9 @@ window.RDS = {
     give: "https://give.tithe.ly/?formId=130296b4-1351-43e9-a965-7df7ff4e892a",
     appIOS: "https://apps.apple.com/us/app/church-app-tithe-ly/id565301194",
     appAndroid: "https://play.google.com/store/apps/details?id=com.churchlinkapp",
-    mca: "https://www.millenniumchristian.academy"
+    mca: "https://www.millenniumchristian.academy",
+    /* Formulario de registro del Ministerio de Niños (Breeze). El código QR de ninos.html abre este mismo formulario. */
+    kidsForm: "https://rosadesaronassemblyofgod.breezechms.com/form/f4e30f"
   },
 
   /* day: 0 = domingo … 6 = sábado · hora en formato 24h · dur en minutos */
@@ -241,8 +243,8 @@ window.RDS = {
      page: (opcional) página propia del ministerio, por ejemplo "ministerios/jovenes.html".
            Cada tarjeta es una "puerta": sin page muestra "Próximamente"; con page se vuelve un enlace "Entrar". */
   ministries: [
-    { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Rev. Martha Chinea",
-      desc: "Un lugar seguro y divertido donde los niños conocen a Jesús con enseñanza a su nivel cada domingo.", desc_en: "A safe and fun place where kids get to know Jesus, with teaching at their level every Sunday." },
+    { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html",
+      desc: "Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.", desc_en: "A safe, joy-filled place where kids, from babies to 5th grade, get to know Jesus every Sunday and Wednesday." },
     { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", photo: "assets/img/equipo/equipo-03.jpg",
       desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma.", desc_en: "A generation passionate about God: worship, the Word and friendships that transform." },
     { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jhoel & Joanna Patterson", photo: "assets/img/equipo/equipo-04.jpg",

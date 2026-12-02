@@ -131,7 +131,7 @@
     { t: L("Próximos pasos", "Next steps"), h: "visita.html", items: [
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
       ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
-      ["visita.html#ninos", L("Iglesia de Niños", "Children's Church")],
+      ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
       ["contacto.html#oracion", L("Bautismo", "Baptism")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
@@ -453,11 +453,11 @@
       // En vistas resumidas (Inicio) se muestran primero los que tienen foto
       const list = g.dataset.limit ? [...D.ministries].sort((a, b) => !!b.photo - !!a.photo) : D.ministries;
       // Cada ministerio es una "puerta": la foto es la hoja que se abre y deja ver el acceso.
-      // Cuando un ministerio tenga su propia página, agrega page: "ministerios/clave.html" en data.js.
+      // Cuando un ministerio tenga su propia página, agrega page: "clave.html" en data.js (y crea también en/clave.html).
       g.innerHTML = list.slice(0, limit).map((m, i) => {
         const name = tx(m, "name");
         const tag = m.page ? "a" : "div";
-        const href = m.page ? ` href="${asset(m.page)}"` : "";
+        const href = m.page ? ` href="${m.page}"` : ""; // misma carpeta en cada idioma
         return `
         <${tag} class="door-card reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}" id="${m.key}"${href} tabindex="0">
           <div class="door">
@@ -677,7 +677,7 @@
     });
     $$("[data-href]").forEach(el => {
       const v = el.dataset.href.split(".").reduce((o, k) => o && o[k], D);
-      if (v) el.href = v;
+      if (v) { el.href = v; if (el.hasAttribute("data-ext")) { el.target = "_blank"; el.rel = "noopener"; } }
     });
     $$("[data-icon]").forEach(el => el.innerHTML = I[el.dataset.icon] || "");
     $$(".socials:empty").forEach(el => el.innerHTML = socials());
