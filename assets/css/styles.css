@@ -1133,6 +1133,7 @@ button.bp-day:hover { background: var(--sky-50); }
 .bp-passage a:hover { background: var(--navy-900); color: #fff; }
 .bp-motto { margin: 2rem 0 0; padding: 1.2rem 1.4rem; border-radius: 10px; background: var(--navy-900); color: #fff; font-size: 1.05rem; font-weight: 600; line-height: 1.55; }
 .bp-motto cite { display: block; margin-top: .5rem; font-style: normal; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.bp-motto-verse { display: block; margin-top: .7rem; font-weight: 400; font-style: italic; opacity: .9; }
 .bp-next { display: grid; gap: .35rem; border-style: solid; }
 .bp-next b { font-size: 1.3rem; color: var(--navy-900); }
 .bp-soon { margin-top: 2rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: #fff; border: 1px dashed var(--line); color: var(--ink-2); max-width: none; margin-bottom: 2rem; }

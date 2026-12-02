@@ -821,7 +821,7 @@
           ${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}
           ${tx(dev, "verse") ? `<blockquote class="bp-verse">“${tx(dev, "verse")}”${tx(dev, "ref") ? `<cite>${tx(dev, "ref")}</cite>` : ""}</blockquote>` : ""}
           ${shown.length ? `<div class="bp-passage"><span>${L("Pasaje bíblico", "Bible passage")}</span>${shown.map((p, i) => `<a href="${url(query[i] || p)}"${ext}>${p}<span class="bp-ext" aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}
-          ${se && se.motto ? `<blockquote class="bp-motto">«${tx(se, "motto")}»${tx(se, "mottoRef") ? `<cite>${tx(se, "mottoRef")}</cite>` : ""}</blockquote>` : ""}
+          ${se && se.motto ? `<blockquote class="bp-motto">«${tx(se, "motto")}»${tx(se, "mottoVerse") ? `<span class="bp-motto-verse">${tx(se, "mottoVerse")}</span>` : ""}${tx(se, "mottoRef") ? `<cite>${tx(se, "mottoRef")}</cite>` : ""}</blockquote>` : ""}
         </div>
         <div class="bp-dev-body">
           ${tx(dev, "intro") ? `<h3>${L("Introducción para reflexionar", "Introduction to reflect on")}</h3>${paras(tx(dev, "intro"))}` : ""}

@@ -60,6 +60,14 @@ window.RDS = {
       motto: "Llegó la Navidad... porque llegó Jesús; y cuando Jesús llega, la esperanza renace, las promesas se cumplen y una nueva historia comienza.",
       mottoRef: "Basado en Lucas 2:10-11", mottoRef_en: "Based on Luke 2:10-11",
       days: 7
+    },
+    "viviendo-la-navidad": {
+      title: "Viviendo la Navidad",
+      subtitle: "Más que celebrar la Navidad, somos llamados a vivir cada día las verdades que el nacimiento de Cristo nos revela.",
+      motto: "Viviendo la Navidad es permitir que Cristo nazca cada día en nuestras decisiones, brille en nuestras acciones y se refleje en nuestra forma de amar.",
+      mottoVerse: "«Y el Verbo se hizo carne, y habitó entre nosotros.»",   // versículo que acompaña el lema (opcional)
+      mottoRef: "Juan 1:14", mottoRef_en: "John 1:14",
+      days: 7
     }
   },
   devotionals: {
@@ -112,6 +120,57 @@ window.RDS = {
       passage: "Lucas 2:11; 2 Corintios 5:17", passage_en: "Luke 2:11; 2 Corinthians 5:17",
       intro: "La esencia de la Navidad no son los regalos, las luces ni las celebraciones, sino Jesús. El anuncio del ángel fue claro: os ha nacido un Salvador, que es Cristo el Señor. Él vino para salvar, restaurar y reconciliar a la humanidad con Dios. Todo lo demás es decoración; Cristo es el centro.",
       thought: "Cristo sigue transformando vidas. Pablo declara que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron y todas son hechas nuevas. No importa cuán difícil haya sido este año, Dios tiene poder para hacer nuevas todas las cosas. Él puede sanar heridas, restaurar relaciones y devolver el propósito. La Navidad es una invitación a comenzar de nuevo, a caminar en fe y a recibir el propósito eterno que Él preparó para ti. Si nunca le has abierto tu corazón, hoy puede ser tu nuevo comienzo. Y si ya le conoces, renueva tu entrega. Que esta Navidad no solo se celebre en tu casa, sino que se viva en tu corazón. Él nació en Belén para nacer también en ti. Recíbelo hoy como Salvador y Señor, y comienza a escribir con Él una nueva historia."
+    },
+
+    /* ===== Serie 02 · Viviendo la Navidad · 13 al 19 de diciembre de 2026 ===== */
+    "2026-12-13": {
+      series: "viviendo-la-navidad", n: 1,
+      title: "Viviendo la Navidad… con un corazón disponible",
+      passage: "Lucas 1:38", passage_en: "Luke 1:38",
+      intro: "Cuando el ángel Gabriel anunció a María el propósito de Dios para su vida, ella no tenía todas las respuestas. Era joven, sencilla y sabía que aquel llamado traería preguntas y desafíos. Sin embargo, respondió con una actitud de total rendición: «Hágase conmigo conforme a tu palabra». La Navidad comenzó en el corazón de una mujer dispuesta a creer y obedecer. La obra de Dios siempre encuentra espacio en corazones abiertos a Su voluntad.",
+      thought: "Dios sigue buscando personas disponibles más que personas perfectas. No necesitas tenerlo todo resuelto; necesitas un sí sincero. Cuando entregas tus planes al Señor, Él transforma lo ordinario en extraordinario. Esta temporada es una invitación a decir nuevamente: «Aquí estoy». El cielo aún responde a corazones dispuestos, y Dios abrirá nuevas oportunidades para quienes caminan en obediencia. Lo que hoy parece imposible se convertirá en testimonio del poder de Dios en tu vida. Esta Navidad, pon sobre el altar tus sueños, tu tiempo y tus talentos. Un corazón disponible es el lugar donde Dios escribe Sus mejores historias. Como María, quizás no entiendas todo el camino, pero puedes confiar plenamente en Aquel que te llamó y que es fiel para completar la obra."
+    },
+    "2026-12-14": {
+      series: "viviendo-la-navidad", n: 2,
+      title: "Viviendo la Navidad… caminando en esperanza",
+      passage: "Romanos 15:13", passage_en: "Romans 15:13",
+      intro: "La primera Navidad llegó en un tiempo de gran expectativa. Después de siglos de silencio profético, el pueblo seguía esperando la llegada del Mesías, y Dios respondió enviando a Jesús. Pablo describe al Señor como el Dios de esperanza, que nos llena de gozo y paz en el creer. La esperanza bíblica no es un deseo incierto; es la confianza firme de que Dios cumplirá lo que ha prometido.",
+      thought: "Aunque algunas puertas parezcan cerradas, Dios sigue obrando detrás de escena. Lo que tú no ves, Él ya lo está ordenando. La esperanza que nace en Cristo fortalece el alma y renueva las fuerzas. Declara hoy que tus mejores días no quedaron atrás. El Señor está preparando caminos nuevos y oportunidades inesperadas. Lo que has esperado con fe comenzará a tomar forma conforme avances confiando en Su palabra. Esta Navidad, no camines mirando lo que perdiste, sino lo que Dios prometió. Llena tu boca de fe, tu corazón de gozo y tus pasos de confianza. La esperanza en Cristo nunca avergüenza. El mismo Dios que cumplió la promesa de enviar a Su Hijo cumplirá también cada palabra que ha hablado sobre tu vida y tu casa."
+    },
+    "2026-12-15": {
+      series: "viviendo-la-navidad", n: 3,
+      title: "Viviendo la Navidad… reflejando la luz de Cristo",
+      passage: "Mateo 5:14-16", passage_en: "Matthew 5:14-16",
+      intro: "Jesús vino como la Luz del mundo para disipar la oscuridad del pecado, el temor y la desesperanza. Pero en el Sermón del Monte también nos dijo algo asombroso: «Vosotros sois la luz del mundo». Quienes hemos recibido esa luz somos llamados a reflejarla en medio de nuestra familia, comunidad y entorno, para que otros vean nuestras buenas obras y glorifiquen al Padre que está en los cielos.",
+      thought: "Hay personas a tu alrededor que necesitan ver la luz de Cristo reflejada en tu vida. Tal vez no lean la Biblia, pero sí leen tu manera de vivir. Tu testimonio será una respuesta para quienes buscan dirección. Dios te posicionará estratégicamente para influenciar, inspirar y bendecir a otros. No escondas lo que Dios ha puesto en ti; tu luz brillará con mayor intensidad en esta nueva temporada. Esta Navidad, deja que tu bondad, tu paciencia y tu fe hablen más fuerte que las luces de la calle. Una vida encendida por Cristo ilumina a muchos. No subestimes el poder de una vida coherente: una sola lámpara encendida basta para que otros encuentren el camino hacia el Salvador."
+    },
+    "2026-12-16": {
+      series: "viviendo-la-navidad", n: 4,
+      title: "Viviendo la Navidad… sirviendo con amor",
+      passage: "Marcos 10:45", passage_en: "Mark 10:45",
+      intro: "El Rey del universo eligió nacer en humildad, en un pesebre y no en un palacio. Toda Su vida fue una expresión de servicio, desde sanar a los enfermos hasta lavar los pies de Sus discípulos. Jesús declaró que no vino para ser servido, sino para servir y dar Su vida en rescate por muchos. Así nos enseñó que la verdadera grandeza no está en ser servidos, sino en servir a otros con amor.",
+      thought: "Cada acto de amor sembrado en favor de otros produce frutos eternos. Una palabra de aliento, una visita, una mano extendida: nada de eso pasa desapercibido en el cielo. Dios honra a quienes sirven con un corazón sincero. La semilla de servicio que hoy plantas será una cosecha de favor, influencia y bendición mañana. El Señor abrirá puertas donde tu disposición a servir refleje el carácter de Cristo. Esta Navidad, mira a tu alrededor y pregúntale a Dios a quién puedes bendecir. El mejor regalo que puedes dar es el amor de Cristo expresado en acción. Sirve en tu hogar, en tu iglesia y en tu comunidad con alegría, sabiendo que lo que haces por otros, lo haces para el Señor."
+    },
+    "2026-12-17": {
+      series: "viviendo-la-navidad", n: 5,
+      title: "Viviendo la Navidad… adorando en toda circunstancia",
+      passage: "Lucas 2:13-14", passage_en: "Luke 2:13-14",
+      intro: "La llegada de Jesús provocó adoración en los cielos y en la tierra. Una multitud de las huestes celestiales alabó a Dios diciendo: «¡Gloria a Dios en las alturas!». Aquella adoración no ocurrió en un templo, sino en un campo, de noche, ante unos pastores sencillos. La adoración verdadera no depende de las circunstancias; nace del reconocimiento de quién es Dios y de Su fidelidad.",
+      thought: "Mientras adoras, tu perspectiva cambia y tu fe se fortalece. Dios habita en medio de la alabanza de Su pueblo. Lo que te preocupaba comenzará a perder fuerza cuando enfoques tu mirada en el Señor. La adoración no niega el problema, pero coloca a Dios por encima de él. En esta temporada experimentarás una renovación espiritual que llenará tu corazón de paz y confianza. Esta Navidad, no permitas que el afán, la prisa o la tristeza apaguen tu canto. Adora en la abundancia y en la escasez, en la alegría y en la prueba. Donde hay adoración, hay presencia de Dios. Y donde está Su presencia, hay plenitud de gozo, nuevas fuerzas y la certeza de que Él sigue en control de todo."
+    },
+    "2026-12-18": {
+      series: "viviendo-la-navidad", n: 6,
+      title: "Viviendo la Navidad… compartiendo buenas noticias",
+      passage: "Lucas 2:17-18", passage_en: "Luke 2:17-18",
+      intro: "Los pastores no guardaron para sí el mensaje que habían recibido. Después de encontrar al Niño Jesús, tal como el ángel les había dicho, dieron a conocer a otros lo que habían visto y oído, y todos los que escuchaban se maravillaban. Un encuentro genuino con Cristo siempre produce un deseo de compartirlo.",
+      thought: "Dios te ha confiado un mensaje de esperanza para quienes te rodean. No necesitas un púlpito para anunciar a Cristo; tu mesa, tu trabajo y tu vecindario son campos preparados. Tus palabras tendrán un impacto mayor de lo que imaginas. El Señor abrirá conversaciones divinas y oportunidades para animar corazones. Donde compartas fe, esperanza y amor, Él producirá transformación y vida. Esta temporada, muchas personas están más abiertas a hablar de Dios que en cualquier otro momento del año. Aprovecha cada encuentro. Invita, ora, comparte tu testimonio. La mejor noticia de la Navidad merece ser contada, y Dios quiere contarla a través de ti. No subestimes una conversación sencilla; a veces una palabra dicha con amor es la semilla que Dios usa para transformar una vida entera para siempre."
+    },
+    "2026-12-19": {
+      series: "viviendo-la-navidad", n: 7,
+      title: "Viviendo la Navidad… llevando a Cristo todos los días",
+      passage: "Colosenses 2:6-7", passage_en: "Colossians 2:6-7",
+      intro: "La Navidad no termina cuando concluye una celebración o cambia el calendario. Pablo exhorta a los creyentes a andar en Cristo de la misma manera en que le recibieron: arraigados, sobreedificados y confirmados en la fe, abundando en acciones de gracias. El propósito de Dios es que Cristo viva y gobierne cada área de nuestra vida durante todo el año.",
+      thought: "Dios está llamándote a una fe constante y madura. La misma presencia de Cristo que celebras en Navidad quiere acompañarte cada día, en lo cotidiano y en lo extraordinario. El próximo año puede convertirse en una temporada de crecimiento, estabilidad y fruto espiritual. Permanece arraigado en Jesús, porque donde Él gobierna, florecen la paz, el propósito y la bendición. Cuando se apaguen las luces y se guarden los adornos, que tu fe siga encendida. Lleva a Cristo a tus decisiones, a tu hogar y a tu trabajo. Vivir la Navidad es dejar que Jesús sea el Señor de cada día del año. Que este nuevo tiempo te encuentre firme, agradecido y lleno de Su presencia, caminando cada paso tomado de Su mano."
     }
   },
 
