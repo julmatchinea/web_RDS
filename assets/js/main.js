@@ -713,6 +713,24 @@
 
   /* ---------- Efectos: luz que sigue el cursor en tarjetas + barra de progreso ---------- */
   function initFx() {
+    // Tarjetas "Para tu familia" en celular: se enciende la que pasa por el centro de la pantalla
+    const fam = $$(".hl-fam");
+    if (fam.length && matchMedia("(hover: none)").matches) {
+      let ticking = false;
+      const light = () => {
+        ticking = false;
+        const mid = innerHeight / 2;
+        let best = null, dist = innerHeight * 0.3; // solo si alguna está cerca del centro
+        fam.forEach(c => {
+          const r = c.getBoundingClientRect();
+          const d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+          if (d < dist) { dist = d; best = c; }
+        });
+        fam.forEach(c => c.classList.toggle("is-lit", c === best));
+      };
+      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(light); } }, { passive: true });
+      light();
+    }
     const sel = ".step-card, .min-card, .event-card, .give-card, .card, .expect-mini article, .expect article, .mvv article";
     document.addEventListener("pointermove", e => {
       const c = e.target.closest && e.target.closest(sel);

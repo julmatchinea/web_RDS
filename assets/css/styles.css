@@ -906,6 +906,30 @@ body.menu-open .menu-toggle span::after { transform: translateY(-8px) rotate(-45
 .hl-fam:hover .hl-arrow { background: var(--royal-600); }
 .hl-fam:hover .hl-arrow::after { border-color: #fff; }
 
+/* Tarjetas "Para tu familia": se encienden al pasar el mouse, al tocarlas
+   y, en el celular, cuando pasan por el centro de la pantalla (.is-lit) */
+.hl-fam { position: relative; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  transition: opacity .7s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease); }
+.hl-fam::before { /* franja de color a la izquierda */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, var(--gold), var(--royal-600));
+  transform: scaleY(0); transform-origin: top; transition: transform .45s var(--ease); }
+.hl-fam::after { /* brillo suave de fondo */
+  content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 140% at 0% 50%, rgba(255, 183, 3, .12), transparent 60%);
+  opacity: 0; transition: opacity .4s; }
+.hl-fam-ico, .hl-fam b, .hl-arrow { transition: background .35s, color .35s, transform .45s var(--ease), border-color .35s; }
+.hl-fam:hover, .hl-fam:focus-visible, .hl-fam.is-lit { transform: translateY(-5px); box-shadow: 0 22px 46px -16px rgba(6, 53, 75, .38); }
+.hl-fam:hover::before, .hl-fam:focus-visible::before, .hl-fam.is-lit::before { transform: scaleY(1); }
+.hl-fam:hover::after, .hl-fam:focus-visible::after, .hl-fam.is-lit::after { opacity: 1; }
+.hl-fam:hover .hl-fam-ico, .hl-fam:focus-visible .hl-fam-ico, .hl-fam.is-lit .hl-fam-ico { background: var(--gold); color: var(--navy-950); transform: scale(1.12) rotate(-6deg); }
+.hl-fam:hover b, .hl-fam:focus-visible b, .hl-fam.is-lit b { color: var(--royal-600); }
+.hl-fam:hover .hl-arrow, .hl-fam:focus-visible .hl-arrow, .hl-fam.is-lit .hl-arrow { background: var(--royal-600); transform: translateX(6px); }
+.hl-fam:hover .hl-arrow::after, .hl-fam:focus-visible .hl-arrow::after, .hl-fam.is-lit .hl-arrow::after { border-color: #fff; }
+.hl-fam:active { transform: scale(.97); box-shadow: 0 8px 20px -12px rgba(6, 53, 75, .4); transition-duration: .12s; }
+@media (prefers-reduced-motion: reduce) {
+  .hl-fam, .hl-fam::before, .hl-fam-ico, .hl-arrow { transition: none; }
+  .hl-fam:hover, .hl-fam.is-lit { transform: none; }
+}
+
 .hl-promos { overflow: hidden; padding: 1rem 0 clamp(3rem, 6vw, 4.5rem); }
 .hl-track { display: flex; gap: 1.2rem; width: max-content; animation: hlSlide 45s linear infinite; }
 .hl-promos:hover .hl-track { animation-play-state: paused; }
