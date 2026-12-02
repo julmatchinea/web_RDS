@@ -803,6 +803,48 @@
     const shift = n => { const d = new Date(day); d.setDate(d.getDate() + n); return d; };
     const done = () => store("rds-biblia") || {};
     const ext = ` target="_blank" rel="noopener"`;
+    const midDay = d => (EN ? fmtDay(d, true) : fmtDay(d, true).replace(/^./, c => c.toLowerCase())); // fecha dentro de una oración
+    const paras = t => (t || "").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("");
+    // Devocional del día (formato de serie: pasaje + introducción + pensamiento; o formato sencillo: versículo + texto)
+    const devHTML = dev => {
+      const se = dev.series && D.devotionalSeries && D.devotionalSeries[dev.series];
+      const shown = (tx(dev, "passage") || "").split(";").map(s => s.trim()).filter(Boolean);
+      const query = (dev.passage_en || dev.passage || "").split(";").map(s => s.trim()).filter(Boolean);
+      // Dos columnas en computadora: a la izquierda título, pasaje y lema; a la derecha el texto
+      return `<article class="bp-dev${se ? " has-series" : ""}">
+        <div class="bp-dev-side">
+          <div class="bp-dev-head">
+            <span class="bp-kind">${L("Devocional del día", "Daily devotional")}</span>
+            ${se ? `<span class="bp-series">${L("Serie", "Series")}: <b>${tx(se, "title")}</b>${dev.n ? ` · ${dev.n} ${L("de", "of")} ${se.days || 7}` : ""}</span>` : ""}
+          </div>
+          <h2>${tx(dev, "title") || L("Devocional del día", "Daily devotional")}</h2>
+          ${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}
+          ${tx(dev, "verse") ? `<blockquote class="bp-verse">“${tx(dev, "verse")}”${tx(dev, "ref") ? `<cite>${tx(dev, "ref")}</cite>` : ""}</blockquote>` : ""}
+          ${shown.length ? `<div class="bp-passage"><span>${L("Pasaje bíblico", "Bible passage")}</span>${shown.map((p, i) => `<a href="${url(query[i] || p)}"${ext}>${p}<span class="bp-ext" aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}
+          ${se && se.motto ? `<blockquote class="bp-motto">«${tx(se, "motto")}»${tx(se, "mottoRef") ? `<cite>${tx(se, "mottoRef")}</cite>` : ""}</blockquote>` : ""}
+        </div>
+        <div class="bp-dev-body">
+          ${tx(dev, "intro") ? `<h3>${L("Introducción para reflexionar", "Introduction to reflect on")}</h3>${paras(tx(dev, "intro"))}` : ""}
+          ${tx(dev, "thought") ? `<h3>${L("Pensamiento inspiracional y profético para vivir", "Inspirational and prophetic thought to live by")}</h3>${paras(tx(dev, "thought"))}` : ""}
+          ${paras(tx(dev, "text"))}
+        </div>
+      </article>`;
+    };
+    // Si hoy no hay devocional, avisa cuándo empieza la próxima serie (si es dentro de 7 días)
+    const nextSeries = () => {
+      if (day.getTime() !== today.getTime() || !D.devotionals) return "";
+      const lim = new Date(today); lim.setDate(lim.getDate() + 7);
+      const k = Object.keys(D.devotionals).filter(k => k > ymd(today) && k <= ymd(lim)).sort()[0];
+      if (!k) return "";
+      const dv = D.devotionals[k], se = dv.series && D.devotionalSeries && D.devotionalSeries[dv.series];
+      const start = new Date(...k.split("-").map((n, i) => i === 1 ? n - 1 : +n));
+      return `<div class="bp-soon bp-next">
+        <span class="bp-kind">${L("Próxima serie devocional", "Next devotional series")}</span>
+        <b>${se ? tx(se, "title") : tx(dv, "title")}</b>
+        ${se && se.subtitle ? `<span>${tx(se, "subtitle")}</span>` : ""}
+        <span>${L("Comienza el", "Starts")} ${midDay(start)}.</span>
+      </div>`;
+    };
     const draw = () => {
       const list = readingsFor(day);
       const key = ymd(day);
@@ -845,15 +887,9 @@
             <a class="btn btn-gold" href="${url(full)}"${ext}>${L("Leer el día completo", "Read the full day")}</a>
             <span class="bp-progress"><b>${daysDone}</b> ${L(daysDone === 1 ? "día completado" : "días completados", daysDone === 1 ? "day completed" : "days completed")} ${L("en", "in")} ${year}</span>
           </div>
+          ${dev ? devHTML(dev) : devSoon ? `<p class="bp-soon">${L("El devocional de este día estará disponible el", "This day's devotional will be available on")} ${midDay(day)}.</p>` : nextSeries()}
           <p class="bp-note">${L("Las lecturas se abren en BibleGateway en una pestaña nueva. Para regresar, cierra esa pestaña o toca la pestaña de RDS. Al volver, marca “Leído”: tu progreso se guarda en este dispositivo.", "Readings open on BibleGateway in a new tab. To come back, close that tab or tap the RDS tab. When you return, check “Read”: your progress is saved on this device.")}</p>
           ${list.length === 3 ? `<p class="bp-note">${L("El Nuevo Testamento se lee de lunes a viernes. El fin de semana es buen momento para ponerte al día.", "The New Testament is read Monday to Friday. Weekends are a good time to catch up.")}</p>` : ""}
-          ${dev ? `<article class="bp-dev">
-            <span class="bp-kind">${L("Devocional del día", "Daily devotional")}</span>
-            <h2>${tx(dev, "title") || L("Devocional del día", "Daily devotional")}</h2>
-            ${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}
-            ${tx(dev, "verse") ? `<blockquote class="bp-verse">“${tx(dev, "verse")}”${tx(dev, "ref") ? `<cite>${tx(dev, "ref")}</cite>` : ""}</blockquote>` : ""}
-            ${(tx(dev, "text") || "").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("")}
-          </article>` : devSoon ? `<p class="bp-soon">${L("El devocional de este día estará disponible el", "This day's devotional will be available on")} ${fmtDay(day, true)}.</p>` : ""}
         </div>`;
       $$("[data-shift]", host).forEach(b => b.addEventListener("click", () => go(shift(+b.dataset.shift))));
       $$("[data-today]", host).forEach(b => b.addEventListener("click", () => go(new Date(today))));

@@ -39,18 +39,81 @@ window.RDS = {
 
   /* Declaración de fe (pie de página) — BORRADOR: revisar con el Pastor */
   /* Devocionales de RDS para la página "Biblia en un año".
-     Se suben de 7 en 7 (cada domingo en la tarde). Cada uno aparece SOLO cuando llega su fecha.
+     Cada SÁBADO se sube la serie de la semana siguiente: 7 devocionales, de domingo a sábado.
+     Cada uno aparece SOLO cuando llega su fecha (hora de Fort Myers).
      Clave = fecha "AAAA-MM-DD". Separa los párrafos con una línea en blanco (\n\n).
      Los campos _en (inglés) son opcionales: si faltan, la página en inglés muestra el español.
-     Ejemplo:
-     "2027-01-04": {
-       title: "Un nuevo comienzo", title_en: "A new beginning",
-       verse: "He aquí, yo hago nuevas todas las cosas.", verse_en: "Behold, I am making all things new.",
-       ref: "Apocalipsis 21:5", ref_en: "Revelation 21:5",
-       author: "Pastor Jimiro Feliciano",
-       text: "Primer párrafo...\n\nSegundo párrafo...", text_en: "First paragraph...\n\nSecond paragraph..."
-     }, */
-  devotionals: {},
+     Formato de las series (como en los documentos de Word):
+     "2026-12-06": {
+       series: "clave-de-la-serie", n: 1,                       // serie (ver devotionalSeries) y número del día
+       title: "Título del devocional",
+       passage: "Isaías 9:2; Juan 8:12",                        // Pasaje bíblico (como se muestra)
+       passage_en: "Isaiah 9:2; John 8:12",                     // mismos pasajes en inglés (se usan para abrir BibleGateway)
+       intro: "Introducción para reflexionar...",
+       thought: "Pensamiento inspiracional y profético para vivir..."
+     }
+     También se puede usar el formato sencillo: title, verse, ref, author y text. */
+  devotionalSeries: {
+    "llego-la-navidad": {
+      title: "Llegó la Navidad",
+      subtitle: "7 devocionales para vivir la temporada con fe, esperanza y propósito",
+      motto: "Llegó la Navidad... porque llegó Jesús; y cuando Jesús llega, la esperanza renace, las promesas se cumplen y una nueva historia comienza.",
+      mottoRef: "Basado en Lucas 2:10-11", mottoRef_en: "Based on Luke 2:10-11",
+      days: 7
+    }
+  },
+  devotionals: {
+    /* ===== Serie 01 · Llegó la Navidad · 6 al 12 de diciembre de 2026 ===== */
+    "2026-12-06": {
+      series: "llego-la-navidad", n: 1,
+      title: "Llegó la Navidad… y la Luz venció las tinieblas",
+      passage: "Isaías 9:2; Juan 8:12", passage_en: "Isaiah 9:2; John 8:12",
+      intro: "La primera Navidad no ocurrió en un palacio lleno de luces, sino en medio de una noche común, en un pesebre sencillo de Belén. Isaías había profetizado que el pueblo que andaba en tinieblas vería gran luz, y aquella noche la promesa tomó forma humana. Jesús mismo lo declaró: Él es la Luz del mundo, y quien le sigue no anda en oscuridad. La Navidad nos recuerda que no hay noche tan densa que Dios no pueda iluminar.",
+      thought: "Dios sigue encendiendo luz donde otros solo ven sombras. Tal vez este año has caminado entre dudas, temores o decisiones que no sabías cómo enfrentar. Hoy el Señor te dice: la oscuridad no tiene la última palabra. Esta temporada marca el fin de los tiempos de confusión y el comienzo de una nueva claridad espiritual. Lo que parecía oculto será revelado, y el Señor te mostrará el próximo paso con dirección y paz. Abre tu corazón a Su luz; deja que alumbre tus pensamientos, tu hogar y tus planes. Donde Cristo entra, las tinieblas retroceden. Esta Navidad, decide caminar en la luz: renuncia al temor, rechaza la confusión y abraza la verdad de Su Palabra. Hoy tu camino se aclara."
+    },
+    "2026-12-07": {
+      series: "llego-la-navidad", n: 2,
+      title: "Llegó la Navidad… y Dios cumplió Su promesa",
+      passage: "Lucas 2:25-32; Números 23:19", passage_en: "Luke 2:25-32; Numbers 23:19",
+      intro: "Durante siglos Israel esperó al Mesías. Generaciones nacieron y murieron sin verlo, pero Dios jamás olvidó Su palabra. Simeón, un hombre justo y piadoso, esperó con fe hasta que el Espíritu Santo lo guió al templo. Allí tomó al niño en sus brazos y bendijo a Dios, porque sus ojos habían visto la salvación. Dios no es hombre para que mienta; lo que Él dice, lo hace.",
+      thought: "Las promesas de Dios no caducan. Aunque la espera haya sido larga y las respuestas parezcan tardar, el Señor sigue trabajando a tu favor, aun cuando no lo ves. La Navidad es la prueba de que cuando Dios promete, también cumple. Como Simeón, mantente en el lugar de la fe, la oración y la obediencia. No sueltes la palabra que el Señor sembró en tu corazón. Prepárate, porque verás respuestas que parecían demoradas manifestarse en el tiempo perfecto del Padre. Lo que Dios habló sobre tu vida, tu familia y tu llamado, Él lo llevará a cumplimiento. Esta Navidad, en lugar de contar los días de espera, cuenta las veces que Dios ha sido fiel. Su historia contigo no ha terminado."
+    },
+    "2026-12-08": {
+      series: "llego-la-navidad", n: 3,
+      title: "Llegó la Navidad… y la esperanza volvió a nacer",
+      passage: "Lucas 2:10-11; Romanos 15:13", passage_en: "Luke 2:10-11; Romans 15:13",
+      intro: "Los pastores cuidaban sus rebaños en la noche cuando el ángel les trajo un anuncio que transformó su temor en expectativa: «No teman». Las nuevas eran de gran gozo para todo el pueblo: había nacido un Salvador. El nacimiento de Jesús introdujo esperanza donde había desánimo, y Pablo nos recuerda que Dios es el Dios de esperanza, que nos llena de gozo y paz en el creer.",
+      thought: "Dios está renovando tu esperanza. Quizás algo en ti se cansó de esperar, o un sueño quedó guardado en el fondo del corazón. Pero lo que parecía terminado no ha terminado para Él. Hay sueños dormidos que volverán a despertar y proyectos que recibirán nueva vida. El mismo Dios que habló a unos pastores sencillos te habla hoy: «No temas». No permitas que el desánimo defina tu temporada. La esperanza que nace en Cristo no es un deseo vacío; es una certeza anclada en Su fidelidad. La esperanza que nace en Cristo siempre tiene un futuro, y ese futuro te incluye. Esta Navidad, levanta la mirada, vuelve a orar por aquello que dejaste de pedir y atrévete a creer otra vez. Dios no ha cambiado de planes contigo."
+    },
+    "2026-12-09": {
+      series: "llego-la-navidad", n: 4,
+      title: "Llegó la Navidad… y el cielo se acercó a la tierra",
+      passage: "Juan 1:14; Mateo 1:23", passage_en: "John 1:14; Matthew 1:23",
+      intro: "Jesús es Emanuel, que significa «Dios con nosotros». Juan escribe que el Verbo se hizo carne y habitó entre nosotros, lleno de gracia y de verdad. La Navidad es la evidencia más grande de que Dios no permanece distante ni indiferente, sino que decide acercarse a nuestra realidad, caminar nuestras calles y conocer nuestras luchas.",
+      thought: "No caminarás solo en la próxima temporada. El mismo Dios que descendió a un pesebre desciende hoy a tus circunstancias. Su presencia te acompañará en cada decisión, en cada desafío y en cada nueva oportunidad. Donde antes sentías abandono, experimentarás cercanía divina; donde había incertidumbre, recibirás dirección sobrenatural. Emanuel no es solo un nombre para cantar en diciembre; es una realidad para vivir todos los días del año. Haz espacio para Él en tu agenda, en tu casa y en tu corazón. Cuando el cielo se acerca, la tierra se transforma, y tu vida se convierte en un lugar donde Dios habita. Esta Navidad, no busques a Dios lejos; Él ya vino a ti. Habla con Él, escúchale y descansa en Su compañía. Su presencia es tu mayor regalo, y nada ni nadie te la podrá quitar."
+    },
+    "2026-12-10": {
+      series: "llego-la-navidad", n: 5,
+      title: "Llegó la Navidad… y comenzó un nuevo tiempo",
+      passage: "Gálatas 4:4-5; Eclesiastés 3:1", passage_en: "Galatians 4:4-5; Ecclesiastes 3:1",
+      intro: "Pablo afirma que Jesús nació cuando vino «el cumplimiento del tiempo». Nada fue casual ni apresurado. Dios actúa en temporadas y conoce exactamente cuándo abrir puertas y cuándo iniciar nuevos ciclos. Como enseña Eclesiastés, todo tiene su tiempo, y todo lo que se quiere debajo del cielo tiene su hora.",
+      thought: "El Señor está cerrando capítulos de desgaste y abriendo una temporada de renovación. Tal vez el año que termina estuvo marcado por pruebas, pérdidas o largas esperas, pero nada de eso fue desperdiciado en las manos de Dios. Lo que aprendiste en el proceso será la base para lo que Él hará después. Su reloj nunca se atrasa ni se adelanta. Así como Jesús llegó en el momento exacto, Dios tiene un tiempo preciso para tu vida, tu familia y tu ministerio. Recibe este nuevo tiempo con fe y disposición. Suelta lo que ya cumplió su propósito y abraza lo que viene. Un nuevo tiempo comienza bajo la mano de Dios. Esta Navidad, agradece por lo vivido, ora por lo que viene y prepárate para avanzar. Tu mejor temporada no está detrás, sino delante."
+    },
+    "2026-12-11": {
+      series: "llego-la-navidad", n: 6,
+      title: "Llegó la Navidad… y los humildes fueron exaltados",
+      passage: "Lucas 2:8-18; Santiago 4:10", passage_en: "Luke 2:8-18; James 4:10",
+      intro: "Los primeros invitados al nacimiento del Rey no fueron sacerdotes ni gobernantes, sino pastores sencillos que velaban en el campo. Dios eligió manifestar Su gloria a quienes tenían un corazón dispuesto. Ellos fueron con prisa, encontraron al niño y luego dieron a conocer lo que habían visto y oído.",
+      thought: "Dios sigue levantando a personas que le honran en lo secreto. Él no busca vitrinas, sino corazones humildes. Santiago nos exhorta a humillarnos delante del Señor, y Él nos exaltará. Quizás sientes que tu servicio pasa desapercibido, que tu fidelidad no es reconocida. Pero el cielo toma nota. Lo que has sembrado con fidelidad será visto por el Señor. Vienen oportunidades, favor y puertas abiertas que reflejarán Su gracia sobre tu vida. Mantén un corazón sencillo, dispuesto y agradecido. Como los pastores, responde con prontitud a Su voz y comparte lo que Dios ha hecho. La humildad es el camino por donde Dios conduce a Su gloria. Esta Navidad, sirve con alegría donde Dios te ha puesto, sin buscar aplausos. Lo pequeño hecho con amor es grande ante los ojos del Padre, y Él sabe recompensar."
+    },
+    "2026-12-12": {
+      series: "llego-la-navidad", n: 7,
+      title: "Llegó la Navidad… y nació el Salvador",
+      passage: "Lucas 2:11; 2 Corintios 5:17", passage_en: "Luke 2:11; 2 Corinthians 5:17",
+      intro: "La esencia de la Navidad no son los regalos, las luces ni las celebraciones, sino Jesús. El anuncio del ángel fue claro: os ha nacido un Salvador, que es Cristo el Señor. Él vino para salvar, restaurar y reconciliar a la humanidad con Dios. Todo lo demás es decoración; Cristo es el centro.",
+      thought: "Cristo sigue transformando vidas. Pablo declara que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron y todas son hechas nuevas. No importa cuán difícil haya sido este año, Dios tiene poder para hacer nuevas todas las cosas. Él puede sanar heridas, restaurar relaciones y devolver el propósito. La Navidad es una invitación a comenzar de nuevo, a caminar en fe y a recibir el propósito eterno que Él preparó para ti. Si nunca le has abierto tu corazón, hoy puede ser tu nuevo comienzo. Y si ya le conoces, renueva tu entrega. Que esta Navidad no solo se celebre en tu casa, sino que se viva en tu corazón. Él nació en Belén para nacer también en ti. Recíbelo hoy como Salvador y Señor, y comienza a escribir con Él una nueva historia."
+    }
+  },
 
   faith: "Creemos en un solo Dios verdadero, revelado como Padre, Hijo y Espíritu Santo; en la Biblia como la Palabra inspirada de Dios; en la salvación por gracia, por medio de la fe en Jesucristo, quien murió y resucitó; en el bautismo en el Espíritu Santo, en la sanidad divina y en el regreso de nuestro Señor. Como iglesia de las Asambleas de Dios, afirmamos sus 16 Verdades Fundamentales.",
   faith_en: "We believe in one true God, revealed as Father, Son and Holy Spirit; in the Bible as the inspired Word of God; in salvation by grace through faith in Jesus Christ, who died and rose again; in the baptism in the Holy Spirit, divine healing and the return of our Lord. As an Assemblies of God church, we affirm its 16 Fundamental Truths.",

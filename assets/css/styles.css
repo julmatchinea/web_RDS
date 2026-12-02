@@ -1118,12 +1118,24 @@ button.bp-day:hover { background: var(--sky-50); }
 }
 
 /* Devocional del día */
-.bp-dev { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2.4rem); max-width: 820px; }
+.bp-dev { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2.6rem); max-width: none; margin: 0 0 2rem; }
 .bp-dev h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; margin: .4rem 0 .1rem; }
 .bp-dev p { font-size: 1.08rem; line-height: 1.75; }
 .bp-verse { margin: 0 0 1.4rem; padding: 1rem 1.2rem; border-left: 4px solid var(--royal-600); background: var(--sky-50); border-radius: 0 8px 8px 0; font-size: 1.1rem; font-weight: 600; color: var(--navy-900); }
 .bp-verse cite { display: block; margin-top: .4rem; font-style: normal; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--royal-600); }
-.bp-soon { margin-top: 2rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: #fff; border: 1px dashed var(--line); color: var(--ink-2); max-width: 820px; }
+.bp-dev-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.bp-series { font-size: .85rem; color: var(--ink-2); }
+.bp-series b { color: var(--navy-900); }
+.bp-dev h3 { font-size: 1.05rem; font-weight: 700; color: var(--royal-600); margin: 1.6rem 0 .5rem; }
+.bp-passage { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0 .4rem; }
+.bp-passage > span { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-right: .2rem; }
+.bp-passage a { display: inline-flex; align-items: center; gap: .3rem; padding: .4rem .85rem; border-radius: 999px; background: var(--sky-50); color: var(--navy-900); font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.bp-passage a:hover { background: var(--navy-900); color: #fff; }
+.bp-motto { margin: 2rem 0 0; padding: 1.2rem 1.4rem; border-radius: 10px; background: var(--navy-900); color: #fff; font-size: 1.05rem; font-weight: 600; line-height: 1.55; }
+.bp-motto cite { display: block; margin-top: .5rem; font-style: normal; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.bp-next { display: grid; gap: .35rem; border-style: solid; }
+.bp-next b { font-size: 1.3rem; color: var(--navy-900); }
+.bp-soon { margin-top: 2rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: #fff; border: 1px dashed var(--line); color: var(--ink-2); max-width: none; margin-bottom: 2rem; }
 
 /* Pantallas medianas: solo el logo, para que el nombre no choque con el menú */
 @media (min-width: 1021px) and (max-width: 1320px) { .brand-text { display: none; } }
@@ -1255,3 +1267,19 @@ button.bp-day:hover { background: var(--sky-50); }
 .ab-jump a:hover { background: #fff; color: var(--navy-900); border-color: #fff; }
 #ordenanzas, #proposito { scroll-margin-top: 100px; }
 @media (max-width: 900px) { .ab-found-2 { grid-template-columns: 1fr; } }
+
+/* Devocional del día: a todo el ancho, en dos columnas en computadora */
+.bp-dev { border-top: 4px solid var(--royal-600); }
+.bp-dev-side .bp-motto { margin-top: 1.6rem; }
+.bp-dev-body > h3:first-child { margin-top: 0; }
+.bp-dev-body p { max-width: 72ch; }
+@media (min-width: 901px) {
+  .bp-dev { display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; gap: 2.4rem 3rem; align-items: start; }
+  .bp-dev-side { position: sticky; top: calc(var(--header-h, 72px) + 1.2rem); }
+}
+@media (max-width: 900px) { /* en celular: título y pasaje, luego el texto y al final el lema */
+  .bp-dev { display: flex; flex-direction: column; }
+  .bp-dev-side { display: contents; }
+  .bp-dev-body { order: 1; margin-top: 1.4rem; }
+  .bp-dev-side .bp-motto { order: 2; }
+}
