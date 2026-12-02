@@ -191,10 +191,10 @@
       </header>
       <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <div class="menu-inner">
-          <nav class="menu-quick" aria-label="${L("Accesos", "Quick links")}">${MENU.filter(m => !m.items && !m.btn).map(m => `<a href="${m.h}">${m.t}</a>`).join("")}</nav>
-          <div class="menu-cols">
-            ${GROUPS.map(([title, items]) => `<div><h4>${title}</h4><ul>${items.map(groupLink).join("")}</ul></div>`).join("")}
-          </div>
+          <!-- Menú del celular: primero solo las secciones; cada una se despliega al tocarla -->
+          <nav class="menu-acc" aria-label="${L("Principal", "Main")}">${MENU.filter(m => !m.btn).map(m => m.items
+            ? `<details name="menu-acc"><summary>${m.t}<span class="acc-caret" aria-hidden="true"></span></summary><ul>${m.items.map(groupLink).join("")}</ul></details>`
+            : `<a class="acc-link" href="${m.h}">${m.t}</a>`).join("")}</nav>
           <div class="menu-foot">
             <a class="btn btn-gold" href="ofrendar.html">${L("Donar", "Give")}</a>
             <a class="btn btn-outline" href="visita.html">${L("Planifica tu visita", "Plan your visit")}</a>
@@ -278,6 +278,9 @@
       menu.setAttribute("aria-hidden", !open);
     });
     $$("#mobile-menu a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+    // Solo una sección abierta a la vez (también en navegadores sin soporte de <details name>)
+    const acc = $$(".menu-acc details");
+    acc.forEach(d => d.addEventListener("toggle", () => { if (d.open) acc.forEach(o => { if (o !== d) o.open = false; }); }));
     document.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("menu-open"); });
   }
 
