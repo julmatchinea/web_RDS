@@ -470,12 +470,21 @@ section { position: relative; }
   background: radial-gradient(circle at 35% 35%, #fff3c4, var(--gold) 55%, var(--gold-700)); box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
 }
 /* Abrir la puerta */
-.door-card:hover .door, .door-card:focus-visible .door { transform: translateY(-6px); box-shadow: 0 34px 50px -26px rgba(7, 21, 48, .8), inset 0 0 0 2px var(--gold); }
-.door-card:hover .door-leaf, .door-card:focus-visible .door-leaf { transform: rotateY(-78deg); box-shadow: 24px 0 40px rgba(0, 0, 0, .45); }
-.door-card:hover .door-inside::before, .door-card:focus-visible .door-inside::before { opacity: 1; }
-.door-card:hover .door-inside > *, .door-card:focus-visible .door-inside > * { opacity: 1; transform: none; transition-delay: .35s; }
+/* .is-open: en celular, la puerta que pasa por el centro de la pantalla (o la que se toca) */
+.door-card:hover .door, .door-card:focus-visible .door, .door-card.is-open .door { transform: translateY(-6px); box-shadow: 0 34px 50px -26px rgba(7, 21, 48, .8), inset 0 0 0 2px var(--gold); }
+.door-card:hover .door-leaf, .door-card:focus-visible .door-leaf, .door-card.is-open .door-leaf { transform: rotateY(-78deg); box-shadow: 24px 0 40px rgba(0, 0, 0, .45); }
+.door-card:hover .door-inside::before, .door-card:focus-visible .door-inside::before, .door-card.is-open .door-inside::before { opacity: 1; }
+.door-card:hover .door-inside > *, .door-card:focus-visible .door-inside > *, .door-card.is-open .door-inside > * { opacity: 1; transform: none; transition-delay: .35s; }
 .door-info h3 { font-size: 1.25rem; margin: 0 0 .3rem; transition: color .3s; }
-.door-card:hover .door-info h3 { color: var(--royal); }
+.door-card:hover .door-info h3, .door-card.is-open .door-info h3 { color: var(--royal); }
+.door-card { -webkit-tap-highlight-color: transparent; }
+/* Al tocar "Entrar": la puerta se abre y la luz crece, como si pasaras por ella */
+.door-card.is-entering .door { transform: translateY(-6px) scale(1.04); box-shadow: 0 40px 70px -24px rgba(255, 183, 3, .55), inset 0 0 0 3px var(--gold); }
+.door-card.is-entering .door-inside::before { animation: doorGlow 1s ease-in forwards; }
+.door-card.is-entering .door-label { animation: doorPulse .5s ease-in-out .3s 2; }
+@keyframes doorGlow { from { opacity: 1; transform: scale(1); } to { opacity: 1; transform: scale(2.2); filter: brightness(1.4); } }
+@keyframes doorPulse { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .door-card.is-entering .door-inside::before, .door-card.is-entering .door-label { animation: none; } }
 .door-info p { color: var(--ink-2); font-size: .93rem; margin: 0 0 .6rem; }
 .door-info .leaders { font-size: .85rem; font-weight: 700; color: var(--royal); }
 

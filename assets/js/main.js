@@ -713,24 +713,40 @@
 
   /* ---------- Efectos: luz que sigue el cursor en tarjetas + barra de progreso ---------- */
   function initFx() {
-    // Tarjetas "Para tu familia" en celular: se enciende la que pasa por el centro de la pantalla
-    const fam = $$(".hl-fam");
-    if (fam.length && matchMedia("(hover: none)").matches) {
+    // En celular y tabletas (pantalla táctil o angosta) no hay mouse:
+    // la tarjeta o puerta que pasa por el centro de la pantalla se enciende / se abre sola.
+    const touchLike = () => matchMedia("(hover: none), (pointer: coarse), (max-width: 900px)").matches;
+    const groups = [[$$(".hl-fam"), "is-lit"], [$$(".door-card"), "is-open"]].filter(([els]) => els.length);
+    if (groups.length) {
       let ticking = false;
       const light = () => {
         ticking = false;
-        const mid = innerHeight / 2;
-        let best = null, dist = innerHeight * 0.3; // solo si alguna está cerca del centro
-        fam.forEach(c => {
-          const r = c.getBoundingClientRect();
-          const d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
-          if (d < dist) { dist = d; best = c; }
+        const on = touchLike(), mid = innerHeight / 2;
+        groups.forEach(([els, cls]) => {
+          let best = null, dist = innerHeight * 0.3; // solo si alguna está cerca del centro
+          if (on) els.forEach(c => {
+            const r = c.getBoundingClientRect();
+            const d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+            if (d < dist) { dist = d; best = c; }
+          });
+          els.forEach(c => { if (!c.dataset.entering) c.classList.toggle(cls, c === best); });
         });
-        fam.forEach(c => c.classList.toggle("is-lit", c === best));
       };
-      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(light); } }, { passive: true });
+      const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(light); setTimeout(() => ticking && light(), 120); } };
+      addEventListener("scroll", queue, { passive: true });
+      addEventListener("resize", queue, { passive: true });
       light();
     }
+    // Puertas con página: primero se abre la puerta y luego se entra
+    $$("a.door-card").forEach(a => a.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      const wasOpen = a.matches(":hover") && !touchLike() || a.classList.contains("is-open");
+      a.dataset.entering = "1";
+      a.classList.add("is-open", "is-entering");
+      setTimeout(() => { location.href = a.href; }, wasOpen ? 450 : 1000);
+    }));
+    addEventListener("pageshow", e => { if (e.persisted) $$(".door-card.is-entering").forEach(a => { a.classList.remove("is-entering"); delete a.dataset.entering; }); });
     const sel = ".step-card, .min-card, .event-card, .give-card, .card, .expect-mini article, .expect article, .mvv article";
     document.addEventListener("pointermove", e => {
       const c = e.target.closest && e.target.closest(sel);
