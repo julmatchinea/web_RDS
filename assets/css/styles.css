@@ -1060,6 +1060,35 @@ body.menu-open .menu-toggle span::after { transform: translateY(-8px) rotate(-45
 .bap-ring::before { content: ""; position: absolute; left: 1.2rem; top: 1.15rem; width: 26px; height: 26px; border-radius: 50%; border: 4px solid var(--gold); box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px rgba(0, 0, 0, .08); }
 .bap-ring b { display: block; color: var(--navy-900); margin-bottom: .2rem; }
 .bap-ring p { margin: 0; color: var(--ink-2); }
+/* ---------- Discipulado ---------- */
+.dsc-purpose { position: relative; overflow: hidden; background: var(--navy-900); color: #fff; border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.2rem); }
+.dsc-purpose::after { content: ""; position: absolute; right: -50px; top: -50px; width: 170px; height: 170px; border-radius: 50%; border: 24px solid rgba(255, 255, 255, .08); }
+.dsc-purpose p { position: relative; margin: .6rem 0 0; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.dsc-purpose b { color: var(--gold-300); }
+.dsc-motto { margin: 2rem auto 0; text-align: center; font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 700; color: var(--navy-900); max-width: 40ch; }
+.dsc-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.dsc-level { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 2px 14px rgba(6, 53, 75, .08); transition: transform .35s var(--ease), box-shadow .35s; display: flex; flex-direction: column; }
+.dsc-level:hover { transform: translateY(-6px); box-shadow: 0 24px 46px -20px rgba(6, 53, 75, .4); }
+/* lugar de la foto: mientras no haya foto, un fondo con el color del nivel */
+.dsc-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 90% at 85% 10%, rgba(255, 255, 255, .22), transparent 55%), linear-gradient(135deg, var(--c), var(--navy-950)); }
+.dsc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dsc-photo b { position: relative; font-size: clamp(3rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -.04em; color: rgba(255, 255, 255, .9); }
+.dsc-photo::after { content: ""; position: absolute; left: -40px; bottom: -60px; width: 180px; height: 180px; border-radius: 50%; border: 26px solid rgba(255, 255, 255, .1); transition: transform .6s var(--ease); }
+.dsc-level:hover .dsc-photo::after { transform: scale(1.3) translate(10px, -10px); }
+.dsc-level-body { padding: 1.4rem 1.6rem 1.7rem; }
+.dsc-level-body h3 { font-size: 1.3rem; margin: .5rem 0 .5rem; }
+.dsc-level-body h3 small { font-weight: 600; color: var(--ink-2); font-size: .8em; }
+.dsc-level-body p { color: var(--ink-2); margin: 0; }
+.dsc-mode { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; background: var(--gray-100); color: var(--navy-900); }
+.dsc-mode.is-online { background: var(--sky); }
+.dsc-facts { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.dsc-facts li { font-size: .82rem; font-weight: 600; padding: .3rem .7rem; border-radius: 8px; border: 1px solid var(--line); }
+.dsc-note { text-align: center; color: var(--ink-2); margin: 1.6rem auto 0; max-width: 60ch; }
+.dsc-lema { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 700; color: var(--gold-300); margin: 1rem 0; }
+@media (max-width: 960px) { .dsc-levels { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+/* tarjeta de Inicio sin foto todavía */
+.hl-step-ph { background: radial-gradient(110% 90% at 90% 0%, rgba(255, 183, 3, .35), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(59, 42, 143, .7), transparent 60%), var(--navy-900); }
+.hl-step-ph::before { content: "DHD"; position: absolute; right: 1.2rem; top: .6rem; z-index: -1; font-size: clamp(4rem, 9vw, 7rem); font-weight: 800; letter-spacing: -.05em; color: rgba(255, 255, 255, .1); }
 .link-more { display: inline-block; margin-top: .8rem; font-weight: 700; color: var(--royal-600); }
 .opt { font-weight: 500; color: var(--ink-2); font-size: .85em; }
 .on-sand, .on-gray { background: var(--gray-50); }

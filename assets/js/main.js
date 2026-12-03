@@ -48,6 +48,7 @@
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     rings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="m10 4 2-2 2 2"/></svg>',
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M12 7v6M9 10h6"/></svg>',
     hands: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3.5L2.5 15a2 2 0 0 1 3.4-2L7 14"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -125,6 +126,7 @@
       ["nosotros.html#liderazgo", L("Pastores principales", "Senior pastors")],
       ["nosotros.html#equipo", L("Equipo pastoral", "Pastoral team")],
       ["ministerios.html", L("Ministerios", "Ministries")],
+      ["discipulado.html", L("Ministerio de Discipulado", "Discipleship Ministry")],
       ["ministerios.html#mca", "Millennium Christian Academy"],
       ["contacto.html", L("Contáctanos", "Contact us")]
     ]},
@@ -132,6 +134,7 @@
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
       ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
+      ["discipulado.html", L("Discipulado", "Discipleship")],
       ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
       ["bautismo.html", L("Bautismo", "Baptism")],
       ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
