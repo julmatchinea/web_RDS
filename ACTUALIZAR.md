@@ -1,0 +1,49 @@
+# Qué actualizar en la web de RDS para mantenerla al día
+
+Casi todo lo que cambia está en **`assets/js/data.js`**. Cada punto indica la parte de ese
+archivo que hay que tocar. Después de cambiar algo: revisar en la vista previa, subir los cambios
+y subir el número `?v=` de las páginas (para que los celulares vean la versión nueva).
+
+---
+
+## Cada semana · lunes (después del domingo)
+
+| ✓ | Qué | Dónde | Cómo saber si falta |
+|---|-----|-------|---------------------|
+| ☐ | **Video del domingo en Inicio** (con el minuto de la alabanza para la vista previa) | `homeVideo` | El video de Inicio no es el del último domingo |
+| ☐ | **Mensajes nuevos** del domingo y del miércoles (título, predicador, duración, tema) | `messages` (arriba de la lista) | En YouTube hay videos que no aparecen en la página Mensajes |
+| ☐ | **Eventos de las próximas 2 semanas**: hora y lugar confirmados | `events` | Algún evento dice "Hora por confirmar" o "Por confirmar" |
+| ☐ | **Quitar o pasar a "anteriores"** los eventos que ya pasaron | `events` | Hay eventos con fecha pasada |
+| ☐ | **Devocionales**: que haya al menos **2 semanas** listas por delante | `devotionals` y `devotionalSeries` | El último devocional cargado vence en menos de 14 días |
+| ☐ | Avisos especiales de la semana (cambios de horario, servicios especiales) | `services` / `events` | Lo anuncian en el servicio y no está en la web |
+
+## Cada mes · antes del día 25
+
+| ✓ | Qué | Dónde |
+|---|-----|-------|
+| ☐ | **Tema del mes** del mes siguiente: título, versículo y flyer | `monthTheme` (+ imagen en `assets/img/`) |
+| ☐ | **Calendario de eventos** del mes siguiente | `events` |
+| ☐ | **Serie de mensajes** actual, si empieza una nueva | `currentSeries` |
+| ☐ | Fotos nuevas de servicios y actividades (con permiso de los padres si hay niños) | `assets/img/…` |
+
+## Cuando cambie algo (sin fecha fija)
+
+- Líderes, pastores o ministerios nuevos → `staff`, `ministries`
+- Horarios de servicio → `services`
+- Teléfono, correo, dirección, redes, enlaces de la app → `church`, `links`
+- Fotos pendientes del equipo y de ministerios (ver la lista en `README.md`)
+
+## Cada año · diciembre
+
+- Tema del año (`church.theme2026` → el del nuevo año) y `currentSeries`
+- Revisar textos de "Planifica tu visita", "Bautismo" y "Niños"
+
+---
+
+### Quién lo hace
+
+- **Claude, cada lunes:** revisa la web contra el canal de YouTube y las fechas de `data.js`,
+  y prepara un reporte con lo que está atrasado y los cambios listos para aplicar.
+  **No publica nada sin tu aprobación.**
+- **Tú (o el equipo de Media):** envías el enlace del domingo si algo no está claro, confirmas
+  horas de eventos, mandas el tema del mes, los devocionales y las fotos nuevas.
