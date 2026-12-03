@@ -15,15 +15,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261202c">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261203a">
 </head>
 <body class="home">
   <div id="site-header"></div>
 
   <main id="main">
-    <!-- 1. HERO -->
-    <section class="hl-hero">
-      <img class="hl-hero-img" src="../assets/img/fotos/f18.jpg" alt="The Rosa de Sarón congregation worshiping with hands raised" fetchpriority="high">
+    <!-- 1 & 2. HERO + CARDS over one background of photos that play like a video (list in data.js → heroPhotos) -->
+    <div class="hl-stage">
+    <div class="hl-reel" aria-hidden="true">
+      <div class="hl-reel-pin" data-hero-reel>
+        <picture class="hl-slide on"><source media="(max-width: 700px)" srcset="../assets/img/inicio/inicio-01-m.jpg"><img src="../assets/img/inicio/inicio-01.jpg" alt="" fetchpriority="high"></picture>
+      </div>
+    </div>
+    <section class="hl-hero" aria-label="The Rosa de Sarón congregation worshiping together">
       <div class="hl-hero-copy">
         <h1>Welcome<br>home</h1>
         <a class="btn btn-gold" href="visita.html">New to RDS?</a>
@@ -32,7 +37,6 @@
 
     <!-- 2. THREE CARDS OVER PHOTO -->
     <section class="hl-band">
-      <img class="hl-band-img" src="../assets/img/fotos/f17.jpg" alt="" loading="lazy">
       <div class="container hl-cards">
         <article class="hl-card">
           <h2>Plan your visit</h2>
@@ -51,6 +55,7 @@
         </article>
       </div>
     </section>
+    </div><!-- /hl-stage -->
 
     <!-- 3. LATEST MESSAGE + MISSION + APP -->
     <section class="section hl-latest">
@@ -141,7 +146,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261202c"></script>
-  <script src="../assets/js/main.js?v=20261202c"></script>
+  <script src="../assets/js/data.js?v=20261203a"></script>
+  <script src="../assets/js/main.js?v=20261203a"></script>
 </body>
 </html>

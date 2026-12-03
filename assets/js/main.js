@@ -714,6 +714,60 @@
     });
   }
 
+  /* ---------- Inicio: fotos de fondo que pasan como un video ----------
+     La primera foto viene en el HTML; las demás (data.js → heroPhotos) se cargan una a una,
+     justo antes de mostrarse. Cada foto entra con un fundido y un movimiento lento distinto. */
+  function initHeroReel() {
+    const pin = $("[data-hero-reel]");
+    if (!pin) return;
+    const first = $(".hl-slide", pin);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const names = (D.heroPhotos || []).slice(1);
+    if (still || !names.length) return;   // sin movimiento: se queda la primera foto
+
+    const HOLD = 3000, FADE = 1100;   // cada foto ~3 s; fundido de ~1 s
+    const slides = [first];
+    const make = name => {
+      const p = document.createElement("picture");
+      p.className = "hl-slide";
+      p.innerHTML = `<source media="(max-width: 700px)" srcset="${B}assets/img/inicio/${name}-m.jpg">` +
+        `<img src="${B}assets/img/inicio/${name}.jpg" alt="" decoding="async">`;
+      first.parentNode.appendChild(p);
+      return p;
+    };
+    const ready = p => { const img = $("img", p); return img.complete && img.naturalWidth > 0; };
+
+    let cur = 0, timer = 0;
+    const kinds = ["", "k2", "k3", "k4"];
+    const run = (p, i) => { p.classList.remove("run", "k2", "k3", "k4"); void p.offsetWidth; p.classList.add("run"); if (kinds[i % 4]) p.classList.add(kinds[i % 4]); };
+    run(first, 0);
+
+    const preload = i => { if (i < names.length + 1 && !slides[i]) slides[i] = make(names[i - 1]); };
+    preload(1); preload(2);
+
+    const next = () => {
+      const n = (cur + 1) % (names.length + 1);
+      preload(n);
+      const to = slides[n];
+      if (!ready(to)) { timer = setTimeout(next, 700); return; }   // aún cargando: esperar un poco
+      const from = slides[cur];
+      run(to, n);
+      to.classList.add("on");
+      from.classList.remove("on");
+      setTimeout(() => { if (!from.classList.contains("on")) from.classList.remove("run"); }, FADE + 100);
+      cur = n;
+      preload((n + 1) % (names.length + 1)); preload((n + 2) % (names.length + 1));   // con 3 s por foto, cargar dos por delante
+      timer = setTimeout(next, HOLD);
+    };
+    timer = setTimeout(next, HOLD);
+
+    // Pausa cuando la pestaña no está visible
+    document.addEventListener("visibilitychange", () => {
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(next, HOLD / 2);
+    });
+  }
+
   /* ---------- Efectos: luz que sigue el cursor en tarjetas + barra de progreso ---------- */
   function initFx() {
     // En celular y tabletas (pantalla táctil o angosta) no hay mouse:
@@ -974,6 +1028,7 @@
   initLightbox();
   initForms();
   initFx();
+  initHeroReel();
   initBiblePlan();
   initReveal();
 })();

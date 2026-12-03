@@ -177,6 +177,16 @@ window.RDS = {
   faith: "Creemos en un solo Dios verdadero, revelado como Padre, Hijo y Espíritu Santo; en la Biblia como la Palabra inspirada de Dios; en la salvación por gracia, por medio de la fe en Jesucristo, quien murió y resucitó; en el bautismo en el Espíritu Santo, en la sanidad divina y en el regreso de nuestro Señor. Como iglesia de las Asambleas de Dios, afirmamos sus 16 Verdades Fundamentales.",
   faith_en: "We believe in one true God, revealed as Father, Son and Holy Spirit; in the Bible as the inspired Word of God; in salvation by grace through faith in Jesus Christ, who died and rose again; in the baptism in the Holy Spirit, divine healing and the return of our Lord. As an Assemblies of God church, we affirm its 16 Fundamental Truths.",
 
+  // Fondo animado de Inicio (portada + tarjetas). Cada foto tiene dos versiones en assets/img/inicio:
+  // "inicio-NN.jpg" (1920x1080, computadora) y "inicio-NN-m.jpg" (900x1200, celular).
+  // Para cambiar, quitar o reordenar fotos, basta con editar esta lista.
+  heroPhotos: [
+    "inicio-01", "inicio-02", "inicio-03", "inicio-04", "inicio-05",
+    "inicio-06", "inicio-07", "inicio-08", "inicio-09", "inicio-10",
+    "inicio-11", "inicio-12", "inicio-13", "inicio-14", "inicio-15",
+    "inicio-16", "inicio-17"
+  ],
+
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",
     youtubeChannelId: "UCaggG_1K_uLRgpx5SzU4JSQ",
