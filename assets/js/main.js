@@ -133,7 +133,8 @@
       ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
-      ["contacto.html#oracion", L("Bautismo", "Baptism")],
+      ["bautismo.html", L("Bautismo", "Baptism")],
+      ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
       ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
       ["biblia.html", L("Biblia en un año", "Bible in a year")],
@@ -359,6 +360,10 @@
           if (dir) { e.preventDefault(); const n = tabs[(i + dir + tabs.length) % tabs.length]; n.focus(); select(n); }
         });
       });
+      // abrir una pestaña desde la dirección (…#f-presentacion) o desde un enlace con data-tab
+      const fromHash = tabs.find(t => "#" + t.getAttribute("aria-controls") === location.hash);
+      if (fromHash) select(fromHash);
+      $$("a[data-tab]").forEach(a => { const t = tabs.find(x => x.id === a.dataset.tab); if (t) a.addEventListener("click", () => select(t)); });
     });
   }
 
@@ -659,6 +664,12 @@
      Para recibirlos automáticamente, conecta un servicio como Formspree
      o Tithe.ly/Planning Center y cambia el atributo action del <form>. */
   function initForms() {
+    // edad mínima o máxima según la fecha de nacimiento (bautismo desde 12 años; presentación hasta 11)
+    const age = v => { const b = new Date(v + "T12:00"), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+    $$("input[data-min-age], input[data-max-age]").forEach(i => i.addEventListener("input", () => {
+      const a = i.value ? age(i.value) : null, min = +i.dataset.minAge, max = i.dataset.maxAge === undefined ? Infinity : +i.dataset.maxAge;
+      i.setCustomValidity(a !== null && (a < (min || 0) || a > max) ? i.dataset.ageMsg : "");
+    }));
     $$("form[data-mailto]").forEach(f => f.addEventListener("submit", e => {
       if (f.getAttribute("action")) return; // usa el servicio conectado
       e.preventDefault();
@@ -808,7 +819,9 @@
      Los videos solo se cargan y reproducen cuando están cerca del centro. */
   function initArc() {
     const box = $("[data-arc]");
-    const items = D.visitCards || [];
+    // data-arc="bautismo" usa las fotos del bautismo; sin valor, las de Planifica tu visita
+    const set = box && box.dataset.arc === "bautismo" ? { list: D.baptismCards, dir: "bautismo" } : { list: D.visitCards, dir: "visita" };
+    const items = set.list || [];
     if (!box || !items.length) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const N = items.length;
@@ -826,7 +839,7 @@
         v.dataset.src = `${B}assets/video/${it.video}.mp4`;
         c.appendChild(v);
       } else {
-        c.innerHTML = `<img src="${B}assets/img/visita/${it}.jpg" alt="" loading="${i < 4 || i > N - 3 ? "eager" : "lazy"}" decoding="async">`;
+        c.innerHTML = `<img src="${B}assets/img/${set.dir}/${it}.jpg" alt="" loading="${i < 4 || i > N - 3 ? "eager" : "lazy"}" decoding="async">`;
       }
       c.addEventListener("click", () => { k = i; place(); restart(); });
       box.appendChild(c);

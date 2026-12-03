@@ -200,6 +200,12 @@ window.RDS = {
     "visita-09", "visita-10", "visita-11", "visita-12"
   ],
 
+  // Arco de la página de Bautismo (assets/img/bautismo/…)
+  baptismCards: [
+    "bautismo-01", "bautismo-02", "bautismo-03", "bautismo-04", "bautismo-05", "bautismo-06", "bautismo-07",
+    "bautismo-08", "bautismo-09", "bautismo-10", "bautismo-11", "bautismo-12", "bautismo-13", "bautismo-14"
+  ],
+
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",
     youtubeChannelId: "UCaggG_1K_uLRgpx5SzU4JSQ",
