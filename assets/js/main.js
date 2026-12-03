@@ -813,6 +813,43 @@
     });
   }
 
+  /* ---------- Tarjeta con fotos que se funden una en otra (Inicio → Bautismo) ----------
+     <a data-cycle="bautismo"> toma las fotos de D.baptismCards y cambia cada ~3 s,
+     empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
+  function initCycle() {
+    $$("[data-cycle]").forEach(card => {
+      const list = card.dataset.cycle === "bautismo" ? D.baptismCards || [] : [];
+      const first = $("img", card);
+      if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const dir = card.dataset.cycle;
+      const start = Math.max(0, list.findIndex(n => first.getAttribute("src").includes(n)));
+      const order = list.slice(start).concat(list.slice(0, start));
+      first.classList.add("cy", "on");
+      const imgs = [first];
+      const get = i => {
+        if (!imgs[i]) {
+          const im = document.createElement("img");
+          im.className = "cy"; im.alt = ""; im.decoding = "async";
+          im.src = `${B}assets/img/${dir}/${order[i]}.jpg`;
+          card.insertBefore(im, first);
+          imgs[i] = im;
+        }
+        return imgs[i];
+      };
+      let k = 0;
+      const seen = () => { const r = card.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight; };
+      setInterval(() => {
+        if (!seen()) return;
+        const n = (k + 1) % order.length, next = get(n);
+        get((n + 1) % order.length); // deja lista la siguiente
+        if (!next.complete) return;   // espera a que cargue
+        imgs[k].classList.remove("on");
+        next.classList.add("on");
+        k = n;
+      }, 3000);
+    });
+  }
+
   /* ---------- Planifica tu visita: arco de fotos y videos que gira ----------
      Las tarjetas se colocan sobre una curva (como una rueda) y cada ~3 s avanzan un lugar.
      Al pasar el mouse se detiene; tocar una tarjeta de un lado la trae al centro.
@@ -1161,6 +1198,7 @@
   initFx();
   initHeroReel();
   initArc();
+  initCycle();
   initBiblePlan();
   initReveal();
 })();
