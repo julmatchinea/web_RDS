@@ -391,6 +391,56 @@
     });
   }
 
+  /* ---------- Vista previa en movimiento (Inicio) ----------
+     Reproduce sin sonido unos 45 s del video desde el segundo indicado en data.js (homeVideo.preview),
+     en bucle, solo mientras se ve. Al tocar el botón se abre el video completo con sonido. */
+  function initPreview(v, id, start) {
+    if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const LEN = 45;
+    const box = document.createElement("div");
+    box.className = "yt-preview";
+    const holder = document.createElement("div");
+    box.appendChild(holder);
+    v.insertBefore(box, v.firstChild); // debajo de la portada: no se ve negro mientras carga
+    const tag = document.createElement("span");
+    tag.className = "preview-tag";
+    tag.textContent = L("Vista previa · sin sonido", "Preview · muted");
+    v.appendChild(tag);
+    let player, timer;
+    const inView = () => { const r = v.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight; };
+    const tick = () => {
+      if (!v.contains(box)) { clearInterval(timer); return; } // ya se abrió el video completo
+      if (!player || !player.getCurrentTime) return;
+      if (!inView()) { player.pauseVideo(); return; }
+      if (player.getPlayerState() !== 1) player.playVideo(); else v.classList.add("is-moving");
+      const t = player.getCurrentTime();
+      if (t > start + LEN || t < start - 2) player.seekTo(start, true);
+    };
+    const make = () => {
+      player = new YT.Player(holder, {
+        host: "https://www.youtube-nocookie.com", videoId: id,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, start, playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, fs: 0 },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); timer = setInterval(tick, 1000); },
+          onStateChange: e => { if (e.data === 1) v.classList.add("is-moving"); }
+        }
+      });
+    };
+    const load = () => {
+      if (window.YT && YT.Player) return make();
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); make(); };
+      if (!$('script[src*="youtube.com/iframe_api"]')) {
+        const s = document.createElement("script");
+        s.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(s);
+      }
+    };
+    // se carga solo cuando la sección está por verse
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "300px" });
+    io.observe(v);
+  }
+
   /* ---------- Mensajes ---------- */
   function msgCard(m) {
     return `<button class="msg-card reveal" data-play="${m.id}" data-title="${m.title.replace(/"/g, "&quot;")}">
@@ -402,8 +452,11 @@
   function renderMessages() {
     const feat = $("[data-msg-feature]");
     if (feat) {
-      const m = D.messages[0];
+      // En Inicio (data-preview) se usa D.homeVideo si existe; si no, el mensaje más reciente
+      const hv = feat.hasAttribute("data-preview") && D.homeVideo;
+      const m = hv ? { ...(D.messages.find(x => x.id === hv.id) || {}), ...hv } : D.messages[0];
       feat.innerHTML = videoHTML(m.id, m.title);
+      if (hv && hv.preview != null) initPreview($(".video", feat), m.id, +hv.preview);
       const t = $("[data-msg-feature-title]"); if (t) t.textContent = m.title;
       const s = $("[data-msg-feature-speaker]"); if (s) s.textContent = `${speaker(m.speaker)} · ${m.dur}`;
     }

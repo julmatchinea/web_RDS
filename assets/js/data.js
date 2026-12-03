@@ -245,6 +245,13 @@ window.RDS = {
       desc: "Entrega de juguetes a las familias de la comunidad.", desc_en: "Giving toys to families in our community." }
   ],
 
+  /* Video de Inicio (sección "Último mensaje"). Para cambiarlo cada semana:
+     - id: el código del video de YouTube (lo que va después de watch?v= en el enlace)
+     - preview: el segundo donde empieza el fragmento sin sonido que se ve en movimiento
+       (por ejemplo 1500 = minuto 25:00). Se repiten unos 45 segundos desde ahí.
+     Si el video está en la lista de abajo, toma de ahí el título y la duración. */
+  homeVideo: { id: "Cn8k0QIENRA", preview: 1500 },
+
   /* Mensajes recientes (YouTube) — el primero aparece destacado.
      Las prédicas son en español: los títulos se muestran igual en las dos versiones. */
   messages: [

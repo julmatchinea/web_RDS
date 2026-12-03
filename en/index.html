@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261204b">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261204c">
 </head>
 <body class="home">
   <div id="site-header"></div>
@@ -59,20 +59,24 @@
 
     <!-- 3. LATEST MESSAGE + MISSION + APP -->
     <section class="section hl-latest">
-      <div class="container">
-        <h2 class="hl-title" data-msg-feature-title>Latest message</h2>
-        <p class="hl-meta" data-msg-feature-speaker></p>
-        <div class="hl-video reveal" data-msg-feature></div>
+      <div class="container hl-latest-grid">
+        <div class="hl-latest-main">
+          <div class="hl-latest-head"><h2 class="hl-title" data-msg-feature-title>Latest message</h2><p class="hl-meta" data-msg-feature-speaker></p></div>
+          <!-- video del mensaje destacado (data.js → messages[0]); se reproduce sin sonido un fragmento (campo preview) -->
+          <div class="hl-video reveal" data-msg-feature data-preview></div>
+        </div>
+        <div class="hl-latest-side">
         <p class="hl-mission">One church and one family that exists to make, train and send out disciples to fulfill the Great Commission.</p>
         <div class="socials hl-socials"></div>
         <div class="hl-app">
-          <img src="../assets/img/icono-rds.png" alt="" width="56" height="56">
+          <img src="../assets/img/icono-rds.png" alt="" width="84" height="84">
           <b>Get the<br>church app</b>
         </div>
         <div class="store-badges">
           <a data-href="links.appIOS" target="_blank" rel="noopener"><span data-icon="apple"></span> App Store</a>
           <a data-href="links.appAndroid" target="_blank" rel="noopener"><span data-icon="android"></span> Google Play</a>
         </div>
+      </div>
       </div>
     </section>
 
@@ -146,7 +150,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261204b"></script>
-  <script src="../assets/js/main.js?v=20261204b"></script>
+  <script src="../assets/js/data.js?v=20261204c"></script>
+  <script src="../assets/js/main.js?v=20261204c"></script>
 </body>
 </html>
