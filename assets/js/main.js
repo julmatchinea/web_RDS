@@ -1257,4 +1257,22 @@
   initCycle();
   initBiblePlan();
   initReveal();
+  initToTop();
+
+  /* ---------- Botón "volver arriba" (aparece al bajar) ---------- */
+  function initToTop() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "to-top";
+    b.setAttribute("aria-label", L("Volver arriba", "Back to top"));
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.addEventListener("click", () => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    document.body.appendChild(b);
+    const upd = () => b.classList.toggle("show", window.scrollY > window.innerHeight * 0.8);
+    window.addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
 })();
