@@ -726,38 +726,72 @@
     if (still || !names.length) return;   // sin movimiento: se queda la primera foto
 
     const HOLD = 3000, FADE = 1100;   // cada foto ~3 s; fundido de ~1 s
+    const total = names.length + 1;
     const slides = [first];
-    const make = name => {
-      const p = document.createElement("picture");
-      p.className = "hl-slide";
-      p.innerHTML = `<source media="(max-width: 700px)" srcset="${B}assets/img/inicio/${name}-m.jpg">` +
-        `<img src="${B}assets/img/inicio/${name}.jpg" alt="" decoding="async">`;
+    const skip = new Set();           // videos que el teléfono no deja reproducir: se saltan
+    const make = item => {
+      let p;
+      if (item && item.video) {       // video: sin sonido, en línea, se reproduce completo
+        p = document.createElement("div");
+        p.className = "hl-slide is-video";
+        const v = document.createElement("video");
+        v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        if (item.pos) v.style.objectPosition = item.pos;
+        v.src = `${B}assets/video/${item.video}.mp4`;
+        p.appendChild(v);
+        v.load();
+      } else {
+        p = document.createElement("picture");
+        p.className = "hl-slide";
+        p.innerHTML = `<source media="(max-width: 700px)" srcset="${B}assets/img/inicio/${item}-m.jpg">` +
+          `<img src="${B}assets/img/inicio/${item}.jpg" alt="" decoding="async">`;
+      }
       first.parentNode.appendChild(p);
       return p;
     };
-    const ready = p => { const img = $("img", p); return img.complete && img.naturalWidth > 0; };
+    const media = p => $("video, img", p);
+    const ready = p => { const m = media(p); return m.tagName === "VIDEO" ? m.readyState >= 3 : m.complete && m.naturalWidth > 0; };
 
-    let cur = 0, timer = 0;
+    let cur = 0, timer = 0, waited = 0;
     const kinds = ["", "k2", "k3", "k4"];
     const run = (p, i) => { p.classList.remove("run", "k2", "k3", "k4"); void p.offsetWidth; p.classList.add("run"); if (kinds[i % 4]) p.classList.add(kinds[i % 4]); };
     run(first, 0);
 
-    const preload = i => { if (i < names.length + 1 && !slides[i]) slides[i] = make(names[i - 1]); };
+    const preload = i => { if (i > 0 && i < total && !slides[i]) slides[i] = make(names[i - 1]); };
     preload(1); preload(2);
 
+    const after = n => { let k = (n + 1) % total; while (skip.has(k) && k !== cur) k = (k + 1) % total; return k; };
     const next = () => {
-      const n = (cur + 1) % (names.length + 1);
+      const n = after(cur);
       preload(n);
       const to = slides[n];
-      if (!ready(to)) { timer = setTimeout(next, 700); return; }   // aún cargando: esperar un poco
+      if (!ready(to)) {                                   // aún cargando: esperar un poco
+        waited += 700;
+        if (waited > 4000 && to.classList.contains("is-video")) { skip.add(n); waited = 0; }
+        timer = setTimeout(next, 700); return;
+      }
+      waited = 0;
       const from = slides[cur];
+      const vid = $("video", to);
+      let hold = HOLD;
+      if (vid) {
+        vid.currentTime = 0;
+        const pr = vid.play();
+        if (pr && pr.catch) pr.catch(() => { skip.add(n); clearTimeout(timer); timer = setTimeout(next, 200); });
+        hold = Math.max(HOLD, vid.duration * 1000 - FADE / 2);   // el video se ve completo
+      }
       run(to, n);
       to.classList.add("on");
       from.classList.remove("on");
-      setTimeout(() => { if (!from.classList.contains("on")) from.classList.remove("run"); }, FADE + 100);
+      setTimeout(() => {
+        if (from.classList.contains("on")) return;
+        from.classList.remove("run");
+        const fv = $("video", from); if (fv) fv.pause();
+      }, FADE + 100);
       cur = n;
-      preload((n + 1) % (names.length + 1)); preload((n + 2) % (names.length + 1));   // con 3 s por foto, cargar dos por delante
-      timer = setTimeout(next, HOLD);
+      preload(after(n)); preload((after(n) + 1) % total);   // con 3 s por foto, cargar dos por delante
+      timer = setTimeout(next, hold);
     };
     timer = setTimeout(next, HOLD);
 

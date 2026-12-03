@@ -179,12 +179,17 @@ window.RDS = {
 
   // Fondo animado de Inicio (portada + tarjetas). Cada foto tiene dos versiones en assets/img/inicio:
   // "inicio-NN.jpg" (1920x1080, computadora) y "inicio-NN-m.jpg" (900x1200, celular).
-  // Para cambiar, quitar o reordenar fotos, basta con editar esta lista.
+  // Los videos van en assets/video como { video: "nombre", pos: "x% y%" } (pos = qué parte del video
+  // se ve cuando la pantalla lo recorta; se reproducen completos y sin sonido).
+  // Para cambiar, quitar o reordenar, basta con editar esta lista.
   heroPhotos: [
-    "inicio-01", "inicio-02", "inicio-03", "inicio-04", "inicio-05",
-    "inicio-06", "inicio-07", "inicio-08", "inicio-09", "inicio-10",
-    "inicio-11", "inicio-12", "inicio-13", "inicio-14", "inicio-15",
-    "inicio-16", "inicio-17"
+    "inicio-01",
+    { video: "inicio-v1", pos: "50% 34%" },
+    "inicio-03", "inicio-04", "inicio-05", "inicio-06", "inicio-07",
+    "inicio-02", "inicio-08", "inicio-09",
+    { video: "inicio-v2", pos: "50% 42%" },
+    "inicio-10", "inicio-11", "inicio-12", "inicio-13", "inicio-14",
+    "inicio-15", "inicio-16"
   ],
 
   links: {

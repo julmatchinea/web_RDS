@@ -894,11 +894,14 @@ body.menu-open .menu-toggle span::after { transform: translateY(-8px) rotate(-45
 .hl-reel-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--navy-950); }
 .hl-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease-in-out; }
 .hl-slide.on { opacity: 1; }
-.hl-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
-.hl-slide.run img { animation: kbIn 5s linear both; }
-.hl-slide.run.k2 img { animation-name: kbOut; }
-.hl-slide.run.k3 img { animation-name: kbLeft; }
-.hl-slide.run.k4 img { animation-name: kbRight; }
+.hl-slide img, .hl-slide video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
+/* Los videos no pasan por el ajuste de las fotos: se les da el mismo tono con filtros */
+.hl-slide video { filter: saturate(.82) contrast(1.08) sepia(.08) brightness(.96); }
+.hl-slide.is-video::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 75% at 50% 50%, transparent 55%, rgba(7, 21, 48, .45)); }
+.hl-slide.run img, .hl-slide.run video { animation: kbIn 5s linear both; }
+.hl-slide.run.k2 img, .hl-slide.run.k2 video { animation-name: kbOut; }
+.hl-slide.run.k3 img, .hl-slide.run.k3 video { animation-name: kbLeft; }
+.hl-slide.run.k4 img, .hl-slide.run.k4 video { animation-name: kbRight; }
 @keyframes kbIn    { from { transform: scale(1.03); } to { transform: scale(1.12); } }
 @keyframes kbOut   { from { transform: scale(1.16); } to { transform: scale(1.03); } }
 @keyframes kbLeft  { from { transform: scale(1.12) translateX(2.5%); } to { transform: scale(1.12) translateX(-2.5%); } }
