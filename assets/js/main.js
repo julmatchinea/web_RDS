@@ -802,6 +802,90 @@
     });
   }
 
+  /* ---------- Planifica tu visita: arco de fotos y videos que gira ----------
+     Las tarjetas se colocan sobre una curva (como una rueda) y cada ~3 s avanzan un lugar.
+     Al pasar el mouse se detiene; tocar una tarjeta de un lado la trae al centro.
+     Los videos solo se cargan y reproducen cuando están cerca del centro. */
+  function initArc() {
+    const box = $("[data-arc]");
+    const items = D.visitCards || [];
+    if (!box || !items.length) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const N = items.length;
+    const floor = document.createElement("div");
+    floor.className = "arc-floor";
+    box.appendChild(floor);
+    const cards = items.map((it, i) => {
+      const c = document.createElement("div");
+      c.className = "arc-card";
+      if (it && it.video) {
+        const v = document.createElement("video");
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        if (it.pos) v.style.objectPosition = it.pos;
+        v.dataset.src = `${B}assets/video/${it.video}.mp4`;
+        c.appendChild(v);
+      } else {
+        c.innerHTML = `<img src="${B}assets/img/visita/${it}.jpg" alt="" loading="${i < 4 || i > N - 3 ? "eager" : "lazy"}" decoding="async">`;
+      }
+      c.addEventListener("click", () => { k = i; place(); restart(); });
+      box.appendChild(c);
+      return c;
+    });
+
+    let k = 0, timer = 0, geo = null, hover = false;
+    const inView = () => { const r = box.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const measure = () => {
+      const W = box.clientWidth, narrow = W < 700;
+      const cw = narrow ? W * 0.74 : Math.min(420, Math.max(250, W * 0.24));
+      const ch = cw * 0.75;
+      const th = (narrow ? 18 : 15) * Math.PI / 180;           // ángulo entre tarjetas
+      const R = (narrow ? 1.1 : 1.18) * cw / th;                // radio de la rueda
+      const Rw = R - ch * 0.25;                                 // el blanco pasa a 3/4 de la tarjeta del centro
+      const cy = ch / 2 + R;
+      const edgeY = cy - Math.sqrt(Math.max(Rw * Rw - (W / 2) ** 2, 0));
+      box.style.height = Math.max(ch * 1.15, edgeY + 24) + "px";
+      Object.assign(floor.style, { width: 2 * Rw + "px", height: 2 * Rw + "px", marginLeft: -Rw + "px", top: cy - Rw + "px" });
+      cards.forEach(c => { c.style.width = cw + "px"; c.style.marginLeft = -cw / 2 + "px"; });
+      geo = { W, cw, th, R };
+    };
+    const place = () => {
+      const { W, cw, th, R } = geo;
+      const seen = inView();
+      cards.forEach((c, i) => {
+        let s = ((i - k) % N + N) % N;
+        if (s > N / 2) s -= N;                                  // lugar: …-2, -1, 0 (centro), 1, 2…
+        const a = s * th, x = R * Math.sin(a), y = R * (1 - Math.cos(a));
+        const off = Math.abs(x) - cw * 0.75 > W / 2;
+        c.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(a * 180 / Math.PI).toFixed(2)}deg)`;
+        c.style.zIndex = 10 - Math.abs(s);
+        c.classList.toggle("off", off);
+        const v = $("video", c);
+        if (v) {
+          const near = Math.abs(s) <= 2 && !off;
+          if (near && !v.src) { v.src = v.dataset.src; v.preload = "auto"; }
+          if (near && seen && !still) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+        }
+      });
+    };
+    const step = () => { if (!inView()) return; k = (k + 1) % N; place(); };   // fuera de pantalla: no gira
+    const restart = () => { clearInterval(timer); if (!still && !hover && !document.hidden) timer = setInterval(step, 3000); };
+
+    measure(); place();
+    // primera colocación sin animación
+    cards.forEach(c => { c.style.transition = "none"; });
+    requestAnimationFrame(() => cards.forEach(c => { c.style.transition = ""; }));
+    let rt = 0;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { measure(); place(); }, 150); });
+    // con mouse: se detiene mientras el cursor está encima (en celular no aplica)
+    box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; restart(); } });
+    box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hover = false; restart(); } });
+    document.addEventListener("visibilitychange", restart);
+    let st = 0;
+    addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(place, 200); }, { passive: true });   // videos: pausa/reanuda
+    restart();
+  }
+
   /* ---------- Efectos: luz que sigue el cursor en tarjetas + barra de progreso ---------- */
   function initFx() {
     // En celular y tabletas (pantalla táctil o angosta) no hay mouse:
@@ -1063,6 +1147,7 @@
   initForms();
   initFx();
   initHeroReel();
+  initArc();
   initBiblePlan();
   initReveal();
 })();

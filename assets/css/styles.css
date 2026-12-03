@@ -1015,6 +1015,22 @@ body.menu-open .menu-toggle span::after { transform: translateY(-8px) rotate(-45
 .page-hero .bg img { width: 100%; height: 100%; object-fit: cover; }
 .page-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4, 30, 44, .82), rgba(4, 30, 44, .45) 70%, rgba(4, 30, 44, .3)); }
 .page-hero h1 { font-weight: 800; letter-spacing: -.04em; }
+
+/* Planifica tu visita: arco de fotos y videos que gira (estilo carrusel en curva) */
+.visit-hero { text-align: center; padding-bottom: 0; }
+.visit-hero::after { display: none; }
+.visit-hero h1 { margin-inline: auto; }
+.visit-hero .lead { margin-inline: auto; }
+.visit-hero .hero-ctas { justify-content: center; }
+.arc { position: relative; height: 420px; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.arc-floor { position: absolute; left: 50%; border-radius: 50%; background: #fff; z-index: 0; }
+.arc-card { position: absolute; left: 50%; top: 0; z-index: 1; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: var(--navy-800);
+  box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .55); transition: transform 1.1s cubic-bezier(.65, 0, .35, 1), opacity .7s ease; will-change: transform; }
+.arc-card img, .arc-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* mismo tono que las fotos (los videos no pasan por el ajuste de color) */
+.arc-card video { filter: saturate(.82) contrast(1.08) sepia(.08) brightness(.96); }
+.arc-card.off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .arc-card { transition: none; } }
 .on-sand, .on-gray { background: var(--gray-50); }
 .on-dark { background: var(--navy-900); }
 .verse-band { background: var(--navy-900); }

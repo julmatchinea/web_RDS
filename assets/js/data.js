@@ -192,6 +192,14 @@ window.RDS = {
     "inicio-15", "inicio-16"
   ],
 
+  // Arco de "Planifica tu visita": tarjetas 4:3 (assets/img/visita/visita-NN.jpg, 840x630)
+  // y los videos de bienvenida de Inicio (assets/video). Giran solas cada ~3 s.
+  visitCards: [
+    "visita-01", "visita-02", { video: "inicio-v1", pos: "50% 38%" }, "visita-03", "visita-04",
+    "visita-05", "visita-06", { video: "inicio-v2", pos: "50% 45%" }, "visita-07", "visita-08",
+    "visita-09", "visita-10", "visita-11", "visita-12"
+  ],
+
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",
     youtubeChannelId: "UCaggG_1K_uLRgpx5SzU4JSQ",
