@@ -1261,7 +1261,7 @@ button.bp-day:hover { background: var(--sky-50); }
   .bp-kind { grid-column: 1 / -1; }
 }
 @media print {
-  .site-header, .site-footer, .bp-hero-img, .bp-toolbar, .bp-check, .bp-actions .btn { display: none !important; }
+  .site-header, .site-footer, .bp-hero-img, .bp-head-photo, .to-top, .bp-toolbar, .bp-check, .bp-actions .btn { display: none !important; }
 }
 
 /* Devocional del día */
@@ -1525,7 +1525,7 @@ button.bp-day:hover { background: var(--sky-50); }
 @media print {
   .to-top, .bp-dev-tools, .bp-dev-nav { display: none !important; }
   /* Botón "Imprimir": solo el devocional, con logo arriba y la dirección web abajo */
-  html.print-dev .bp-hero, html.print-dev [data-bible] .container > :not(.bp-dev) { display: none !important; }
+  html.print-dev .bp-head, html.print-dev [data-bible] .container > :not(.bp-dev) { display: none !important; }
   html.print-dev [data-bible] { padding: 0 !important; }
   .bp-dev { display: block !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
   .bp-dev-side { position: static !important; }
@@ -1541,6 +1541,70 @@ button.bp-day:hover { background: var(--sky-50); }
   .bp-print-foot { display: block !important; margin-top: 18px; padding-top: 8px; border-top: 1px solid #999; font-size: 9.5pt; color: #444; text-align: center; }
 }
 
-/* Biblia en un año: foto vertical recortada a 4:3 (rostro y libreta) */
-.bp-hero-img { height: auto; aspect-ratio: 4 / 3; object-position: 50% 40%; }
-@media (max-width: 900px) { .bp-hero-img { aspect-ratio: 4 / 3; } }
+
+/* ---------- Pie de página plegable: solo títulos; al tocar se despliega la lista ---------- */
+.footer-top { padding-bottom: 2.4rem; align-items: start; }
+.site-footer .f-col h4 { margin: 0; }
+.f-toggle { display: inline-flex; align-items: center; gap: .55rem; padding: .35rem 0; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; transition: color .2s; }
+.f-toggle:hover, .f-col.open .f-toggle { color: var(--navy-900); }
+.f-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.f-chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+.f-col.open .f-chev { transform: translateY(2px) rotate(-135deg); }
+.f-col ul { display: none; }
+.f-col.open ul { display: grid; margin-top: .7rem; padding-left: .9rem; border-left: 2px solid var(--gold); animation: fOpen .35s var(--ease) both; }
+@keyframes fOpen { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Biblia en un año: portada con la misma identidad que las demás páginas ---------- */
+.page-hero.bp-head { padding: clamp(2.4rem, 5vw, 3.6rem) 0; background:
+  radial-gradient(55% 90% at 88% 10%, rgba(42, 82, 194, .5), transparent 62%),
+  radial-gradient(45% 70% at 0% 100%, rgba(255, 183, 3, .14), transparent 60%), var(--navy-950); }
+.page-hero.bp-head::after { display: none; }
+.bp-head-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+.bp-head h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); margin: .35rem 0 .5rem; }
+.bp-head .lead { max-width: 46ch; margin: 0; }
+.bp-head .ab-hero-verse { font-size: 1.02rem; }
+.bp-head-today { margin-top: 1.5rem; }
+.bp-head-today > span { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem; }
+.bp-head .bp-hero-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.bp-head .bp-hero-links a { display: inline-block; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .4); color: #fff; font-size: .95rem; font-weight: 600; text-decoration: none; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.bp-head .bp-hero-links a:hover { background: #fff; color: var(--navy-900); border-color: #fff; transform: translateY(-2px); text-decoration: none; }
+.bp-head .bp-hero-links li:last-child a { background: var(--gold); border-color: var(--gold); color: var(--navy-950); }
+.bp-head .bp-hero-links li:last-child a:hover { background: #fff; border-color: #fff; }
+.bp-head-photo { position: relative; margin: 0; justify-self: end; width: 100%; max-width: 500px; }
+.bp-head-photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 2px solid var(--gold); border-radius: var(--radius); z-index: -1; }
+.bp-head-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .7); }
+@media (max-width: 900px) {
+  .bp-head-grid { grid-template-columns: 1fr; }
+  .bp-head-photo { justify-self: start; max-width: 460px; margin-right: 14px; }
+}
+
+/* ---------- Plan de lectura: tarjetas que se iluminan ---------- */
+.bp-date { font-weight: 800; letter-spacing: -.03em; color: var(--navy-900); }
+.bp-sub { display: flex; align-items: center; gap: .5rem; }
+.bp-sub::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--gold); }
+.bp-item { position: relative; overflow: hidden; isolation: isolate; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s, background .3s; }
+.bp-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, var(--gold), var(--royal-600)); transform: scaleY(0); transform-origin: top; transition: transform .45s var(--ease); }
+.bp-item::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(280px circle at var(--mx, 20%) var(--my, 50%), rgba(255, 183, 3, .16), transparent 70%); }
+.bp-item:hover, .bp-item:focus-within { transform: translateY(-3px); border-color: transparent; box-shadow: 0 18px 38px -18px rgba(6, 53, 75, .38); }
+.bp-item:hover::before, .bp-item:focus-within::before { transform: scaleY(1); }
+.bp-item:hover::after, .bp-item:focus-within::after { opacity: 1; }
+.bp-item .bp-kind, .bp-item .bp-ref, .bp-ext { transition: color .3s, transform .3s var(--ease); }
+.bp-item:hover .bp-kind { color: var(--royal-600); }
+.bp-item:hover .bp-ref { color: var(--royal-600); }
+.bp-item:hover .bp-ext { display: inline-block; transform: translate(3px, -3px); }
+.bp-check { transition: border-color .2s, color .2s, background .2s, transform .2s; }
+.bp-check:hover { border-color: #1f6f5c; color: #1f6f5c; transform: scale(1.04); }
+.bp-item.is-done::before { transform: scaleY(1); background: linear-gradient(180deg, #48c495, #1f6f5c); }
+.bp-item.is-done .bp-check { background: #1f6f5c; border-color: #1f6f5c; color: #fff; }
+.bp-item.is-done .bp-check input { accent-color: #fff; }
+.bp-day { transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+button.bp-day:hover { background: var(--navy-900); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(6, 53, 75, .6); }
+.bp-versions button { cursor: pointer; transition: background .2s, color .2s; }
+.bp-versions button:hover:not([aria-pressed="true"]) { background: #fff; color: var(--royal-600); }
+.bp-actions .btn { transition: transform .2s, box-shadow .2s, background .2s; }
+.bp-actions .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(6, 53, 75, .55); }
+@media (prefers-reduced-motion: reduce) {
+  .bp-item, .bp-item::before, button.bp-day, .bp-check, .bp-actions .btn, .f-chev { transition: none; }
+  .f-col.open ul { animation: none; }
+}

@@ -239,7 +239,7 @@
       <footer class="site-footer">
         <div class="container">
           <div class="footer-top">
-            ${GROUPS.map(([title, items]) => `<div><h4>${title}</h4><ul>${items.map(groupLink).join("")}</ul></div>`).join("")}
+            ${GROUPS.map(([title, items], i) => `<div class="f-col"><h4><button type="button" class="f-toggle" aria-expanded="false" aria-controls="f-list-${i}">${title}<span class="f-chev" aria-hidden="true"></span></button></h4><ul id="f-list-${i}">${items.map(groupLink).join("")}</ul></div>`).join("")}
             <div class="footer-brand">
               <img src="${B}assets/img/logo-rds.png" alt="RDS — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}" width="112" height="58">
               <div class="socials">${socials()}</div>
@@ -264,6 +264,12 @@
         <img alt="">
         <button class="next" aria-label="${L("Siguiente", "Next")}">${I.arrowR}</button>
       </div>`;
+    // Columnas plegables: solo se ven los títulos; al tocar uno se despliega su lista
+    $$(".f-toggle").forEach(b => b.addEventListener("click", () => {
+      const col = b.closest(".f-col"), open = !col.classList.contains("open");
+      col.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", String(open));
+    }));
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -1028,7 +1034,7 @@
       setTimeout(() => { location.href = a.href; }, wasOpen ? 450 : 1000);
     }));
     addEventListener("pageshow", e => { if (e.persisted) $$(".door-card.is-entering").forEach(a => { a.classList.remove("is-entering"); delete a.dataset.entering; }); });
-    const sel = ".step-card, .min-card, .event-card, .give-card, .card, .expect-mini article, .expect article, .mvv article";
+    const sel = ".bp-item, .step-card, .min-card, .event-card, .give-card, .card, .expect-mini article, .expect article, .mvv article";
     document.addEventListener("pointermove", e => {
       const c = e.target.closest && e.target.closest(sel);
       if (!c) return;
