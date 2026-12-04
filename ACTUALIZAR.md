@@ -33,6 +33,20 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
 - Teléfono, correo, dirección, redes, enlaces de la app → `church`, `links`
 - Fotos pendientes del equipo y de ministerios (ver la lista en `README.md`)
 
+## Pendientes antes del lanzamiento (domingo 13 de diciembre de 2026)
+
+- [ ] **Formularios que se envíen solos** (hoy abren el programa de correo de la persona):
+      Bautismo y presentación de niños, Contacto, Avísanos que vienes (Visita) y el boletín
+      «Recibe noticias de RDS» del pie de página. Opciones: Formspree o formularios de Breeze.
+- [ ] Discipulado: horarios del Nivel 1, Nivel 2 y la Escuela de Servidores (Zoom)
+- [ ] Discipulado: fotos de los tres niveles y de la tarjeta de Inicio
+- [ ] Liderazgo: ¿el cargo de los pastores Chinea pasa a «Pastor de Discipulado»?
+- [ ] Biblia en un año: fotos para la transición de la portada (`assets/img/biblia/`)
+- [ ] Comprimir las fotos más pesadas y poner la vista previa para compartir en las demás páginas
+- [ ] Al lanzar: quitar `noindex` de las páginas
+- [ ] Dominio propio (GoDaddy): conectarlo después de lo anterior; no cancelar Wix hasta comprobarlo
+      y cuidar los registros del correo. Al cambiar, actualizar las direcciones `og:` de las páginas
+
 ## Cada año · diciembre
 
 - Tema del año (`church.theme2026` → el del nuevo año) y `currentSeries`

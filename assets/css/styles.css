@@ -1642,3 +1642,11 @@ button.bp-day:hover { background: var(--navy-900); color: #fff; transform: trans
 @media (prefers-reduced-motion: reduce) {
   .map-fx .far, .map-shine::before, .map-glow, .beacon::before, .map-fx.in-view .beacon { animation: none; }
 }
+
+/* ---------- Pie: campo del boletín bien visible sobre fondo blanco ---------- */
+.footer-brand .newsletter { max-width: 360px; }
+.footer-brand .newsletter > div { padding: 4px; border-radius: 999px; background: var(--sky-50); border: 1.5px solid rgba(6, 53, 75, .25); transition: border-color .2s, box-shadow .2s; }
+.footer-brand .newsletter > div:focus-within { border-color: var(--royal-600); box-shadow: 0 0 0 4px rgba(42, 82, 194, .15); }
+.footer-brand .newsletter input { min-width: 150px; border: 0; background: transparent; color: var(--navy-900); padding: .6rem .9rem; font-weight: 500; outline: none; }
+.footer-brand .newsletter input::placeholder { color: #5b6f80; opacity: 1; }
+.footer-brand .newsletter .btn { padding: .6rem 1.1rem; flex: none; }
