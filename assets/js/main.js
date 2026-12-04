@@ -1121,12 +1121,84 @@
     const midDay = d => (EN ? fmtDay(d, true) : fmtDay(d, true).replace(/^./, c => c.toLowerCase())); // fecha dentro de una oración
     const paras = t => (t || "").split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("");
     // Devocional del día (formato de serie: pasaje + introducción + pensamiento; o formato sencillo: versículo + texto)
-    const devHTML = dev => {
+    // Días publicados de una serie (solo hasta hoy) y la serie anterior, para navegar entre devocionales
+    const seriesNav = (dev, key) => {
+      if (!dev.series) return "";
+      const keys = Object.keys(D.devotionals).sort();
+      const mine = keys.filter(k => D.devotionals[k].series === dev.series);
+      const chips = mine.map(k => {
+        const n = D.devotionals[k].n || mine.indexOf(k) + 1;
+        if (k === key) return `<span class="is-on" aria-current="page">${L("Día", "Day")} ${n}</span>`;
+        return k <= ymd(today) ? `<a href="#${k}">${L("Día", "Day")} ${n}</a>` : `<span class="is-off" title="${L("Aún no disponible", "Not available yet")}">${L("Día", "Day")} ${n}</span>`;
+      }).join("");
+      const before = keys.filter(k => k < mine[0] && D.devotionals[k].series);
+      const prevSeries = before.length ? D.devotionals[before[before.length - 1]].series : null;
+      const prevFirst = prevSeries && keys.find(k => D.devotionals[k].series === prevSeries);
+      const ps = prevSeries && D.devotionalSeries && D.devotionalSeries[prevSeries];
+      return `<nav class="bp-dev-nav" aria-label="${L("Días de la serie", "Series days")}">
+        <div class="bp-dev-days">${chips}</div>
+        ${prevFirst ? `<a class="bp-dev-prev" href="#${prevFirst}"><span class="chev chev-l" aria-hidden="true"></span>${L("Serie anterior", "Previous series")}: <b>${ps ? tx(ps, "title") : ""}</b></a>` : ""}
+      </nav>`;
+    };
+    // Compartir e imprimir
+    const devLink = key => location.href.split("#")[0] + "#" + key;
+    const shareText = dev => {
+      const p = tx(dev, "passage") || tx(dev, "ref") || "";
+      return `${L("Devocional del día", "Daily devotional")}: ${tx(dev, "title") || ""}${p ? `\n📖 ${p}` : ""}\n— Iglesia Rosa de Sarón · Fort Myers`;
+    };
+    const devTools = (dev, key) => {
+      const link = devLink(key), text = shareText(dev);
+      const full = `${text}\n\n${L("Léelo aquí", "Read it here")}: ${link}`;
+      return `<div class="bp-dev-tools">
+        <button type="button" class="bp-tool" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${L("Compartir", "Share")}</button>
+        <button type="button" class="bp-tool" data-print><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${L("Imprimir", "Print")}</button>
+        <div class="bp-share-menu" hidden>
+          <a href="https://wa.me/?text=${encodeURIComponent(full)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}" target="_blank" rel="noopener">Facebook</a>
+          <a href="mailto:?subject=${encodeURIComponent(L("Devocional RDS", "RDS devotional") + ": " + (tx(dev, "title") || ""))}&body=${encodeURIComponent(full)}">${L("Correo", "Email")}</a>
+          <button type="button" data-copy="${link}">${L("Copiar enlace", "Copy link")}</button>
+        </div>
+      </div>`;
+    };
+    const bindDevTools = (dev, key) => {
+      const share = $("[data-share]", host), menu = $(".bp-share-menu", host);
+      if (!share) return;
+      share.addEventListener("click", async () => {
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+          try { await navigator.share({ title: tx(dev, "title") || "Devocional RDS", text: shareText(dev), url: devLink(key) }); } catch (e) { /* cancelado */ }
+          return;
+        }
+        menu.hidden = !menu.hidden;
+        share.setAttribute("aria-expanded", String(!menu.hidden));
+      });
+      $$("[data-copy]", host).forEach(b => b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {
+          const t = document.createElement("textarea"); t.value = b.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+        }
+        b.textContent = L("¡Enlace copiado!", "Link copied!");
+        setTimeout(() => { b.textContent = L("Copiar enlace", "Copy link"); }, 2000);
+      }));
+      $("[data-print]", host).addEventListener("click", () => {
+        document.documentElement.classList.add("print-dev");
+        addEventListener("afterprint", () => document.documentElement.classList.remove("print-dev"), { once: true });
+        window.print();
+      });
+    };
+    document.addEventListener("click", e => {
+      const m = $(".bp-share-menu:not([hidden])", host);
+      if (m && !e.target.closest(".bp-dev-tools")) { m.hidden = true; $("[data-share]", host).setAttribute("aria-expanded", "false"); }
+    });
+    const devHTML = (dev, key) => {
       const se = dev.series && D.devotionalSeries && D.devotionalSeries[dev.series];
       const shown = (tx(dev, "passage") || "").split(";").map(s => s.trim()).filter(Boolean);
       const query = (dev.passage_en || dev.passage || "").split(";").map(s => s.trim()).filter(Boolean);
+      const printDate = fmtDay(new Date(...key.split("-").map((n, i) => i === 1 ? n - 1 : +n)), true);
       // Dos columnas en computadora: a la izquierda título, pasaje y lema; a la derecha el texto
-      return `<article class="bp-dev${se ? " has-series" : ""}">
+      return `<article class="bp-dev${se ? " has-series" : ""}" id="devocional">
+        <div class="bp-print-brand" aria-hidden="true">
+          <img src="${B}assets/img/logo-rds.png" alt="">
+          <div><b>Iglesia Rosa de Sarón</b><span>${L("Devocional del día", "Daily devotional")} · ${printDate}</span></div>
+        </div>
         <div class="bp-dev-side">
           <div class="bp-dev-head">
             <span class="bp-kind">${L("Devocional del día", "Daily devotional")}</span>
@@ -1136,13 +1208,16 @@
           ${dev.author ? `<p class="bp-by">${L("por", "by")} ${dev.author}</p>` : ""}
           ${tx(dev, "verse") ? `<blockquote class="bp-verse">“${tx(dev, "verse")}”${tx(dev, "ref") ? `<cite>${tx(dev, "ref")}</cite>` : ""}</blockquote>` : ""}
           ${shown.length ? `<div class="bp-passage"><span>${L("Pasaje bíblico", "Bible passage")}</span>${shown.map((p, i) => `<a href="${url(query[i] || p)}"${ext}>${p}<span class="bp-ext" aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}
+          ${devTools(dev, key)}
           ${se && se.motto ? `<blockquote class="bp-motto">«${tx(se, "motto")}»${tx(se, "mottoVerse") ? `<span class="bp-motto-verse">${tx(se, "mottoVerse")}</span>` : ""}${tx(se, "mottoRef") ? `<cite>${tx(se, "mottoRef")}</cite>` : ""}</blockquote>` : ""}
         </div>
         <div class="bp-dev-body">
           ${tx(dev, "intro") ? `<h3>${L("Introducción para reflexionar", "Introduction to reflect on")}</h3>${paras(tx(dev, "intro"))}` : ""}
           ${tx(dev, "thought") ? `<h3>${L("Pensamiento inspiracional y profético para vivir", "Inspirational and prophetic thought to live by")}</h3>${paras(tx(dev, "thought"))}` : ""}
           ${paras(tx(dev, "text"))}
+          ${seriesNav(dev, key)}
         </div>
+        <p class="bp-print-foot">${L("Lee el devocional de cada día en", "Read each day's devotional at")} <b>${devLink(key).split("#")[0].replace(/^https?:\/\//, "")}</b> · Iglesia Rosa de Sarón · Fort Myers, FL</p>
       </article>`;
     };
     // Si hoy no hay devocional, avisa cuándo empieza la próxima serie (si es dentro de 7 días)
@@ -1202,7 +1277,7 @@
             <a class="btn btn-gold" href="${url(full)}"${ext}>${L("Leer el día completo", "Read the full day")}</a>
             <span class="bp-progress"><b>${daysDone}</b> ${L(daysDone === 1 ? "día completado" : "días completados", daysDone === 1 ? "day completed" : "days completed")} ${L("en", "in")} ${year}</span>
           </div>
-          ${dev ? devHTML(dev) : devSoon ? `<p class="bp-soon">${L("El devocional de este día estará disponible el", "This day's devotional will be available on")} ${midDay(day)}.</p>` : nextSeries()}
+          ${dev ? devHTML(dev, key) : devSoon ? `<p class="bp-soon">${L("El devocional de este día estará disponible el", "This day's devotional will be available on")} ${midDay(day)}.</p>` : nextSeries()}
           <p class="bp-note">${L("Las lecturas se abren en BibleGateway en una pestaña nueva. Para regresar, cierra esa pestaña o toca la pestaña de RDS. Al volver, marca “Leído”: tu progreso se guarda en este dispositivo.", "Readings open on BibleGateway in a new tab. To come back, close that tab or tap the RDS tab. When you return, check “Read”: your progress is saved on this device.")}</p>
           ${list.length === 3 ? `<p class="bp-note">${L("El Nuevo Testamento se lee de lunes a viernes. El fin de semana es buen momento para ponerte al día.", "The New Testament is read Monday to Friday. Weekends are a good time to catch up.")}</p>` : ""}
         </div>`;
@@ -1218,10 +1293,14 @@
         store("rds-biblia", all2);
         draw();
       }));
+      if (dev) bindDevTools(dev, key);
     };
     const go = d => { day = d; history.replaceState(null, "", "#" + ymd(d)); draw(); };
-    addEventListener("hashchange", () => { day = fromHash(); draw(); });
+    // Al llegar por un enlace compartido (o tocar otro día de la serie), se baja directo al devocional
+    const toDev = () => { const a = $("#devocional", host); if (a) a.scrollIntoView({ block: "start" }); };
+    addEventListener("hashchange", () => { day = fromHash(); draw(); toDev(); });
     draw();
+    if (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)) setTimeout(toDev, 60);
   }
 
   /* ---------- Cinta de anuncios: se duplica para que gire sin cortes ---------- */
