@@ -768,6 +768,8 @@
         <iframe class="far" title="${L("Mapa de la Florida", "Map of Florida")}" loading="lazy" tabindex="-1" src="https://www.google.com/maps?q=${q}&z=6&output=embed"></iframe>
         <iframe class="near" title="${L("Mapa de Iglesia Rosa de Sarón", "Map of Rosa de Sarón Church")}" loading="lazy" tabindex="-1" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe>
         <div class="map-shield"></div>
+        <span class="map-shine" aria-hidden="true"></span>
+        <span class="map-glow" aria-hidden="true"></span>
         <span class="map-tag">Florida</span>
         <button class="beacon" type="button" aria-expanded="false" aria-label="${L("Ver la dirección de RDS", "Show the RDS address")}"><span class="ring"></span><span class="ring r2"></span><span class="core"></span><span class="lbl">RDS</span></button>
         <div class="map-card">
@@ -784,6 +786,24 @@
       beacon.addEventListener("click", () => set(!box.classList.contains("zoomed")));
       box.addEventListener("mouseleave", () => set(false));
       $(".map-back", box).addEventListener("click", () => set(false));
+      // El mapa se inclina suavemente siguiendo el cursor y la luz lo sigue (solo con mouse)
+      if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        box.addEventListener("pointermove", e => {
+          const r = box.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          box.style.transform = `perspective(1100px) rotateX(${(.5 - y) * 5}deg) rotateY(${(x - .5) * 6}deg)`;
+          box.style.setProperty("--mx", `${x * 100}%`);
+          box.style.setProperty("--my", `${y * 100}%`);
+        });
+        box.addEventListener("pointerleave", () => { box.style.transform = ""; });
+      }
+      // En el celular, la primera vez que el mapa aparece en pantalla, RDS da un "salto" para invitar a tocarlo
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(es => es.forEach(en => {
+          if (en.isIntersecting) { box.classList.add("in-view"); io.disconnect(); }
+        }), { threshold: .5 });
+        io.observe(box);
+      }
     });
   }
 
