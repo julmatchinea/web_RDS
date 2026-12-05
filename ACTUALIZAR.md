@@ -36,8 +36,9 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
 ## Pendientes antes del lanzamiento (domingo 13 de diciembre de 2026)
 
 - [x] **Formularios que se envían solos** a rds@rosadesaron.com (FormSubmit, sin cuenta).
-      - [ ] **Activarlo una vez:** después de publicar, enviar un formulario de prueba; llega un correo
-            de FormSubmit a rds@rosadesaron.com → abrirlo y tocar «Activate Form». Sin eso no llegan.
+      - [x] Activado el 5 de diciembre de 2026 (la prueba de «Planifica tu visita» llegó bien).
+      - [ ] Al pasar la web al dominio propio, enviar otra prueba: si FormSubmit pide activar
+            de nuevo, abrir su correo en rds@rosadesaron.com y tocar «Activate Form».
       - Si cambia el correo de la iglesia: cambiar `church.email` en `data.js` y activarlo otra vez.
 - [ ] Discipulado: horarios del Nivel 1, Nivel 2 y la Escuela de Servidores (Zoom)
 - [ ] Discipulado: fotos de los tres niveles y de la tarjeta de Inicio
