@@ -1694,3 +1694,12 @@ form button[type=submit]:disabled { opacity: .7; cursor: progress; }
   .vx-facts { grid-template-columns: 1fr; }
   .hero-ctas .btn, .vx-go, .vx-cta .btn { width: 100%; justify-content: center; }
 }
+
+/* Boletín del pie: los mensajes de gracias/error no usan el estilo de la cajita del correo y quedan ocultos hasta enviar */
+.footer-brand .newsletter > .form-success, .footer-brand .newsletter > .form-error { display: none; padding: .7rem .9rem; border: 0; border-radius: 10px; font-size: .88rem; font-weight: 600; line-height: 1.45; margin-top: .2rem; box-shadow: none; }
+.footer-brand .newsletter > .form-success { background: #e8f5ec; color: #1d5e33; }
+.footer-brand .newsletter > .form-error { background: #fdecec; color: #8a1c1c; }
+.footer-brand .newsletter > .form-success.show, .footer-brand .newsletter > .form-error.show { display: block; }
+
+/* Espacio al final para que el botón de WhatsApp no tape el © */
+.site-footer { padding-bottom: 5.5rem; }
