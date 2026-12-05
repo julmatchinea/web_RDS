@@ -948,7 +948,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach(card => {
-      const list = card.dataset.cycle === "bautismo" ? D.baptismCards || [] : [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards }[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.cycle;
@@ -1071,7 +1071,7 @@
     // En celular y tabletas (pantalla táctil o angosta) no hay mouse:
     // la tarjeta o puerta que pasa por el centro de la pantalla se enciende / se abre sola.
     const touchLike = () => matchMedia("(hover: none), (pointer: coarse), (max-width: 900px)").matches;
-    const groups = [[$$(".hl-fam"), "is-lit"], [$$(".door-card"), "is-open"]].filter(([els]) => els.length);
+    const groups = [[$$(".hl-fam"), "is-lit"], [$$(".vx-5 article"), "is-lit"], [$$(".door-card"), "is-open"]].filter(([els]) => els.length);
     if (groups.length) {
       let ticking = false;
       const light = () => {

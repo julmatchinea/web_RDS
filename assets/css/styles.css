@@ -1703,3 +1703,28 @@ form button[type=submit]:disabled { opacity: .7; cursor: progress; }
 
 /* Espacio al final para que el botón de WhatsApp no tape el © */
 .site-footer { padding-bottom: 5.5rem; }
+
+/* ¿Qué puedes esperar? (Planifica tu visita): tarjetas que se encienden como "Para tu familia" de Inicio.
+   Mouse, toque o, en el celular, la que pasa por el centro de la pantalla (.is-lit) */
+.expect.vx-5 article { overflow: hidden; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, var(--gold), var(--royal-600)) left top / 6px 0 no-repeat, #fff;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-size .45s var(--ease), border-color .35s; }
+.expect.vx-5 article::after { opacity: 0; background: radial-gradient(130% 120% at 0% 0%, rgba(255, 183, 3, .16), transparent 62%); transition: opacity .4s; }
+.expect.vx-5 article::before { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 12px; background: var(--sky-50); color: var(--royal-600); font-size: 1rem; transition: background .35s, color .35s, transform .45s var(--ease); }
+.expect.vx-5 h3 { transition: color .35s; }
+.expect.vx-5 article:hover, .expect.vx-5 article.is-lit { transform: translateY(-6px); background-size: 6px 100%, auto; border-color: transparent; box-shadow: 0 22px 46px -16px rgba(6, 53, 75, .38); }
+.expect.vx-5 article:hover::after, .expect.vx-5 article.is-lit::after { opacity: 1; }
+.expect.vx-5 article:hover::before, .expect.vx-5 article.is-lit::before { background: var(--gold); color: var(--navy-950); transform: scale(1.12) rotate(-6deg); }
+.expect.vx-5 article:hover h3, .expect.vx-5 article.is-lit h3 { color: var(--royal-600); }
+.expect.vx-5 article:active { transform: scale(.97); transition-duration: .12s; }
+
+/* "Un lugar para toda la familia": fotos de niños que se funden con un acercamiento lento */
+.vx-photo[data-cycle] { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 4.2; box-shadow: 0 26px 50px -24px rgba(6, 53, 75, .45); }
+.vx-photo[data-cycle] img { position: absolute; inset: 0; height: 100%; border-radius: 0; object-position: center; }
+.vx-photo[data-cycle]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6, 53, 75, 0) 55%, rgba(6, 53, 75, .35)); }
+.vx-photo img.cy { opacity: 0; transform: scale(1); transition: opacity 1.1s ease, transform 4.5s ease-out; }
+.vx-photo img.cy.on { opacity: 1; transform: scale(1.07); }
+@media (prefers-reduced-motion: reduce) {
+  .expect.vx-5 article, .expect.vx-5 article::before { transition: none; }
+  .expect.vx-5 article:hover, .expect.vx-5 article.is-lit { transform: none; }
+}

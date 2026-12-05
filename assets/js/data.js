@@ -211,6 +211,9 @@ window.RDS = {
     "bautismo-08", "bautismo-09", "bautismo-10", "bautismo-11", "bautismo-12", "bautismo-13", "bautismo-14"
   ],
 
+  // Fotos que se funden en "Un lugar para toda la familia" (Planifica tu visita → assets/img/ninos/…)
+  kidsCards: ["ninos-01", "ninos-02", "ninos-03", "ninos-04", "ninos-05", "ninos-06"],
+
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",
     youtubeChannelId: "UCaggG_1K_uLRgpx5SzU4JSQ",
