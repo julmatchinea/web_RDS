@@ -35,9 +35,10 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
 
 ## Pendientes antes del lanzamiento (domingo 13 de diciembre de 2026)
 
-- [ ] **Formularios que se envíen solos** (hoy abren el programa de correo de la persona):
-      Bautismo y presentación de niños, Contacto, Avísanos que vienes (Visita) y el boletín
-      «Recibe noticias de RDS» del pie de página. Opciones: Formspree o formularios de Breeze.
+- [x] **Formularios que se envían solos** a rds@rosadesaron.com (FormSubmit, sin cuenta).
+      - [ ] **Activarlo una vez:** después de publicar, enviar un formulario de prueba; llega un correo
+            de FormSubmit a rds@rosadesaron.com → abrirlo y tocar «Activate Form». Sin eso no llegan.
+      - Si cambia el correo de la iglesia: cambiar `church.email` en `data.js` y activarlo otra vez.
 - [ ] Discipulado: horarios del Nivel 1, Nivel 2 y la Escuela de Servidores (Zoom)
 - [ ] Discipulado: fotos de los tres niveles y de la tarjeta de Inicio
 - [ ] Liderazgo: ¿el cargo de los pastores Chinea pasa a «Pastor de Discipulado»?

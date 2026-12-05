@@ -10,7 +10,7 @@ Sitio estático: **HTML + CSS + JavaScript**, sin dependencias ni proceso de com
 | Archivo | Contenido |
 |---|---|
 | `index.html` | Inicio: hero, horarios con cuenta regresiva, formas de conectar, último mensaje, 5 propósitos, próximos eventos, tema del año, ministerios, galería, ofrendas, mapa |
-| `visita.html` | Planifica tu visita: horarios, qué esperar, niños, mapa, preguntas frecuentes, formulario "avísanos que vienes" |
+| `visita.html` | Planifica tu visita: qué esperar, primera visita (preguntas), familias y niños, horarios y mapa, formulario y llamado final |
 | `nosotros.html` | Quiénes somos, lema, misión, visión, resumen de lo que creemos, pastores y equipo pastoral |
 | `creemos.html` | Lo que creemos: verdades cardinales, ordenanzas, fundamentos, propósito en acción, valores y ritmo de vida |
 | `ministerios.html` | Todos los ministerios con sus líderes + Millennium Christian Academy |
@@ -54,7 +54,7 @@ Luego abre http://localhost:8080
 - [x] Fotos del staff pastoral y de 7 ministerios (`assets/img/equipo/`).
 - [ ] Fotos pendientes: Iglesia de Niños, Matrimonios, Misiones, Media & Creativo y Grisel Paz (Secretaria). Para agregar una, guarda la foto en `assets/img/equipo/` y añade `photo: "assets/img/equipo/archivo.jpg"` en `data.js`.
 - [ ] Confirmar horas y lugar de los eventos de diciembre (hoy dicen "Hora por confirmar").
-- [ ] Conectar los formularios a un servicio (Formspree, Tithe.ly, Planning Center…). Hoy abren el correo del visitante con el mensaje listo.
+- [x] Formularios conectados: se envían solos a `church.email` con FormSubmit (activar una vez con el correo de activación).
 - [ ] Confirmar texto de "Estacionamiento", idiomas y duración del servicio en Planifica tu visita.
 - [x] Eventos de diciembre 2026 y tema del mes "Gozo".
 - [ ] Varias miniaturas de YouTube repiten la misma imagen ("Iglesia de Tiatira"); conviene subir miniaturas propias por mensaje.

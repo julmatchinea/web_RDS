@@ -4,136 +4,149 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
-  <title>Plan your visit · Rosa de Sarón Church</title>
-  <meta name="description" content="First time at Rosa de Sarón? Service times, directions, what to expect and children's church. Join us Sunday at 10:30 am in Fort Myers.">
+  <title>Plan your first visit · Rosa de Sarón Church</title>
+  <meta name="description" content="Service times, location and everything you can expect on your first visit to Rosa de Sarón Church in Fort Myers, FL.">
   <link rel="alternate" hreflang="es" href="../visita.html">
   <link rel="alternate" hreflang="en" href="visita.html">
   <link rel="icon" href="../assets/img/icono-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261204j">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261205a">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <!-- PORTADA: texto arriba y un arco de fotos y videos de bienvenida que gira (lista en data.js → visitCards) -->
+    <!-- 1. PORTADA: texto corto y el arco de fotos y videos de bienvenida (lista en data.js → visitCards) -->
     <section class="page-hero visit-hero">
       <div class="container">
-        <span class="eyebrow light">Plan your visit</span>
+        <span class="eyebrow light">New to RDS?</span>
         <h1>We're expecting you</h1>
-        <p class="lead"><strong>We're so glad you're here!</strong> We gather as one family to worship our God and learn from His Word, and we want you to feel that way from the moment you arrive. We'd love to walk alongside you and do it together!</p>
-        <div class="hero-ctas"><a class="btn btn-gold" href="#avisanos">Let us know you're coming</a><a class="btn btn-outline" href="#mapa">Directions</a></div>
+        <p class="lead">There's a place for you and your family. We want to help you feel at home from the moment you arrive.</p>
+        <div class="hero-ctas"><a class="btn btn-gold" href="#avisanos">Plan your visit</a><a class="btn btn-outline" href="#mapa">Get directions</a></div>
       </div>
       <div class="arc" data-arc aria-hidden="true"></div>
     </section>
 
-    <section id="horarios" class="section">
-      <div class="container split">
-        <div class="reveal">
-          <span class="eyebrow">Service times</span>
-          <h2>When we gather</h2>
-          <p class="lead">From the moment you arrive, you won't be alone: our <strong>Welcome &amp; Hospitality</strong> team will greet you and walk with you every step of the way.</p>
-          <div class="service-card" style="background:var(--navy-900);color:#fff;margin-top:1.5rem">
-            <h2>Weekly services</h2>
-            <ul class="service-list" data-services></ul>
-            <div class="countdown" data-countdown aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="fx-panel reveal reveal-d1">
-          <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="fx-big"><small>Every Sunday</small><b>10:30<span>am</span></b><em>Sunday Worship Service</em></div>
-        </div>
-      </div>
-    </section>
-
+    <!-- 2. QUÉ PUEDES ESPERAR -->
     <section id="que-esperar" class="section on-sand">
       <div class="container">
-        <div class="section-head"><div class="reveal"><span class="eyebrow">What to expect</span><h2>Your first Sunday at RDS</h2></div></div>
-        <div class="expect">
-          <article class="reveal"><h3>Welcome</h3><p>Our service team greets you at the door, shows you around and helps you find a seat.</p></article>
-          <article class="reveal reveal-d1"><h3>Worship</h3><p>Contemporary praise and an atmosphere where we seek God's presence together.</p></article>
-          <article class="reveal reveal-d2"><h3>The Word</h3><p>Bible teaching that is practical and full of faith for your everyday life.</p></article>
-          <article class="reveal reveal-d3"><h3>Ministry</h3><p>A time of prayer and ministry of the Holy Spirit. There is always someone to pray with you.</p></article>
+        <div class="section-head"><div class="reveal"><span class="eyebrow">What to expect</span><h2>What can you expect?</h2><p class="lead">We want your first visit to be simple, comfortable and meaningful.</p></div></div>
+        <div class="expect vx-5">
+          <article class="reveal"><h3>Welcome</h3><p>Our Welcome &amp; Hospitality team greets you at the door, shows you around and helps you find a seat.</p></article>
+          <article class="reveal reveal-d1"><h3>Worship</h3><p>Moments to connect with God through music and prayer.</p></article>
+          <article class="reveal reveal-d2"><h3>The Word</h3><p>Practical, relevant messages grounded in God's Word.</p></article>
+          <article class="reveal reveal-d3"><h3>Ministry</h3><p>A time of prayer and ministry of the Holy Spirit. There's always someone to pray with you.</p></article>
+          <article class="reveal"><h3>Family atmosphere</h3><p>A place where people and families of all ages grow together in faith.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="ninos" class="section">
-      <div class="container split reverse">
-        <div class="reveal">
-          <span class="eyebrow">Kids</span>
-          <h2>Your kids have a place too</h2>
-          <p class="lead">On Sundays and Wednesdays, Children's Church offers a safe and fun space where kids learn about Jesus at their level.</p>
-          <p>Our team is made up of committed volunteers and a security ministry that looks after every family.</p>
-          <a class="link-arrow" href="ninos.html">Meet Children's Church</a>
-        </div>
-        <div class="fx-panel fx-light reveal reveal-d1" aria-hidden="true">
-          <div class="fx-bg"><i></i><i></i><i></i></div>
-          <div class="fx-big"><small>Sundays 10:30 am · Wednesdays 7:30 pm</small><b>Children's Church</b><em>A safe place to learn about Jesus</em></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section on-dark" id="mapa">
-      <div class="container split">
-        <div class="reveal">
-          <span class="eyebrow">Location</span>
-          <h2>Getting here</h2>
-          <ul class="info-list" style="margin-top:1.5rem">
-            <li><div><b>Address</b><span data-fill="church.address"></span>, <span data-fill="church.city"></span><br><a href="https://www.google.com/maps/dir/?api=1&destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener" style="color:var(--gold-300)">Get directions</a></div></li>
-            <li><div><b>Phone</b><a data-href="church.phoneHref" data-fill="church.phone" style="color:var(--gold-300)"></a></div></li>
-            <li><div><b>Parking</b>Free parking on the church property.</div></li>
-          </ul>
-        </div>
-        <div class="map map-fx reveal reveal-d1" data-map-fx></div>
-      </div>
-    </section>
-
+    <!-- 3. TU PRIMERA VISITA: respuestas rápidas + preguntas frecuentes -->
     <section class="section" id="preguntas">
       <div class="container split" style="align-items:start">
         <div class="reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2>What people often ask</h2>
-          <p class="lead">Have another question? Write to us and we'll gladly help.</p>
-          <a class="btn btn-dark" href="contacto.html">Contact us</a>
+          <span class="eyebrow">Your first visit</span>
+          <h2>Everything you need to know</h2>
+          <p class="lead">Quick answers to what people ask us most.</p>
+          <div class="vx-facts">
+            <div><b>90 min</b><span>service length</span></div>
+            <div><b>Come as you are</b><span>no dress code</span></div>
+            <div><b>No sign-up</b><span>just come</span></div>
+          </div>
         </div>
         <div class="faq reveal reveal-d1">
-          <details open><summary>What language are the services in?</summary><p>Our services are mainly in Spanish. Some teachings and studies are also offered in English. Everyone is welcome.</p></details>
-          <details><summary>How long is the service?</summary><p>The Sunday service lasts about two hours, including worship, the Word and a time of ministry.</p></details>
-          <details><summary>What should I wear?</summary><p>Come as you feel comfortable. What matters most is that you're here.</p></details>
-          <details><summary>Are there activities for youth?</summary><p>Yes. Our youth ministry, led by Pastors Gilbert and Débora Torres, has activities throughout the year. Ask at the entrance or write to us.</p></details>
+          <details open><summary>How long is the service?</summary><p>Our services last about 90 minutes, with worship, the Word and a time of prayer and ministry.</p></details>
+          <details><summary>What should I wear?</summary><p>Come as you are. There is no dress code. We want you to feel comfortable and welcome.</p></details>
+          <details><summary>Do I need to register?</summary><p>No. You're free to just come. If you fill out the form at the end of this page, we can get ready to give you a personal welcome.</p></details>
+          <details><summary>What about my kids?</summary><p>Kids from 5 months to 11 years old (through 5th grade) have their own Children's Church on Sundays and Wednesdays, in a safe space with trained volunteers. <a href="ninos.html">Meet Children's Church</a>.</p></details>
+          <details><summary>What language are the services in?</summary><p>Our services are mainly in Spanish. Some teachings and studies are also offered in English.</p></details>
+          <details><summary>Are there activities for youth?</summary><p>Yes. Our youth ministry, led by pastors Gilbert and Débora Torres, has activities throughout the year. Ask at the entrance or write to us.</p></details>
           <details><summary>Can I watch the service online?</summary><p>Yes. We stream live on YouTube and Facebook. Visit the <a href="mensajes.html">Messages</a> page.</p></details>
           <details><summary>How can I become part of the church?</summary><p>Visit us, fill out the form below and one of our leaders will contact you to help you take your next step.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="section on-sand" id="avisanos">
-      <div class="container split">
+    <!-- 4. FAMILIAS Y NIÑOS -->
+    <section id="ninos" class="section on-sand">
+      <div class="container split reverse">
         <div class="reveal">
-          <span class="eyebrow">Let us know</span>
-          <h2>Coming this Sunday?</h2>
-          <p class="lead">Let us know and someone from our team will be waiting for you at the entrance.</p>
+          <span class="eyebrow">Families &amp; kids</span>
+          <h2>A place for the whole family</h2>
+          <p class="lead">We know family matters. That's why we offer safe, age-appropriate spaces for every stage of life.</p>
+          <p>While you join the service, your kids learn about Jesus through activities designed just for them. <strong>Children's Church</strong> welcomes kids from <strong>5 months to 11 years old</strong> (through 5th grade), Sundays at 10:30 am and Wednesdays at 7:30 pm, with committed volunteers and a safety team that looks after every family.</p>
+          <a class="link-arrow" href="ninos.html">Meet Children's Church</a>
         </div>
-        <form class="form-card reveal reveal-d1" data-mailto="Planning to visit RDS">
+        <div class="vx-photo reveal reveal-d1"><img src="../assets/img/ninos/ninos-clase.jpg" alt="Kids in Children's Church talking with their teacher in the classroom" loading="lazy" width="1200" height="1600"></div>
+      </div>
+    </section>
+
+    <!-- 5. HORARIOS Y UBICACIÓN -->
+    <section class="section on-dark" id="mapa">
+      <div class="container split">
+        <div class="reveal" id="horarios">
+          <span class="eyebrow">Times &amp; location</span>
+          <h2>Find us</h2>
+          <div class="vx-times">
+            <div class="vx-time"><small>Sundays</small><b>10:30 AM</b><em>Sunday Worship Service</em><span>Worship and preaching · 90 minutes</span></div>
+            <div class="vx-time"><small>Wednesdays</small><b>7:30 PM</b><em>Ministries Meeting</em><span>We grow together and serve</span></div>
+          </div>
+          <div class="countdown" data-countdown aria-live="polite"></div>
+          <ul class="info-list vx-info">
+            <li><div><b>Address</b><span data-fill="church.address"></span>, <span data-fill="church.city"></span></div></li>
+            <li><div><b>Parking</b>Free parking on church property.</div></li>
+            <li><div><b>Phone</b><a data-href="church.phoneHref" data-fill="church.phone"></a></div></li>
+          </ul>
+          <a class="btn btn-gold vx-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=13235+Palm+Beach+Blvd,+Fort+Myers,+FL+33905" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="map map-fx reveal reveal-d1" data-map-fx></div>
+      </div>
+    </section>
+
+    <!-- 6. FORMULARIO: Planifica tu visita (llega a church.email) -->
+    <section class="section on-sand" id="avisanos">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Plan your visit</span>
+          <h2>We'd love to meet you</h2>
+          <p class="lead">Let us know you're coming and we'll prepare a warm welcome for you and your family.</p>
+          <p>We want to help you feel at home from the very first moment.</p>
+        </div>
+        <form class="form-card vx-form reveal reveal-d1" data-mailto="Plan your visit">
           <div class="form-grid">
             <div><label for="v-nombre">Name</label><input id="v-nombre" name="Name" required autocomplete="name"></div>
-            <div><label for="v-tel">Phone</label><input id="v-tel" name="Phone" type="tel" autocomplete="tel"></div>
-            <div class="full"><label for="v-email">Email</label><input id="v-email" name="Email" type="email" required autocomplete="email"></div>
-            <div><label for="v-fecha">When are you coming?</label><input id="v-fecha" name="Date" type="date"></div>
+            <div><label for="v-cuantos">How many are coming?</label><select id="v-cuantos" name="People"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></div>
+            <div><label for="v-email">Email</label><input id="v-email" name="Email" type="email" autocomplete="email" data-one-of></div>
+            <div><label for="v-tel">Phone or WhatsApp</label><input id="v-tel" name="Phone" type="tel" autocomplete="tel" data-one-of></div>
+            <div><label for="v-fecha">When are you visiting?</label><input id="v-fecha" name="Visit date" type="date"></div>
             <div><label for="v-ninos">Bringing kids?</label><select id="v-ninos" name="Kids"><option>No</option><option>Yes, 1</option><option>Yes, 2</option><option>Yes, 3 or more</option></select></div>
-            <div class="full"><label for="v-msg">Anything we should know?</label><textarea id="v-msg" name="Message"></textarea></div>
+            <div class="full"><label for="v-msg">Questions or special needs</label><textarea id="v-msg" name="Message"></textarea></div>
           </div>
-          <button class="btn btn-gold" type="submit" style="margin-top:1rem">Send</button>
-          <p class="form-note">When you send, your email app will open with the information ready to go.</p>
-          <div class="form-success" role="status">Thank you! We look forward to seeing you.</div>
+          <button class="btn btn-gold" type="submit">Plan my visit</button>
+          <p class="form-note">Enter your email or phone (at least one). Your information goes straight to the RDS team.</p>
+          <div class="form-success" role="status"><b>Thank you for reaching out!</b> We received your information and will be in touch soon. We're excited to meet you and welcome you to RDS.</div>
         </form>
       </div>
     </section>
+
+    <!-- 7. LLAMADO FINAL -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band vx-cta reveal">
+          <div>
+            <span class="eyebrow light">Your place is waiting</span>
+            <h2>Walk with us</h2>
+            <p>Wherever you are in your spiritual journey, at Rosa de Sarón you'll find a community that wants to walk with you, encourage you and help you grow in your relationship with Christ.</p>
+          </div>
+          <div class="actions"><a class="btn btn-gold" data-wa href="#">Message us on WhatsApp</a><a class="btn btn-white" href="contacto.html">Contact us</a></div>
+        </div>
+      </div>
+    </section>
+    <div style="height:clamp(3rem,6vw,5rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261204j"></script>
-  <script src="../assets/js/main.js?v=20261204j"></script>
+  <script src="../assets/js/data.js?v=20261205a"></script>
+  <script src="../assets/js/main.js?v=20261205a"></script>
 </body>
 </html>

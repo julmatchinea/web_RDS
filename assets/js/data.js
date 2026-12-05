@@ -14,7 +14,12 @@ window.RDS = {
     phone: "(239) 694-8777",
     phoneHref: "tel:+12396948777",
     email: "rds@rosadesaron.com",
-    emailHref: "mailto:rds@rosadesaron.com",
+    emailHref: "mailto:rds@rosadesaron.com",   // aquí llegan TODOS los formularios del sitio
+    whatsapp: "17868057734",                   // solo WhatsApp (botón flotante y enlaces): 1 + número, sin espacios
+    whatsappMsg: "Hola, quisiera más información sobre la Iglesia Rosa de Sarón.",
+    whatsappMsg_en: "Hi, I would like more information about Rosa de Sarón Church.",
+    whatsappVisitMsg: "Hola, estoy interesado en visitar Rosa de Sarón AD y quisiera más información.",
+    whatsappVisitMsg_en: "Hi, I am interested in visiting Rosa de Sarón AG and would like more information.",
     address: "13235 Palm Beach Blvd",
     city: "Fort Myers, FL 33905",
     mapsQuery: "13235 Palm Beach Blvd, Fort Myers, FL 33905",
@@ -222,7 +227,7 @@ window.RDS = {
 
   /* day: 0 = domingo … 6 = sábado · hora en formato 24h · dur en minutos */
   services: [
-    { day: 0, time: "10:30", dur: 150, name: "Servicio de Ministración", name_en: "Sunday Worship Service", short: "Servicio dominical", short_en: "Sunday service",
+    { day: 0, time: "10:30", dur: 90, name: "Servicio de Ministración", name_en: "Sunday Worship Service", short: "Servicio dominical", short_en: "Sunday service",
       desc: "Adoración, Palabra y ministración del Espíritu Santo. Iglesia de niños disponible.", desc_en: "Worship, the Word and ministry of the Holy Spirit. Children's church available.", live: true },
     { day: 3, time: "19:30", dur: 90, name: "Reunión de Ministerios", name_en: "Ministries Meeting", short: "Reunión de Ministerios", short_en: "Ministries meeting",
       desc: "Cada miércoles en la noche se reúnen nuestros ministerios para crecer juntos y servir.", desc_en: "Every Wednesday night our ministries meet to grow together and serve.", live: true },

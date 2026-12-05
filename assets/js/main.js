@@ -722,9 +722,10 @@
     });
   }
 
-  /* ---------- Formularios (sin servidor: abren el correo) ----------
-     Para recibirlos automáticamente, conecta un servicio como Formspree
-     o Tithe.ly/Planning Center y cambia el atributo action del <form>. */
+  /* ---------- Formularios: se envían solos al correo de la iglesia (FormSubmit) ----------
+     Todos llegan a D.church.email. La PRIMERA vez que alguien envíe un formulario, FormSubmit
+     manda un correo de activación a esa dirección: hay que abrirlo y tocar "Activate Form".
+     Si el envío falla, se ofrece WhatsApp y el teléfono. */
   function initForms() {
     // edad mínima o máxima según la fecha de nacimiento (bautismo desde 12 años; presentación hasta 11)
     const age = v => { const b = new Date(v + "T12:00"), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
@@ -732,16 +733,63 @@
       const a = i.value ? age(i.value) : null, min = +i.dataset.minAge, max = i.dataset.maxAge === undefined ? Infinity : +i.dataset.maxAge;
       i.setCustomValidity(a !== null && (a < (min || 0) || a > max) ? i.dataset.ageMsg : "");
     }));
-    $$("form[data-mailto]").forEach(f => f.addEventListener("submit", e => {
-      if (f.getAttribute("action")) return; // usa el servicio conectado
-      e.preventDefault();
-      const fd = new FormData(f);
-      const body = [...fd.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${D.church.email}?subject=${encodeURIComponent(f.dataset.mailto)}&body=${encodeURIComponent(body)}`;
-      const ok = $(".form-success", f);
-      if (ok) ok.classList.add("show");
-      f.reset();
-    }));
+    const endpoint = `https://formsubmit.co/ajax/${D.church.email}`;
+    $$("form[data-mailto]").forEach(f => {
+      // Campo trampa para robots (las personas no lo ven)
+      const hp = document.createElement("input");
+      Object.assign(hp, { type: "text", name: "_honey", tabIndex: -1, autocomplete: "off" });
+      hp.className = "hp-field"; hp.setAttribute("aria-hidden", "true"); f.appendChild(hp);
+      // "Correo o teléfono": al menos uno de los campos con data-one-of
+      const oneOf = $$("[data-one-of]", f);
+      const checkOneOf = () => {
+        const filled = oneOf.some(i => i.value.trim());
+        oneOf.forEach(i => i.setCustomValidity(filled ? "" : L("Escribe tu correo o tu teléfono para poder contactarte.", "Enter your email or phone so we can reach you.")));
+      };
+      oneOf.forEach(i => i.addEventListener("input", checkOneOf)); if (oneOf.length) checkOneOf();
+      let ok = $(".form-success", f);
+      if (!ok) { ok = document.createElement("div"); ok.className = "form-success"; ok.setAttribute("role", "status"); ok.textContent = L("¡Gracias! Recibimos tu información.", "Thank you! We received your information."); f.appendChild(ok); }
+      const err = document.createElement("div");
+      err.className = "form-error"; err.setAttribute("role", "alert");
+      err.innerHTML = `${L("No pudimos enviar tu mensaje. Escríbenos por", "We couldn't send your message. Message us on")} <a href="${waLink()}" target="_blank" rel="noopener">WhatsApp</a> ${L("o llámanos al", "or call us at")} <a href="${D.church.phoneHref}">${D.church.phone}</a>.`;
+      f.appendChild(err);
+      f.addEventListener("submit", async e => {
+        if (f.getAttribute("action")) return; // usa otro servicio conectado
+        e.preventDefault();
+        const btn = $("button[type=submit]", f), label = btn ? btn.innerHTML : "";
+        const data = { _subject: `${f.dataset.mailto} · RDS`, _template: "table", _captcha: "false", "Página": location.pathname.split("/").pop() || "index.html" };
+        new FormData(f).forEach((v, k) => { if (String(v).trim()) data[k] = v; });
+        ok.classList.remove("show"); err.classList.remove("show");
+        if (btn) { btn.disabled = true; btn.textContent = L("Enviando…", "Sending…"); }
+        try {
+          const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+          f.reset(); if (oneOf.length) checkOneOf();
+          f.classList.add("is-sent"); ok.classList.add("show");
+          ok.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        } catch (x) {
+          err.classList.add("show");
+        } finally {
+          if (btn) { btn.disabled = false; btn.innerHTML = label; }
+        }
+      });
+    });
+  }
+
+  /* ---------- WhatsApp: enlace con mensaje listo y botón flotante ---------- */
+  function waLink(visit) {
+    const msg = visit ? tx(D.church, "whatsappVisitMsg") : tx(D.church, "whatsappMsg");
+    return `https://wa.me/${D.church.whatsapp}?text=${encodeURIComponent(msg || "")}`;
+  }
+  function initWhatsApp() {
+    if (!D.church.whatsapp) return;
+    const visit = /visita\.html$/.test(location.pathname);
+    $$("[data-wa]").forEach(a => { a.href = waLink(visit); a.target = "_blank"; a.rel = "noopener"; });
+    const a = document.createElement("a");
+    a.className = "wa-float"; a.href = waLink(visit); a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", L("Escríbenos por WhatsApp", "Message us on WhatsApp"));
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.03-.2-.31a8.22 8.22 0 1 1 6.95 3.84Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.21 3.72c1.57.68 2.19.74 2.97.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span>WhatsApp</span>';
+    document.body.appendChild(a);
   }
 
   /* ---------- Rellenar datos de contacto ---------- */
@@ -1363,6 +1411,7 @@
   initBiblePlan();
   initReveal();
   initToTop();
+  initWhatsApp();
 
   /* ---------- Botón "volver arriba" (aparece al bajar) ---------- */
   function initToTop() {
