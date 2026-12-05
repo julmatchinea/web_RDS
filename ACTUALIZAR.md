@@ -42,7 +42,7 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
       - Si cambia el correo de la iglesia: cambiar `church.email` en `data.js` y activarlo otra vez.
 - [ ] Discipulado: horarios del Nivel 1, Nivel 2 y la Escuela de Servidores (Zoom)
 - [ ] Discipulado: fotos de los tres niveles y de la tarjeta de Inicio
-- [ ] Liderazgo: ¿el cargo de los pastores Chinea pasa a «Pastor de Discipulado»?
+- [x] Liderazgo: el Rev. Julio Chinea sigue como «Pastor de Operaciones». Además dirige Discipulado y Capacitación, y tiene a cargo Bienvenida y Hospitalidad.
 - [ ] Biblia en un año: fotos para la transición de la portada (`assets/img/biblia/`)
 - [ ] Comprimir las fotos más pesadas y poner la vista previa para compartir en las demás páginas
 - [ ] Al lanzar: quitar `noindex` de las páginas
