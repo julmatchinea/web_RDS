@@ -1,0 +1,39 @@
+# Pone en Inicio el último video del canal de YouTube y lo agrega a Mensajes.
+# Corre solo los domingos en la tarde, los lunes y los jueves en la mañana (hora de Fort Myers).
+# También se puede correr a mano: GitHub → Actions → "Último video de YouTube" → Run workflow.
+name: Último video de YouTube
+
+on:
+  schedule:
+    - cron: "0 21 * * 0"   # domingo, 4-5 pm en Fort Myers (después del servicio)
+    - cron: "0 12 * * 1"   # lunes, 7-8 am
+    - cron: "0 12 * * 4"   # jueves, 7-8 am (servicio del miércoles)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: ultimo-video
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buscar el último video
+        run: perl .github/scripts/ultimo-video.pl
+
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "No hay video nuevo."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Inicio: último video de YouTube (automático)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
