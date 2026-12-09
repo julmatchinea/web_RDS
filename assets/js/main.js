@@ -528,20 +528,29 @@
         const name = tx(m, "name");
         const tag = m.page ? "a" : "div";
         const href = m.page ? ` href="${m.page}"` : ""; // misma carpeta en cada idioma
+        // Portal en arco: marco con clave dorada, túnel de arcos que se alejan, dos hojas que se abren desde el centro
+        // (la foto queda partida entre las dos hojas) y escalones con la luz que sale al abrir.
+        const face = m.photo ? `<img src="${asset(m.photo)}" alt="" loading="lazy">`
+                             : `<div class="door-blank"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div><b>${name}</b></div>`;
         return `
         <${tag} class="door-card reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}" id="${m.key}"${href} tabindex="0">
-          <div class="door">
-            <div class="door-inside">
-              <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span class="door-label">${m.page ? L("Entrar", "Enter") : L("Próximamente", "Coming soon")}</span>
-              <b>${name}</b>
-              <small>${L("Visión y trabajo del ministerio", "Ministry vision and work")}</small>
+          <div class="door" style="--i:${i % 4}"${m.photo ? ` role="img" aria-label="${tx(m, "leaders")}"` : ""}>
+            <span class="door-shine" aria-hidden="true"></span>
+            <span class="door-key" aria-hidden="true"></span>
+            <span class="door-impost l" aria-hidden="true"></span><span class="door-impost r" aria-hidden="true"></span>
+            <div class="door-portal">
+              <div class="door-inside">
+                <div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="door-depth" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="door-label">${m.page ? L("Entrar", "Enter") : L("Próximamente", "Coming soon")}</span>
+                <b>${name}</b>
+                <small>${L("Visión y trabajo del ministerio", "Ministry vision and work")}</small>
+              </div>
+              <div class="door-leaf l"><div class="leaf-face">${face}</div><span class="knob" aria-hidden="true"></span></div>
+              <div class="door-leaf r"><div class="leaf-face">${face}</div><span class="knob" aria-hidden="true"></span></div>
             </div>
-            <div class="door-leaf">
-              ${m.photo ? `<img src="${asset(m.photo)}" alt="${tx(m, "leaders")}" loading="lazy">`
-                        : `<div class="door-blank"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div><b>${name}</b></div>`}
-              <span class="knob" aria-hidden="true"></span>
-            </div>
+            <span class="door-light" aria-hidden="true"></span>
+            <span class="door-steps" aria-hidden="true"><i></i><i></i></span>
           </div>
           <div class="door-info">
             <h3>${name}</h3>
@@ -1103,6 +1112,17 @@
       setTimeout(() => { location.href = a.href; }, wasOpen ? 450 : 1000);
     }));
     addEventListener("pageshow", e => { if (e.persisted) $$(".door-card.is-entering").forEach(a => { a.classList.remove("is-entering"); delete a.dataset.entering; }); });
+    // Puertas: el portal se inclina con el cursor y el túnel interior se desplaza más que el marco (ilusión de profundidad)
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $$(".door-card").forEach(c => {
+      const d = $(".door", c);
+      c.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse") return;
+        const r = d.getBoundingClientRect();
+        d.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        d.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+      c.addEventListener("pointerleave", () => { d.style.setProperty("--px", 0); d.style.setProperty("--py", 0); });
+    });
     const sel = ".bp-item, .step-card, .min-card, .event-card, .give-card, .card, .expect-mini article, .expect article, .mvv article";
     document.addEventListener("pointermove", e => {
       const c = e.target.closest && e.target.closest(sel);
