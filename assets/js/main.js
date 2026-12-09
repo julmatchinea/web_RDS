@@ -453,7 +453,7 @@
   /* ---------- Mensajes ---------- */
   function msgCard(m) {
     return `<button class="msg-card reveal" data-play="${m.id}" data-title="${m.title.replace(/"/g, "&quot;")}">
-      <div class="thumb"><img src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="" loading="lazy"><span class="dur">${m.dur}</span></div>
+      <div class="thumb"><img src="https://i.ytimg.com/vi/${m.id}/hqdefault.jpg" alt="" loading="lazy">${m.dur ? `<span class="dur">${m.dur}</span>` : ""}</div>
       <h3>${m.title}</h3>
       <span class="meta">${speaker(m.speaker)} · ${m.tags.map(tagName).join(" · ")}</span>
     </button>`;
@@ -467,7 +467,7 @@
       feat.innerHTML = videoHTML(m.id, m.title);
       if (hv && hv.preview != null) initPreview($(".video", feat), m.id, +hv.preview);
       const t = $("[data-msg-feature-title]"); if (t) t.textContent = m.title;
-      const s = $("[data-msg-feature-speaker]"); if (s) s.textContent = `${speaker(m.speaker)} · ${m.dur}`;
+      const s = $("[data-msg-feature-speaker]"); if (s) s.textContent = [speaker(m.speaker), m.dur].filter(Boolean).join(" · ");
     }
     // Serie actual
     $$("[data-series]").forEach(el => {
@@ -508,7 +508,7 @@
         $("button.play", player).click();
         const t = $("[data-msg-feature-title]"); if (t) t.textContent = b.dataset.title;
         const m = D.messages.find(x => x.id === b.dataset.play);
-        const s = $("[data-msg-feature-speaker]"); if (s && m) s.textContent = `${speaker(m.speaker)} · ${m.dur}`;
+        const s = $("[data-msg-feature-speaker]"); if (s && m) s.textContent = [speaker(m.speaker), m.dur].filter(Boolean).join(" · ");
         player.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
         window.open(`https://www.youtube.com/watch?v=${b.dataset.play}`, "_blank", "noopener");
