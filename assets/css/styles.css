@@ -1844,3 +1844,4 @@ form button[type=submit]:disabled { opacity: .7; cursor: progress; }
 .gp-links a::after { content: " →"; }
 @media (max-width: 1100px) { .give-pillars { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .give-pillars { grid-template-columns: 1fr; } }
+#lista { scroll-margin-top: 80px; }

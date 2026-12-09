@@ -231,6 +231,8 @@ window.RDS = {
   discHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   // Ofrendar (assets/img/ofrendar/portada-NN.jpg, 1000x750)
   giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
+  // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)
+  minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07"],
 
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",

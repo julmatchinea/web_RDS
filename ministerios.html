@@ -12,17 +12,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209j">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209k">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <section class="page-hero">
-      <div class="bg"><img src="assets/img/fotos/f09.jpg" alt=""></div>
+    <!-- PORTADA: fotos que se funden (data.js → minHero) -->
+    <section class="page-hero kids-hero has-fig">
+      <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <div class="container">
         <span class="eyebrow light">Ministerios</span>
         <h1>Hay un lugar para ti</h1>
         <p class="lead">Cada etapa de la vida tiene un espacio en la iglesia. Encuentra tu comunidad y usa tus dones para servir.</p>
+        <div class="hero-ctas"><a class="btn btn-gold" href="#lista">Ver los ministerios</a><a class="btn btn-outline" href="contacto.html">Quiero servir</a></div>
+        <figure class="hero-fig"><div class="hero-fig-in" data-cycle="minHero" data-dir="ministerios"><img src="assets/img/ministerios/portada-01.jpg" alt="Hermanas del ministerio de Damas de Rosa de Sarón" width="1000" height="750" fetchpriority="high"></div></figure>
       </div>
     </section>
 
@@ -70,7 +73,7 @@
     <div style="height:clamp(3rem,6vw,5rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261209j"></script>
-  <script src="assets/js/main.js?v=20261209j"></script>
+  <script src="assets/js/data.js?v=20261209k"></script>
+  <script src="assets/js/main.js?v=20261209k"></script>
 </body>
 </html>

@@ -12,17 +12,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261209j">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261209k">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <section class="page-hero">
-      <div class="bg"><img src="../assets/img/fotos/f09.jpg" alt=""></div>
+    <!-- PORTADA: fotos que se funden (data.js → minHero) -->
+    <section class="page-hero kids-hero has-fig">
+      <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <div class="container">
         <span class="eyebrow light">Ministries</span>
         <h1>There's a place for you</h1>
         <p class="lead">Every stage of life has a place in the church. Find your community and use your gifts to serve.</p>
+        <div class="hero-ctas"><a class="btn btn-gold" href="#lista">See ministries</a><a class="btn btn-outline" href="contacto.html">I want to serve</a></div>
+        <figure class="hero-fig"><div class="hero-fig-in" data-cycle="minHero" data-dir="ministerios"><img src="../assets/img/ministerios/portada-01.jpg" alt="Members of the Rosa de Sarón women's ministry" width="1000" height="750" fetchpriority="high"></div></figure>
       </div>
     </section>
 
@@ -70,7 +73,7 @@
     <div style="height:clamp(3rem,6vw,5rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261209j"></script>
-  <script src="../assets/js/main.js?v=20261209j"></script>
+  <script src="../assets/js/data.js?v=20261209k"></script>
+  <script src="../assets/js/main.js?v=20261209k"></script>
 </body>
 </html>
