@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209e">
 </head>
 <body class="home">
   <div id="site-header"></div>
@@ -110,15 +110,37 @@
       </div>
     </section>
 
-    <!-- 5. CINTA DE ANUNCIOS (se mueve sola, se detiene al pasar el mouse) -->
+    <!-- 5. CINTA DE ANUNCIOS: se mueve sola, se puede arrastrar con el mouse o el dedo, y cada tarjeta se voltea al pasar por el centro -->
     <section class="hl-promos" aria-label="Anuncios">
       <div class="hl-track">
-        <a class="hl-promo c-navy" href="eventos.html#tema-del-mes"><small>Tema 2026</small><b>Dios tu Sanador</b><span>Éxodo 15:26</span></a>
-        <a class="hl-promo c-photo" href="eventos.html"><img src="assets/img/fotos/f20.jpg" alt="" loading="lazy"><b>Navidad en RDS</b><span>Ver eventos de diciembre</span></a>
-        <a class="hl-promo c-lime" href="ministerios.html"><small>Miércoles · 7:30 pm</small><b>Reunión de Ministerios</b><span>Encuentra tu lugar</span></a>
-        <a class="hl-promo c-blue" href="ministerios.html#mca"><small>K–12 · Bilingüe</small><b>Millennium Christian Academy</b><span>Conoce la academia</span></a>
-        <a class="hl-promo c-green" href="eventos.html"><small>Sábado · 6:00 am</small><b>Ayuno y Oración</b><span>Únete</span></a>
-        <a class="hl-promo c-photo" href="mensajes.html#en-vivo"><img src="assets/img/fotos/f07.jpg" alt="" loading="lazy"><b>RDS en línea</b><span>Domingo y miércoles en vivo</span></a>
+        <a class="hl-promo c-gold" href="eventos.html#tema-del-mes" data-promo="month">
+          <span class="hp-front"><img src="assets/img/eventos-diciembre-2026.jpg" alt="" loading="lazy" draggable="false"><small>Tema del mes</small><b>Gozo</b><span>Diciembre 2026</span></span>
+          <span class="hp-back" aria-hidden="true"><small>Tema del mes</small><b>«Alégrense siempre en el Señor; otra vez digo: ¡Alégrense!»</b><span>Filipenses 4:4</span><em>Ver el mes</em></span>
+        </a>
+        <a class="hl-promo c-navy" href="eventos.html#tema-del-mes">
+          <span class="hp-front"><img src="assets/img/promos/tema-2026.jpg" alt="" loading="lazy" draggable="false"><small>Tema 2026</small><b>Dios tu Sanador</b><span>Éxodo 15:26</span></span>
+          <span class="hp-back" aria-hidden="true"><small>Tema 2026</small><b>«Yo soy Jehová tu sanador.»</b><span>Éxodo 15:26</span><em>Conoce el tema</em></span>
+        </a>
+        <a class="hl-promo c-red" href="eventos.html">
+          <span class="hp-front"><img src="assets/img/promos/navidad.jpg" alt="" loading="lazy" draggable="false"><small>Diciembre</small><b>Navidad en RDS</b><span>Ver eventos de diciembre</span></span>
+          <span class="hp-back" aria-hidden="true"><small>Diciembre</small><b>Banquete, actividad de niños, convivio y Toy Drive</b><span>Celebremos juntos el nacimiento de Jesús.</span><em>Ver eventos</em></span>
+        </a>
+        <a class="hl-promo c-lime" href="ministerios.html">
+          <span class="hp-front"><img src="assets/img/promos/ministerios.jpg" alt="" loading="lazy" draggable="false"><small>Miércoles · 7:30 pm</small><b>Reunión de Ministerios</b><span>Encuentra tu lugar</span></span>
+          <span class="hp-back" aria-hidden="true"><small>Miércoles · 7:30 pm</small><b>Hay un lugar para ti</b><span>Usa tus dones y sirve junto a un equipo.</span><em>Ver ministerios</em></span>
+        </a>
+        <a class="hl-promo c-blue" href="ministerios.html#mca">
+          <span class="hp-front"><img src="assets/img/promos/mca.jpg" alt="" loading="lazy" draggable="false"><small>K–12 · Bilingüe</small><b>Millennium Christian Academy</b><span>Conoce la academia</span></span>
+          <span class="hp-back" aria-hidden="true"><small>K–12 · Bilingüe</small><b>Educación cristiana de excelencia</b><span>Desde 2015, formando a la próxima generación.</span><em>Conoce MCA</em></span>
+        </a>
+        <a class="hl-promo c-green" href="eventos.html">
+          <span class="hp-front"><img src="assets/img/promos/ayuno.jpg" alt="" loading="lazy" draggable="false"><small>Sábado · 6:00 am</small><b>Ayuno y Oración</b><span>Únete</span></span>
+          <span class="hp-back" aria-hidden="true"><small>Sábado · 6:00 am</small><b>Buscamos juntos el rostro de Dios</b><span>Cada sábado a las 6:00 am.</span><em>Únete</em></span>
+        </a>
+        <a class="hl-promo c-navy" href="mensajes.html#en-vivo">
+          <span class="hp-front"><img src="assets/img/promos/en-linea.jpg" alt="" loading="lazy" draggable="false"><small>En vivo</small><b>RDS en línea</b><span>Domingo y miércoles</span></span>
+          <span class="hp-back" aria-hidden="true"><small>En vivo</small><b>Adora desde donde estés</b><span>Domingo 10:30 am y miércoles 7:30 pm.</span><em>Ver en vivo</em></span>
+        </a>
       </div>
     </section>
 
@@ -130,21 +152,21 @@
           <span class="hl-step-txt"><b>Bautismo</b>Celebra tu decisión de seguir a Jesús.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
         <!-- Discipulado -->
-        <a class="hl-step reveal reveal-d1" href="discipulado.html">
-          <img src="assets/img/discipulado/paso-discipulado.jpg" alt="" loading="lazy">
+        <a class="hl-step reveal reveal-d1" href="discipulado.html" data-cycle="disc" data-dir="pasos">
+          <img src="assets/img/pasos/disc-01.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Discipulado</b>Discípulos que hacen discípulos.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
         <div class="hl-step hl-step-solid reveal"><b>Toma tu<br>siguiente paso.</b></div>
-        <a class="hl-step reveal reveal-d1" href="ministerios.html#servicio">
-          <img src="assets/img/inicio/paso-sirve.jpg" alt="" loading="lazy">
+        <a class="hl-step reveal reveal-d1" href="ministerios.html#servicio" data-cycle="sirve" data-dir="pasos">
+          <img src="assets/img/pasos/sirve-01.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Sirve en un equipo</b>Usa tus dones para hacer la diferencia.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
-        <a class="hl-step reveal" href="visita.html">
-          <img src="assets/img/inicio/paso-visita.jpg" alt="" loading="lazy">
+        <a class="hl-step reveal" href="visita.html" data-cycle="visita" data-dir="pasos">
+          <img src="assets/img/pasos/visita-01.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Planifica tu visita</b>Horarios, dirección y qué esperar.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
-        <a class="hl-step reveal reveal-d1" href="ofrendar.html">
-          <img src="assets/img/inicio/paso-ofrendar.jpg" alt="" loading="lazy">
+        <a class="hl-step reveal reveal-d1" href="ofrendar.html" data-cycle="ofrenda" data-dir="pasos">
+          <img src="assets/img/pasos/ofrenda-01.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Ofrendar</b>Da con propósito, siembra con fe.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
       </div>
@@ -152,7 +174,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261209c"></script>
-  <script src="assets/js/main.js?v=20261209c"></script>
+  <script src="assets/js/data.js?v=20261209e"></script>
+  <script src="assets/js/main.js?v=20261209e"></script>
 </body>
 </html>

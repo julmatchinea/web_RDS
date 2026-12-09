@@ -217,6 +217,14 @@ window.RDS = {
   // Fotos que se funden en "Un lugar para toda la familia" (Planifica tu visita → assets/img/ninos/…)
   kidsCards: ["ninos-07", "ninos-08", "ninos-01", "ninos-09", "ninos-10", "ninos-03", "ninos-11", "ninos-12"],
 
+  // Tarjetas de "Siguientes pasos" en Inicio (assets/img/pasos/…, 1000x720): giran como la de Bautismo
+  stepCards: {
+    disc: ["disc-01", "disc-02", "disc-03", "disc-04"],
+    sirve: ["sirve-01", "sirve-02", "sirve-03", "sirve-04", "sirve-05"],
+    visita: ["visita-01", "visita-03", "visita-04", "visita-05"],
+    ofrenda: ["ofrenda-01", "ofrenda-02", "ofrenda-03", "ofrenda-04"]
+  },
+
   // Portadas con fotos que se funden: Iglesia de Niños (assets/img/ninos/portada-NN.jpg, 1000x750)
   // y Discipulado (assets/img/discipulado/portada-NN.jpg, 720x960)
   kidsHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],

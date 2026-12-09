@@ -557,8 +557,8 @@
   }
   function renderTeam() {
     $$("[data-team]").forEach(g => {
-      g.innerHTML = D.staff.map(p => p.photo ? `
-        <figure class="person-card tilt reveal">
+      g.innerHTML = D.staff.map((p, i) => p.photo ? `
+        <figure class="person-card tilt reveal reveal-d${i % 4}">
           <div class="pc-photo"><img src="${asset(p.photo)}" alt="${tx(p, "name")}" loading="lazy"></div>
           <span class="glare" aria-hidden="true"></span>
           <figcaption><h3>${tx(p, "name")}</h3><p>${tx(p, "role")}</p></figcaption>
@@ -947,8 +947,8 @@
      <a data-cycle="bautismo"> toma las fotos de D.baptismCards y cambia cada ~3 s,
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
-    $$("[data-cycle]").forEach(card => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero }[card.dataset.cycle] || [];
+    $$("[data-cycle]").forEach((card, ci) => {
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
@@ -968,7 +968,8 @@
       };
       let k = 0;
       const seen = () => { const r = card.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight; };
-      setInterval(() => {
+      // cada tarjeta empieza un poco después que la anterior, para que no cambien todas a la vez
+      setTimeout(() => setInterval(() => {
         if (!seen()) return;
         const n = (k + 1) % order.length, next = get(n);
         get((n + 1) % order.length); // deja lista la siguiente
@@ -976,7 +977,7 @@
         imgs[k].classList.remove("on");
         next.classList.add("on");
         k = n;
-      }, 3000);
+      }, 3600), ci * 650);
     });
   }
 
@@ -1377,15 +1378,7 @@
     if (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)) setTimeout(toDev, 60);
   }
 
-  /* ---------- Cinta de anuncios: se duplica para que gire sin cortes ---------- */
-  function initPromos() {
-    $$(".hl-track").forEach(t => {
-      [...t.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; t.appendChild(k); });
-    });
-  }
-
   /* ---------- Inicio ---------- */
-  initPromos();
   renderHeader();
   initDropdowns();
   initMapFx();
@@ -1412,6 +1405,75 @@
   initReveal();
   initToTop();
   initWhatsApp();
+  initPromos();
+
+  /* ---------- Inicio: cinta de anuncios ----------
+     Se mueve sola; se puede arrastrar con el mouse o deslizar con el dedo.
+     La tarjeta que pasa por el centro se voltea y muestra los detalles (también al pasar el mouse).
+     La tarjeta "Tema del mes" toma el tema, el versículo y el volante de data.js → monthTheme. */
+  function initPromos() {
+    const box = $(".hl-promos"), track = box && $(".hl-track", box);
+    if (!track) return;
+    const mt = D.monthTheme, m = $('[data-promo="month"]', track);
+    if (mt && m) {
+      const months = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+                        : ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      if (mt.flyer) $(".hp-front img", m).src = asset(mt.flyer);
+      $(".hp-front b", m).textContent = tx(mt, "title");
+      $(".hp-front span", m).textContent = `${months[mt.month]} ${mt.year}`;
+      $(".hp-back b", m).textContent = EN ? `“${tx(mt, "verse")}”` : `«${tx(mt, "verse")}»`;
+      $(".hp-back span", m).textContent = tx(mt, "ref");
+    }
+    // una segunda copia de las tarjetas para que la cinta no tenga fin
+    $$(".hl-promo", track).forEach(c => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; track.appendChild(k); });
+    const all = $$(".hl-promo", track);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const speed = 0.045; // px por milisegundo (unos 45 px por segundo)
+    let pos = 0, last = performance.now(), visible = false, hover = false, touching = false, dragging = false, hold = 0;
+    let sx = 0, sl = 0, moved = 0;
+    const half = () => track.scrollWidth / 2;
+    const place = () => { const h = half(); if (pos >= h) { pos -= h; sl -= h; } else if (pos < 0) { pos += h; sl += h; } box.scrollLeft = pos; };
+    const rest = ms => { hold = performance.now() + ms; };
+
+    box.addEventListener("mouseenter", () => { hover = true; });
+    box.addEventListener("mouseleave", () => { hover = false; });
+    box.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+    box.addEventListener("touchend", () => { touching = false; rest(2500); }, { passive: true });
+    box.addEventListener("scroll", () => {          // dedo, rueda o trackpad
+      if (dragging || Math.abs(box.scrollLeft - pos) < 2) return;
+      pos = box.scrollLeft; rest(2500);
+      const h = half(); if (pos >= h || pos <= 0) place();
+    }, { passive: true });
+    box.addEventListener("pointerdown", e => {      // arrastrar con el mouse
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      e.preventDefault();
+      dragging = true; moved = 0; sx = e.clientX; sl = pos;
+      box.classList.add("dragging");
+    });
+    addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - sx;
+      moved = Math.max(moved, Math.abs(dx));
+      pos = sl - dx; place();
+    });
+    addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false; box.classList.remove("dragging"); rest(1500);
+    });
+    box.addEventListener("click", e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } moved = 0; }, true);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(box);
+
+    const tick = t => {
+      const dt = Math.min(t - last, 50); last = t;
+      if (visible) {
+        if (!reduce && !hover && !touching && !dragging && !document.hidden && t > hold) { pos += speed * dt; place(); }
+        const r = box.getBoundingClientRect(), mid = r.left + r.width / 2;
+        all.forEach(c => { const q = c.getBoundingClientRect(); c.classList.toggle("flip", Math.abs(q.left + q.width / 2 - mid) < q.width * .42); });
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 
   /* ---------- Botón "volver arriba" (aparece al bajar) ---------- */
   function initToTop() {
