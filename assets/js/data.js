@@ -23,7 +23,7 @@ window.RDS = {
     address: "13235 Palm Beach Blvd",
     city: "Fort Myers, FL 33905",
     mapsQuery: "13235 Palm Beach Blvd, Fort Myers, FL 33905",
-    theme2026: { title: "Dios tu Sanador", title_en: "God Your Healer", verse: "Yo soy Jehová tu sanador.", verse_en: "I am the LORD who heals you.", ref: "Éxodo 15:26", ref_en: "Exodus 15:26" }
+    theme2026: { title: "Año de las Bondades del Señor", title_en: "Year of the Lord’s Goodness", verse: "Tú coronas el año con tus bienes, y tus nubes destilan grosura.", verse_en: "You crown the year with your bounty, and your carts overflow with abundance.", ref: "Salmos 65:11", ref_en: "Psalm 65:11" }
   },
 
   /* Tema del mes (aparece en Inicio y Eventos). month: 0 = enero … 11 = diciembre */
@@ -40,7 +40,7 @@ window.RDS = {
 
   /* Serie de mensajes actual (aparece junto al último mensaje en Inicio).
      Si hay una serie de prédicas con nombre propio, cámbiala aquí. */
-  currentSeries: { title: "Dios tu Sanador", title_en: "God Your Healer", note: "Tema 2026", note_en: "2026 theme" },
+  currentSeries: { title: "Año de las Bondades del Señor", title_en: "Year of the Lord’s Goodness", note: "Tema 2026", note_en: "2026 theme" },
 
   /* Declaración de fe (pie de página) — BORRADOR: revisar con el Pastor */
   /* Devocionales de RDS para la página "Biblia en un año".
