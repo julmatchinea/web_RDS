@@ -1728,3 +1728,6 @@ form button[type=submit]:disabled { opacity: .7; cursor: progress; }
   .expect.vx-5 article, .expect.vx-5 article::before { transition: none; }
   .expect.vx-5 article:hover, .expect.vx-5 article.is-lit { transform: none; }
 }
+
+/* Foto del líder en el recuadro "Dirige el ministerio" */
+.avatar-photo { width: 72px; height: 72px; object-fit: cover; object-position: 50% 22%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--gold), 0 8px 18px -8px rgba(6, 53, 75, .5); }

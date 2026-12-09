@@ -291,7 +291,7 @@ window.RDS = {
     // Discipulado: el corazón de la iglesia (sin foto por ahora; la puerta muestra el nombre)
     { key: "discipulado", name: "Discipulado", name_en: "Discipleship", icon: "book", leaders: "Pastor Rev. Julio Chinea", leaders_en: "Pastor Rev. Julio Chinea", page: "discipulado.html",
       desc: "Discípulos que hacen discípulos: Nivel 1 Primeros Pasos, Nivel 2 Expansión y Servicio, y la Escuela de Servidores.", desc_en: "Disciples who make disciples: Level 1 First Steps, Level 2 Expansion and Service, and the School of Servants." },
-    { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html",
+    { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html", photo: "assets/img/equipo/equipo-14.jpg",
       desc: "Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.", desc_en: "A safe, joy-filled place where kids, from babies to 5th grade, get to know Jesus every Sunday and Wednesday." },
     { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", photo: "assets/img/equipo/equipo-03.jpg",
       desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma.", desc_en: "A generation passionate about God: worship, the Word and friendships that transform." },
@@ -324,6 +324,6 @@ window.RDS = {
     { name: "Rev. Fernando & María Costas", role: "Staff Pastoral", role_en: "Pastoral Staff", photo: "assets/img/equipo/equipo-11.jpg" },
     { name: "Rev. Martha Lovato", role: "Staff Pastoral", role_en: "Pastoral Staff", photo: "assets/img/equipo/equipo-08.jpg" },
     { name: "Yuleimy García", role: "Tesorera", role_en: "Treasurer", photo: "assets/img/equipo/equipo-13.jpg" },
-    { name: "Grisel Paz", role: "Secretaria RDS", role_en: "RDS Secretary" }
+    { name: "Grisel Paz", role: "Secretaria RDS", role_en: "RDS Secretary", photo: "assets/img/equipo/equipo-15.jpg" }
   ]
 };
