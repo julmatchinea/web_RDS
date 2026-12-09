@@ -948,10 +948,10 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach(card => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards }[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero }[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const dir = card.dataset.cycle;
+      const dir = card.dataset.dir || card.dataset.cycle;
       const start = Math.max(0, list.findIndex(n => first.getAttribute("src").includes(n)));
       const order = list.slice(start).concat(list.slice(0, start));
       first.classList.add("cy", "on");

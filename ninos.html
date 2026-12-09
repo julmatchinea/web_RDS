@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209c">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <!-- PORTADA (sin foto por ahora: se añadirá cuando estén seleccionadas) -->
-    <section class="page-hero kids-hero">
+    <!-- PORTADA: fotos que se funden (data.js → kidsHero) -->
+    <section class="page-hero kids-hero has-fig">
       <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <div class="container">
         <span class="eyebrow light">Ministerio de Niños</span>
@@ -36,6 +36,7 @@
         <nav class="ab-jump" aria-label="En esta página">
           <a href="#primera-visita">Primera visita</a><a href="#grupos">Grupos de edad</a><a href="#seguridad">Seguridad</a><a href="#vision">Visión</a><a href="#familias">Para padres</a><a href="#sirve">Sirve</a>
         </nav>
+        <figure class="hero-fig"><div class="hero-fig-in" data-cycle="kidsHero" data-dir="ninos"><img src="assets/img/ninos/portada-01.jpg" alt="Niños de la Iglesia de Niños mostrando sus dibujos" width="1000" height="750" fetchpriority="high"></div></figure>
       </div>
     </section>
 
@@ -179,7 +180,7 @@
     <div style="height:clamp(3rem,6vw,5rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261209a"></script>
-  <script src="assets/js/main.js?v=20261209a"></script>
+  <script src="assets/js/data.js?v=20261209c"></script>
+  <script src="assets/js/main.js?v=20261209c"></script>
 </body>
 </html>

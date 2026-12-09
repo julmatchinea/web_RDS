@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261209a">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261209c">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <!-- PORTADA (sin foto por ahora) -->
-    <section class="page-hero kids-hero dsc-hero">
+    <!-- PORTADA: fotos que se funden (data.js → discHero) -->
+    <section class="page-hero kids-hero dsc-hero has-fig">
       <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <div class="container">
         <span class="eyebrow light">Discipleship Ministry</span>
@@ -36,6 +36,7 @@
         <nav class="ab-jump" aria-label="On this page">
           <a href="#vision">Vision</a><a href="#camino">The path</a><a href="#niveles">Levels</a><a href="#escuela">School of Servants</a><a href="#registro">Sign up</a><a href="#preguntas">FAQ</a>
         </nav>
+        <figure class="hero-fig hero-fig-tall"><div class="hero-fig-in" data-cycle="discHero" data-dir="discipulado"><img src="../assets/img/discipulado/portada-01.jpg" alt="A sister taking notes during the teaching" width="720" height="960" fetchpriority="high"></div></figure>
       </div>
     </section>
 
@@ -196,7 +197,7 @@
     <div style="height:clamp(1rem,3vw,2rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261209a"></script>
-  <script src="../assets/js/main.js?v=20261209a"></script>
+  <script src="../assets/js/data.js?v=20261209c"></script>
+  <script src="../assets/js/main.js?v=20261209c"></script>
 </body>
 </html>

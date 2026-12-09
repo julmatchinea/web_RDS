@@ -190,11 +190,13 @@ window.RDS = {
   heroPhotos: [
     "inicio-01",
     { video: "inicio-v1", pos: "50% 34%" },
-    "inicio-03", "inicio-04", "inicio-05", "inicio-06", "inicio-07",
-    "inicio-02", "inicio-08", "inicio-09",
+    "inicio-03", "inicio-04",
+    { video: "inicio-v3", pos: "42% 50%" },   // bienvenida en la puerta (6 dic 2026)
+    "inicio-05", "inicio-06", "inicio-07",
+    "inicio-17", "inicio-02", "inicio-08", "inicio-18", "inicio-09",
     { video: "inicio-v2", pos: "50% 42%" },
     "inicio-10", "inicio-11", "inicio-12", "inicio-13", "inicio-14",
-    "inicio-15", "inicio-16"
+    "inicio-19", "inicio-15", "inicio-20", "inicio-16"   // 17-20: adoración y abrazos (6 dic 2026)
   ],
 
   // Arco de "Planifica tu visita": tarjetas 4:3 (assets/img/visita/visita-NN.jpg, 840x630)
@@ -202,7 +204,8 @@ window.RDS = {
   visitCards: [
     "visita-01", "visita-02", { video: "inicio-v1", pos: "50% 38%" }, "visita-03", "visita-04",
     "visita-05", "visita-06", { video: "inicio-v2", pos: "50% 45%" }, "visita-07", "visita-08",
-    "visita-09", "visita-10", "visita-11", "visita-12"
+    "visita-09", "visita-13", "visita-10", "visita-14", { video: "inicio-v3", pos: "42% 50%" },
+    "visita-11", "visita-15", "visita-12", "visita-16"
   ],
 
   // Arco de la página de Bautismo (assets/img/bautismo/…)
@@ -212,7 +215,12 @@ window.RDS = {
   ],
 
   // Fotos que se funden en "Un lugar para toda la familia" (Planifica tu visita → assets/img/ninos/…)
-  kidsCards: ["ninos-01", "ninos-02", "ninos-03", "ninos-04", "ninos-05", "ninos-06"],
+  kidsCards: ["ninos-07", "ninos-08", "ninos-01", "ninos-09", "ninos-10", "ninos-03", "ninos-11", "ninos-12"],
+
+  // Portadas con fotos que se funden: Iglesia de Niños (assets/img/ninos/portada-NN.jpg, 1000x750)
+  // y Discipulado (assets/img/discipulado/portada-NN.jpg, 720x960)
+  kidsHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
+  discHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
 
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",
@@ -289,7 +297,7 @@ window.RDS = {
            Cada tarjeta es una "puerta": sin page muestra "Próximamente"; con page se vuelve un enlace "Entrar". */
   ministries: [
     // Discipulado: el corazón de la iglesia (sin foto por ahora; la puerta muestra el nombre)
-    { key: "discipulado", name: "Discipulado", name_en: "Discipleship", icon: "book", leaders: "Pastor Rev. Julio Chinea", leaders_en: "Pastor Rev. Julio Chinea", page: "discipulado.html",
+    { key: "discipulado", name: "Discipulado", name_en: "Discipleship", icon: "book", leaders: "Pastor Rev. Julio Chinea", leaders_en: "Pastor Rev. Julio Chinea", page: "discipulado.html", photo: "assets/img/equipo/equipo-12.jpg",
       desc: "Discípulos que hacen discípulos: Nivel 1 Primeros Pasos, Nivel 2 Expansión y Servicio, y la Escuela de Servidores.", desc_en: "Disciples who make disciples: Level 1 First Steps, Level 2 Expansion and Service, and the School of Servants." },
     { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html", photo: "assets/img/equipo/equipo-14.jpg",
       desc: "Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.", desc_en: "A safe, joy-filled place where kids, from babies to 5th grade, get to know Jesus every Sunday and Wednesday." },
