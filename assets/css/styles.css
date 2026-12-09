@@ -1797,3 +1797,27 @@ form button[type=submit]:disabled { opacity: .7; cursor: progress; }
   .team-grid .person-card p { font-size: .6rem; letter-spacing: .08em; }
   .team-grid .person-card figcaption p::before { width: 20px; margin-bottom: .3rem; }
 }
+
+/* Ofrendar: versículo de la portada, "lo que hace posible tu generosidad" e integridad */
+.give-verse { margin: 1.1rem 0 0; padding-left: 1rem; border-left: 3px solid var(--gold); font-style: italic; font-size: 1.08rem; color: rgba(255, 255, 255, .92); animation: lineIn .9s var(--ease) .2s both; }
+.give-verse span { display: block; margin-top: .3rem; font-style: normal; font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-300); }
+#formas, #impacto, #integridad, #preguntas { scroll-margin-top: 90px; }
+.give-impact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.gi-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .35rem; padding: 1.6rem 1.5rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; box-shadow: 0 2px 14px rgba(6, 53, 75, .06); transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
+.gi-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform .4s var(--ease); }
+.gi-card:hover { transform: translateY(-6px); box-shadow: 0 24px 46px -22px rgba(6, 53, 75, .4); border-color: transparent; text-decoration: none; }
+.gi-card:hover::before { transform: scaleY(1); }
+.gi-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: .5rem; background: var(--navy-900); color: var(--gold); transition: background .35s, color .35s; }
+.gi-ico svg { width: 24px; height: 24px; }
+.gi-card:hover .gi-ico { background: var(--gold); color: var(--navy-950); }
+.gi-card b { font-size: 1.12rem; }
+.gi-card > span:not(.gi-ico) { color: var(--ink-2); font-size: .95rem; }
+.gi-card em { margin-top: auto; padding-top: .6rem; font-style: normal; font-weight: 700; font-size: .88rem; color: var(--royal); }
+.gi-card em::after { content: " →"; display: inline-block; transition: transform .3s; }
+.gi-card:hover em::after { transform: translateX(4px); }
+.give-points { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; display: grid; gap: .75rem; }
+.give-points li { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+.give-points li span { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--royal); box-shadow: 0 2px 10px rgba(6, 53, 75, .1); }
+.give-points li span svg { width: 18px; height: 18px; }
+@media (max-width: 900px) { .give-impact { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .give-impact { grid-template-columns: 1fr; } }

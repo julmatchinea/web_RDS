@@ -229,6 +229,8 @@ window.RDS = {
   // y Discipulado (assets/img/discipulado/portada-NN.jpg, 720x960)
   kidsHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   discHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
+  // Ofrendar (assets/img/ofrendar/portada-NN.jpg, 1000x750)
+  giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
 
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",

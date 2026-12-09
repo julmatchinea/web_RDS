@@ -5,25 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
   <title>Give · Rosa de Sarón Church</title>
-  <meta name="description" content="Give online, through the app or in person to Rosa de Sarón Church.">
+  <meta name="description" content="Your generosity changes lives. Give online, through the app or in person to Rosa de Sarón Church.">
   <link rel="alternate" hreflang="es" href="../ofrendar.html">
   <link rel="alternate" hreflang="en" href="ofrendar.html">
   <link rel="icon" href="../assets/img/icono-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261209f">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261209g">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <section class="page-hero">
-      <div class="bg"><img src="../assets/img/fotos/f19.jpg" alt=""></div>
+    <!-- PORTADA: fotos que se funden (data.js → giveHero) -->
+    <section class="page-hero kids-hero has-fig give-hero">
+      <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <div class="container">
         <span class="eyebrow light">Generosity</span>
-        <h1>Give with purpose, sow in faith</h1>
-        <p class="lead">“Bring the whole tithe into the storehouse, that there may be food in my house… and pour you out a blessing, that there will not be enough room for.” — Malachi 3:10</p>
-        <div class="hero-ctas"><a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Give online</a></div>
+        <h1>Your generosity changes lives</h1>
+        <p class="lead">Every gift helps us <strong>share the gospel, strengthen families, disciple new generations</strong> and serve our community.</p>
+        <blockquote class="give-verse">“Each of you should give what you have decided in your heart to give…” <span>2 Corinthians 9:7</span></blockquote>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Give now</a>
+          <a class="btn btn-outline" href="#impacto">Your generosity in action</a>
+        </div>
+        <nav class="ab-jump" aria-label="On this page">
+          <a href="#formas">Ways to give</a><a href="#impacto">What it makes possible</a><a href="#integridad">Integrity</a><a href="#preguntas">Questions</a>
+        </nav>
+        <figure class="hero-fig"><div class="hero-fig-in" data-cycle="giveHero" data-dir="ofrendar"><img src="../assets/img/ofrendar/portada-01.jpg" alt="Members of Rosa de Sarón giving their offering during the service" width="1000" height="750" fetchpriority="high"></div></figure>
       </div>
     </section>
 
@@ -32,13 +41,13 @@
         <div class="section-head"><div class="reveal"><span class="eyebrow">Ways to give</span><h2>Choose what's easiest for you</h2></div></div>
         <div class="give-grid">
           <article class="give-card featured reveal">
-            
+
             <h3>Online</h3>
             <p>Give quickly and securely from your phone or computer with Tithe.ly. You can give once or set up recurring giving.</p>
             <a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Give now</a>
           </article>
           <article class="give-card reveal reveal-d1">
-            
+
             <h3>With the app</h3>
             <p>Download the church app (Tithe.ly Church App), search for Rosa de Sarón and create your account to give and stay up to date.</p>
             <div class="store-badges">
@@ -47,7 +56,7 @@
             </div>
           </article>
           <article class="give-card reveal reveal-d2">
-            
+
             <h3>In person</h3>
             <p>Join us at our Sunday service at 10:30 am. You can also scan the QR code with your phone.</p>
             <img class="qr" src="../assets/img/fotos/qr-ofrenda.png" alt="QR code to give to RDS" loading="lazy">
@@ -56,17 +65,70 @@
       </div>
     </section>
 
+    <!-- LO QUE HACE POSIBLE TU GENEROSIDAD: cada tarjeta lleva a la sección relacionada -->
+    <section id="impacto" class="section">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Your generosity makes a difference</span><h2>Thanks to your tithes and offerings we can:</h2></div></div>
+        <div class="give-impact">
+          <a class="gi-card reveal" href="mensajes.html"><span class="gi-ico" data-icon="megaphone"></span><b>Share the gospel</b><span>Every Sunday, every Wednesday and online.</span><em>Watch messages</em></a>
+          <a class="gi-card reveal reveal-d1" href="ninos.html"><span class="gi-ico" data-icon="kids"></span><b>Support kids and youth</b><span>Kids Church and our youth ministry.</span><em>Kids Church</em></a>
+          <a class="gi-card reveal reveal-d2" href="visita.html"><span class="gi-ico" data-icon="hello"></span><b>Reach new families</b><span>Welcome and walk with first-time guests.</span><em>Plan your visit</em></a>
+          <a class="gi-card reveal" href="visita.html#mapa"><span class="gi-ico" data-icon="church"></span><b>Care for our church home</b><span>A clean, safe place ready for worship.</span><em>Directions</em></a>
+          <a class="gi-card reveal reveal-d1" href="ministerios.html#misiones"><span class="gi-ico" data-icon="globe"></span><b>Grow our missions</b><span>Taking the gospel beyond Fort Myers.</span><em>Missions</em></a>
+          <a class="gi-card reveal reveal-d2" href="eventos.html"><span class="gi-ico" data-icon="hands"></span><b>Serve our community</b><span>Outreach like the Christmas Toy Drive.</span><em>See events</em></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRIDAD Y PREGUNTAS FRECUENTES -->
+    <section id="integridad" class="section on-sand">
+      <div class="container split" style="align-items:start">
+        <div class="reveal give-trust">
+          <span class="eyebrow">Transparency</span>
+          <h2>We steward with integrity</h2>
+          <p class="lead">We are committed to using every gift with responsibility, transparency and faithfulness to the mission God has given us.</p>
+          <ul class="give-points">
+            <li><span data-icon="lock"></span>Secure online giving with Tithe.ly</li>
+            <li><span data-icon="mail"></span>Email receipt for every online gift</li>
+            <li><span data-icon="shield"></span>Every gift goes to the work of the church</li>
+          </ul>
+          <a class="btn btn-dark" href="contacto.html">Another question? Write to us</a>
+        </div>
+        <div id="preguntas" class="faq reveal reveal-d1">
+          <details open><summary>What is a contribution?</summary><p>It is a way to honor God with what He has given us: “Honor the Lord with your wealth, with the firstfruits of all your crops” (Proverbs 3:9). Every gift is a seed sown into the <a href="nosotros.html">vision of RDS</a>: a church that transforms families, raises up leaders and extends the Kingdom of God. And those who give generously are blessed too: “A generous person will prosper” (Proverbs 11:25).</p></details>
+          <details><summary>Is giving online safe?</summary><p>Yes. Online gifts are processed by Tithe.ly, a platform built for churches that protects your information. The church never sees your card numbers.</p></details>
+          <details><summary>Can I give automatically?</summary><p>Yes. With Tithe.ly you can schedule a weekly or monthly gift and change or cancel it anytime.</p></details>
+          <details><summary>Will I get a receipt?</summary><p>Yes. Tithe.ly emails you a receipt for every online gift. If you need a summary of your giving for the year, <a href="contacto.html">write to us</a>.</p></details>
+          <details><summary>Do I have to be a member to give?</summary><p>No. Anyone who wants to support the mission can give. “God loves a cheerful giver” (2 Corinthians 9:7).</p></details>
+          <details><summary>How are the offerings used?</summary><p>For the work of the church: the gospel, kids and youth, families, missions, our church home and serving the community. <a href="#impacto">See what your generosity makes possible</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
     <section class="verse-band">
-      <div class="bg"><img src="../assets/img/fotos/f10.jpg" alt="" loading="lazy"></div>
+      <div class="bg"><img src="../assets/img/ofrendar/banda.jpg" alt="" loading="lazy"></div>
       <div class="container reveal">
-        <span class="eyebrow light">We're expecting you</span>
-        <blockquote>“Not forsaking our own assembling together… but exhorting one another.”</blockquote>
-        <cite>Hebrews 10:24-25</cite>
+        <span class="eyebrow light">Give with joy</span>
+        <blockquote>“It is more blessed to give than to receive.”</blockquote>
+        <cite>Acts 20:35</cite>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <span class="eyebrow light">Thank you</span>
+            <h2>Thank you for supporting the mission</h2>
+            <p>Your generosity allows us to keep proclaiming the gospel, discipling people and serving our community.</p>
+          </div>
+          <div class="actions"><a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Give now</a><a class="btn btn-white" href="#formas">See ways to give</a></div>
+        </div>
       </div>
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261209f"></script>
-  <script src="../assets/js/main.js?v=20261209f"></script>
+  <script src="../assets/js/data.js?v=20261209g"></script>
+  <script src="../assets/js/main.js?v=20261209g"></script>
 </body>
 </html>

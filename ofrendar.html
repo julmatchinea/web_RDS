@@ -5,25 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
   <title>Ofrendar · Iglesia Rosa de Sarón</title>
-  <meta name="description" content="Ofrenda en línea, por la app o en persona a la Iglesia Rosa de Sarón.">
+  <meta name="description" content="Tu generosidad transforma vidas. Ofrenda en línea, por la app o en persona a la Iglesia Rosa de Sarón.">
   <link rel="alternate" hreflang="es" href="ofrendar.html">
   <link rel="alternate" hreflang="en" href="en/ofrendar.html">
   <link rel="icon" href="assets/img/icono-rds.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209f">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209g">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <section class="page-hero">
-      <div class="bg"><img src="assets/img/fotos/f19.jpg" alt=""></div>
+    <!-- PORTADA: fotos que se funden (data.js → giveHero) -->
+    <section class="page-hero kids-hero has-fig give-hero">
+      <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <div class="container">
         <span class="eyebrow light">Generosidad</span>
-        <h1>Dar con propósito, sembrar con fe</h1>
-        <p class="lead">“Traed todos los diezmos al alfolí y haya alimento en mi casa… y derramaré sobre vosotros bendición hasta que sobreabunde.” — Malaquías 3:10</p>
-        <div class="hero-ctas"><a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Ofrendar en línea</a></div>
+        <h1>Tu generosidad transforma vidas</h1>
+        <p class="lead">Cada ofrenda nos ayuda a <strong>compartir el evangelio, fortalecer familias, discipular a nuevas generaciones</strong> y servir a nuestra comunidad.</p>
+        <blockquote class="give-verse">«Cada uno dé como propuso en su corazón…» <span>2 Corintios 9:7</span></blockquote>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Ofrendar ahora</a>
+          <a class="btn btn-outline" href="#impacto">Tu generosidad en acción</a>
+        </div>
+        <nav class="ab-jump" aria-label="En esta página">
+          <a href="#formas">Formas de dar</a><a href="#impacto">Lo que hace posible</a><a href="#integridad">Integridad</a><a href="#preguntas">Preguntas</a>
+        </nav>
+        <figure class="hero-fig"><div class="hero-fig-in" data-cycle="giveHero" data-dir="ofrendar"><img src="assets/img/ofrendar/portada-01.jpg" alt="Hermanos de Rosa de Sarón dando su ofrenda durante el servicio" width="1000" height="750" fetchpriority="high"></div></figure>
       </div>
     </section>
 
@@ -32,13 +41,13 @@
         <div class="section-head"><div class="reveal"><span class="eyebrow">Formas de dar</span><h2>Elige la que te sea más fácil</h2></div></div>
         <div class="give-grid">
           <article class="give-card featured reveal">
-            
+
             <h3>En línea</h3>
             <p>Ofrenda de manera rápida y segura desde tu teléfono o computadora con Tithe.ly. Puedes hacerlo una sola vez o de forma recurrente.</p>
             <a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Dar ahora</a>
           </article>
           <article class="give-card reveal reveal-d1">
-            
+
             <h3>Con la app</h3>
             <p>Descarga la app de la iglesia (Tithe.ly Church App), busca Rosa de Sarón y crea tu cuenta para ofrendar y mantenerte al día.</p>
             <div class="store-badges">
@@ -47,7 +56,7 @@
             </div>
           </article>
           <article class="give-card reveal reveal-d2">
-            
+
             <h3>En persona</h3>
             <p>Te esperamos en nuestro servicio del domingo a las 10:30 am. También puedes escanear el código QR desde tu teléfono.</p>
             <img class="qr" src="assets/img/fotos/qr-ofrenda.png" alt="Código QR para ofrendar a RDS" loading="lazy">
@@ -56,17 +65,70 @@
       </div>
     </section>
 
+    <!-- LO QUE HACE POSIBLE TU GENEROSIDAD: cada tarjeta lleva a la sección relacionada -->
+    <section id="impacto" class="section">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Tu generosidad hace la diferencia</span><h2>Gracias a tus diezmos y ofrendas podemos:</h2></div></div>
+        <div class="give-impact">
+          <a class="gi-card reveal" href="mensajes.html"><span class="gi-ico" data-icon="megaphone"></span><b>Compartir el evangelio</b><span>Cada domingo, cada miércoles y en línea.</span><em>Ver mensajes</em></a>
+          <a class="gi-card reveal reveal-d1" href="ninos.html"><span class="gi-ico" data-icon="kids"></span><b>Apoyar a niños y jóvenes</b><span>La Iglesia de Niños y el ministerio de jóvenes.</span><em>Iglesia de Niños</em></a>
+          <a class="gi-card reveal reveal-d2" href="visita.html"><span class="gi-ico" data-icon="hello"></span><b>Alcanzar nuevas familias</b><span>Recibir y acompañar a quienes llegan por primera vez.</span><em>Planifica tu visita</em></a>
+          <a class="gi-card reveal" href="visita.html#mapa"><span class="gi-ico" data-icon="church"></span><b>Mantener nuestra casa</b><span>Un lugar limpio, seguro y listo para adorar.</span><em>Cómo llegar</em></a>
+          <a class="gi-card reveal reveal-d1" href="ministerios.html#misiones"><span class="gi-ico" data-icon="globe"></span><b>Desarrollar misiones</b><span>Llevar el evangelio más allá de Fort Myers.</span><em>Misiones</em></a>
+          <a class="gi-card reveal reveal-d2" href="eventos.html"><span class="gi-ico" data-icon="hands"></span><b>Servir a la comunidad</b><span>Alcances como el Toy Drive de Navidad.</span><em>Ver eventos</em></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRIDAD Y PREGUNTAS FRECUENTES -->
+    <section id="integridad" class="section on-sand">
+      <div class="container split" style="align-items:start">
+        <div class="reveal give-trust">
+          <span class="eyebrow">Transparencia</span>
+          <h2>Administramos con integridad</h2>
+          <p class="lead">Nos comprometemos a utilizar cada contribución con responsabilidad, transparencia y fidelidad a la misión que Dios nos ha encomendado.</p>
+          <ul class="give-points">
+            <li><span data-icon="lock"></span>Pagos en línea seguros con Tithe.ly</li>
+            <li><span data-icon="mail"></span>Recibo por correo de cada ofrenda en línea</li>
+            <li><span data-icon="shield"></span>Cada ofrenda se usa para la obra de la iglesia</li>
+          </ul>
+          <a class="btn btn-dark" href="contacto.html">¿Tienes otra pregunta? Escríbenos</a>
+        </div>
+        <div id="preguntas" class="faq reveal reveal-d1">
+          <details open><summary>¿Qué es una contribución?</summary><p>Es una manera de honrar a Dios con lo que Él nos ha dado: «Honra a Jehová con tus bienes, y con las primicias de todos tus frutos» (Proverbios 3:9). Cada contribución es una siembra en la <a href="nosotros.html">visión de RDS</a>: una iglesia que transforma familias, levanta líderes y extiende el Reino de Dios. Y quien da con generosidad también es bendecido: «El alma generosa será prosperada» (Proverbios 11:25).</p></details>
+          <details><summary>¿Es seguro ofrendar en línea?</summary><p>Sí. Las ofrendas en línea se procesan con Tithe.ly, una plataforma hecha para iglesias que protege tus datos. La iglesia no ve los números de tu tarjeta.</p></details>
+          <details><summary>¿Puedo dar de forma automática?</summary><p>Sí. En Tithe.ly puedes programar una ofrenda semanal o mensual, y cambiarla o cancelarla cuando quieras.</p></details>
+          <details><summary>¿Recibo un comprobante?</summary><p>Sí. Tithe.ly te envía por correo un recibo de cada ofrenda en línea. Si necesitas un resumen de tus ofrendas del año, <a href="contacto.html">escríbenos</a>.</p></details>
+          <details><summary>¿Tengo que ser miembro para dar?</summary><p>No. Toda persona que quiera apoyar la misión puede ofrendar. «Dios ama al dador alegre» (2 Corintios 9:7).</p></details>
+          <details><summary>¿En qué se usan las ofrendas?</summary><p>En la obra de la iglesia: el evangelio, los niños y jóvenes, las familias, las misiones, nuestra casa y el servicio a la comunidad. <a href="#impacto">Mira lo que tu generosidad hace posible</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
     <section class="verse-band">
-      <div class="bg"><img src="assets/img/fotos/f10.jpg" alt="" loading="lazy"></div>
+      <div class="bg"><img src="assets/img/ofrendar/banda.jpg" alt="" loading="lazy"></div>
       <div class="container reveal">
-        <span class="eyebrow light">Te esperamos</span>
-        <blockquote>“No dejemos de congregarnos… sino animémonos unos a otros.”</blockquote>
-        <cite>Hebreos 10:24-25</cite>
+        <span class="eyebrow light">Dar con alegría</span>
+        <blockquote>“Más bienaventurado es dar que recibir.”</blockquote>
+        <cite>Hechos 20:35</cite>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <span class="eyebrow light">Gracias</span>
+            <h2>Gracias por apoyar la misión</h2>
+            <p>Tu generosidad nos permite seguir proclamando el evangelio, discipulando personas y sirviendo a nuestra comunidad.</p>
+          </div>
+          <div class="actions"><a class="btn btn-gold" data-href="links.give" target="_blank" rel="noopener">Ofrendar ahora</a><a class="btn btn-white" href="#formas">Ver formas de dar</a></div>
+        </div>
       </div>
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261209f"></script>
-  <script src="assets/js/main.js?v=20261209f"></script>
+  <script src="assets/js/data.js?v=20261209g"></script>
+  <script src="assets/js/main.js?v=20261209g"></script>
 </body>
 </html>
