@@ -330,7 +330,7 @@ window.RDS = {
       desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos.", desc_en: "We take the gospel to the nations and support missionary work with prayer and resources." },
     { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/equipo/equipo-07.jpg",
       desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia.", desc_en: "Servants who prepare God's house and welcome every person with excellence." },
-    { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción",
+    { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/equipo/equipo-16.jpg",
       desc: "Transmisiones, diseño, fotografía y redes para llevar el mensaje más lejos.", desc_en: "Livestreams, design, photography and social media to take the message further." },
     { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", photo: "assets/img/equipo/equipo-05.jpg",
       desc: "Cuidamos a cada familia para que todos puedan adorar en un ambiente seguro.", desc_en: "We look after every family so everyone can worship in a safe environment." }
