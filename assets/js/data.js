@@ -233,6 +233,8 @@ window.RDS = {
   giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)
   minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07"],
+  aboutHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06"],
+  aboutStory: ["historia-01", "historia-02", "historia-03", "historia-04", "historia-05", "historia-06"],
 
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",
@@ -335,6 +337,17 @@ window.RDS = {
     { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", photo: "assets/img/equipo/equipo-05.jpg",
       desc: "Cuidamos a cada familia para que todos puedan adorar en un ambiente seguro.", desc_en: "We look after every family so everyone can worship in a safe environment." }
   ],
+
+  /* Nosotros · Video de bienvenida de los pastores (60-90 s).
+     Pon aquí el código de YouTube (lo que va después de watch?v=) y la sección aparece sola. Vacío = oculta. */
+  welcomeVideo: "",
+
+  /* Nosotros · Historias de gracia. SOLO testimonios reales y con permiso de la persona.
+     Mientras la lista esté vacía se ven tarjetas de "Próximamente". Formato:
+     { name: "Ana y Luis", detail: "Miembros desde 2015", detail_en: "Members since 2015",
+       photo: "assets/img/testimonios/ana-luis.jpg",   // o video: "códigoDeYouTube"
+       text: "Párrafo corto del testimonio…", text_en: "Short paragraph…" }, */
+  testimonies: [],
 
   /* Liderazgo */
   seniorPastors: { name: "Dr. Rev. Jimiro & Lucy Feliciano", role: "Pastores Principales", role_en: "Senior Pastors" },

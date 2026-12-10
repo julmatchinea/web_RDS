@@ -118,30 +118,23 @@
   const MENU = [
     { t: L("Inicio", "Home"), h: "index.html" },
     { t: L("Localización", "Location"), h: "visita.html#mapa" },
-    { t: L("Nosotros", "About"), h: "nosotros.html", items: [
-      ["nosotros.html#identidad", L("Quiénes somos", "Who we are")],
-      ["nosotros.html#mision", L("Misión y visión", "Mission & vision")],
-      ["creemos.html", L("Lo que creemos", "What we believe")],
-      ["creemos.html#valores", L("Nuestros valores", "Our values")],
-      ["nosotros.html#liderazgo", L("Pastores principales", "Senior pastors")],
-      ["nosotros.html#equipo", L("Equipo pastoral", "Pastoral team")],
-      ["ministerios.html", L("Ministerios", "Ministries")],
-      ["discipulado.html", L("Ministerio de Discipulado", "Discipleship Ministry")],
-      ["ministerios.html#mca", "Millennium Christian Academy"],
-      ["contacto.html", L("Contáctanos", "Contact us")]
-    ]},
+    // Nosotros es un solo enlace: la página tiene sus propios botones para ir a cada parte
+    { t: L("Nosotros", "About"), h: "nosotros.html" },
     { t: L("Próximos pasos", "Next steps"), h: "visita.html", items: [
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
       ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["discipulado.html", L("Discipulado", "Discipleship")],
+      ["ministerios.html", L("Ministerios", "Ministries")],
+      ["ministerios.html#mca", "Millennium Christian Academy"],
       ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
       ["bautismo.html", L("Bautismo", "Baptism")],
       ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
       ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
       ["biblia.html", L("Biblia en un año", "Bible in a year")],
-      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")]
+      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")],
+      ["contacto.html", L("Contáctanos", "Contact us")]
     ]},
     { t: L("Eventos", "Events"), h: "eventos.html", items: [
       ["eventos.html#proximos", L("Próximos eventos", "Upcoming events")],
@@ -158,7 +151,16 @@
     ]},
     { t: L("Donar", "Give"), h: "ofrendar.html", btn: true }
   ];
-  const GROUPS = MENU.filter(m => m.items).map(m => [m.t, m.items]);
+  // Pie de página: Nosotros conserva su columna con las partes de la página
+  const GROUPS = [[L("Nosotros", "About"), [
+    ["nosotros.html#identidad", L("Quiénes somos", "Who we are")],
+    ["nosotros.html#mision", L("Misión y visión", "Mission & vision")],
+    ["nosotros.html#historia", L("Nuestra historia", "Our story")],
+    ["creemos.html", L("Lo que creemos", "What we believe")],
+    ["nosotros.html#liderazgo", L("Nuestros pastores", "Our pastors")],
+    ["nosotros.html#equipo", L("Liderazgo", "Leadership")],
+    ["nosotros.html#testimonios", L("Historias de gracia", "Stories of grace")]
+  ]], ...MENU.filter(m => m.items).map(m => [m.t, m.items])];
   const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
   const here = h => h.split("#")[0] === page;
 
@@ -561,6 +563,42 @@
       }).join("");
     });
   }
+  /* ---------- Nosotros: video de bienvenida e Historias de gracia (data.js) ---------- */
+  function renderAbout() {
+    // Video de bienvenida: la sección solo aparece cuando hay un código de YouTube en D.welcomeVideo
+    $$("[data-welcome]").forEach(sec => {
+      const id = D.welcomeVideo;
+      if (!id) { sec.hidden = true; return; }
+      $("[data-welcome-video]", sec).innerHTML = videoHTML(id, L("Un mensaje de nuestros pastores", "A message from our pastors"));
+    });
+    // Testimonios reales (con permiso). Mientras no haya, se ven tarjetas de "próximamente"
+    $$("[data-testimonies]").forEach(g => {
+      const list = D.testimonies || [];
+      const media = t => t.video ? videoHTML(t.video, tx(t, "name"))
+        : t.photo ? `<img src="${asset(t.photo)}" alt="${tx(t, "name")}" loading="lazy">`
+        : `<span class="ts-initial" aria-hidden="true">${tx(t, "name").trim()[0] || ""}</span>`;
+      const cards = list.length ? list.map((t, i) => `
+        <article class="ts-card reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}">
+          <div class="ts-media${t.video ? " has-video" : ""}">${media(t)}</div>
+          <blockquote>${tx(t, "text")}</blockquote>
+          <p class="ts-name">${tx(t, "name")}${t.detail ? `<span>${tx(t, "detail")}</span>` : ""}</p>
+        </article>`).join("")
+        : [["camera", L("Foto o video", "Photo or video")], ["heart", L("Una vida restaurada", "A restored life")], ["users", L("Una familia transformada", "A transformed family")]].map(([ic, t], i) => `
+        <article class="ts-card ts-soon reveal ${i ? "reveal-d" + i : ""}">
+          <div class="ts-media"><span class="ts-ico">${I[ic] || ""}</span><span class="ts-tag">${L("Próximamente", "Coming soon")}</span></div>
+          <blockquote>${t}</blockquote>
+          <p class="ts-name">${L("Historias reales de nuestra familia RDS", "Real stories from our RDS family")}</p>
+        </article>`).join("");
+      g.innerHTML = cards + `
+        <a class="ts-card ts-invite reveal reveal-d3" href="contacto.html">
+          <span class="ts-ico">${I.mail || ""}</span>
+          <b>${L("¿Dios ha hecho algo en tu vida?", "Has God done something in your life?")}</b>
+          <span>${L("Comparte tu historia: puede animar a alguien que la necesita.", "Share your story: it may encourage someone who needs it.")}</span>
+          <em>${L("Cuéntanos", "Tell us")}</em>
+        </a>`;
+    });
+    initVideos(document);
+  }
   function initials(name) {
     return name.replace(/(Dr\.|Rev\.|Evang\.|Pastores)/g, "").trim().split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join("");
   }
@@ -957,7 +995,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, aboutStory: D.aboutStory }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
@@ -1408,6 +1446,7 @@
   renderMessages();
   renderMinistries();
   renderTeam();
+  renderAbout();
   renderUpcoming();
   renderMonthTheme();
   initCalendar();

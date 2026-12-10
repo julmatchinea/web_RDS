@@ -44,6 +44,13 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
 - [ ] Discipulado: fotos de los tres niveles y de la tarjeta de Inicio
 - [x] Liderazgo: el Rev. Julio Chinea sigue como «Pastor de Operaciones». Además dirige Discipulado y Capacitación, y tiene a cargo Bienvenida y Hospitalidad.
 - [ ] Biblia en un año: fotos para la transición de la portada (`assets/img/biblia/`)
+- [ ] Nosotros · Nuestra historia: la iglesia prepara la **línea de tiempo** (4 o 5 momentos reales con su año).
+      Mientras tanto se publica solo el texto de la historia.
+- [ ] Nosotros · Historias de gracia: testimonios reales (foto o video, nombre y un párrafo corto),
+      **con permiso de cada persona**. Se agregan en `testimonies` de `data.js`.
+- [ ] Nosotros · Video de bienvenida de los pastores (60-90 s). Al subirlo a YouTube, poner su código
+      en `welcomeVideo` de `data.js` y la sección aparece sola.
+- [ ] Devocionales: la serie «Viviendo la Navidad» termina el 19 de diciembre; preparar la siguiente.
 - [ ] Comprimir las fotos más pesadas y poner la vista previa para compartir en las demás páginas
 - [ ] Al lanzar: quitar `noindex` de las páginas
 - [ ] Dominio propio (GoDaddy): conectarlo después de lo anterior; no cancelar Wix hasta comprobarlo
