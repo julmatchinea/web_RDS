@@ -120,20 +120,33 @@
     { t: L("Localización", "Location"), h: "visita.html#mapa" },
     // Nosotros es un solo enlace: la página tiene sus propios botones para ir a cada parte
     { t: L("Nosotros", "About"), h: "nosotros.html" },
+    // Menú de arriba: solo páginas distintas. Las partes de una página (Qué esperar, Avísanos,
+    // Preguntas, Presentación de niños) siguen en el pie de página (foot) y dentro de cada página.
     { t: L("Próximos pasos", "Next steps"), h: "visita.html", items: [
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
-      ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["discipulado.html", L("Discipulado", "Discipleship")],
+      ["bautismo.html", L("Bautismo y presentación de niños", "Baptism & child dedication")],
       ["ministerios.html", L("Ministerios", "Ministries")],
-      ["ministerios.html#mca", "Millennium Christian Academy"],
-      ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
-      ["bautismo.html", L("Bautismo", "Baptism")],
-      ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
       ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
       ["biblia.html", L("Biblia en un año", "Bible in a year")],
+      ["ministerios.html#mca", "Millennium Christian Academy"],
+      ["contacto.html", L("Contáctanos", "Contact us")]
+    ], foot: [
+      ["visita.html", L("Planifica tu visita", "Plan your visit")],
+      ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
+      ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
       ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")],
+      ["ninos.html", L("Iglesia de Niños", "Children's Church")],
+      ["discipulado.html", L("Discipulado", "Discipleship")],
+      ["bautismo.html", L("Bautismo", "Baptism")],
+      ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
+      ["ministerios.html", L("Ministerios", "Ministries")],
+      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
+      ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
+      ["biblia.html", L("Biblia en un año", "Bible in a year")],
+      ["ministerios.html#mca", "Millennium Christian Academy"],
       ["contacto.html", L("Contáctanos", "Contact us")]
     ]},
     { t: L("Eventos", "Events"), h: "eventos.html", items: [
@@ -160,7 +173,7 @@
     ["nosotros.html#liderazgo", L("Nuestros pastores", "Our pastors")],
     ["nosotros.html#equipo", L("Liderazgo", "Leadership")],
     ["nosotros.html#testimonios", L("Historias de gracia", "Stories of grace")]
-  ]], ...MENU.filter(m => m.items).map(m => [m.t, m.items])];
+  ]], ...MENU.filter(m => m.items).map(m => [m.t, m.foot || m.items])];
   const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
   const here = h => h.split("#")[0] === page;
 
