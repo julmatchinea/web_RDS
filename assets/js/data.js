@@ -232,9 +232,11 @@ window.RDS = {
   // Ofrendar (assets/img/ofrendar/portada-NN.jpg, 1000x750)
   giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)
-  minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07"],
+  minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-08", "portada-06", "portada-07", "portada-09"],
   aboutHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06"],
-  aboutStory: ["historia-01", "historia-02", "historia-03", "historia-04", "historia-05", "historia-06"],
+  aboutStory: ["historia-01", "historia-02", "historia-03", "historia-04", "historia-05", "historia-06", "historia-07"],
+  // Turkey Drive a la comunidad, noviembre 2026 (assets/img/comunidad)
+  giveServe: ["turkey-01", "turkey-08", "turkey-07", "turkey-04", "turkey-09"],
 
   links: {
     youtube: "https://www.youtube.com/@IglesiaRDS_AD/streams",

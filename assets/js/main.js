@@ -995,7 +995,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, aboutStory: D.aboutStory }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
