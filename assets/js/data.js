@@ -330,7 +330,7 @@ window.RDS = {
       desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida.", desc_en: "Women growing together in faith, prayer and purpose, supporting each other in every season of life." },
     { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/equipo/equipo-01.jpg",
       desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad.", desc_en: "Men grounded in the Word, leaders at home and servants in their community." },
-    { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html",
+    { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html", photo: "assets/img/equipo/equipo-17.jpg?v=2",
       desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas.", desc_en: "We strengthen marriages with biblical principles, counseling and fellowship between couples." },
     { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karen Hernández", photo: "assets/img/equipo/equipo-06.jpg",
       desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo.", desc_en: "We go out to the streets and our community to share the good news of Jesus Christ." },

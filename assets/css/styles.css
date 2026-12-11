@@ -2415,3 +2415,6 @@ a.ya-card:hover .ya-go { transform: translateX(4px); background: var(--gold); }
 }
 .mt-vid-soon > .mt-vid-ico { flex: none; }
 .mt-vid-ico svg { width: 26px; height: 26px; margin-left: 3px; }
+.mt-leader-photo img { aspect-ratio: 4 / 4.4; object-position: 50% 22%; box-shadow: 18px 18px 0 var(--rds-red); }
+.mt-ring-sm { right: -12px; bottom: auto; top: 22px; width: 62px; height: 62px; }
+.mt-ring-sm svg { width: 28px; height: 28px; }

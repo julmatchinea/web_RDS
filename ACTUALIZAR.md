@@ -58,7 +58,7 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
       Formulario de registro (si crean uno en Breeze) → `youngAdults.form`; mientras tanto los botones van a Contacto.
       Testimonios reales (con permiso) → `youngAdults.testimonies`. Retiros y eventos con foto y fecha → `youngAdults.activities`.
       Fotos propias de los jóvenes adultos para la portada y los 4 pilares.
-- [ ] Matrimonios (`matrimonios.html`): foto de los Pastores Carlos & Ana Aparcedo (hoy se ve un monograma «C & A»).
+- [ ] Matrimonios (`matrimonios.html`): la foto de los Pastores Aparcedo (`equipo/equipo-17.jpg`) es del encuentro con el fondo oscurecido; cambiarla cuando tengan una frente a la cortina negra.
       Video del encuentro «El amor puede permanecer» → `marriage.albums[0].videos`. Testimonios de parejas (con permiso) → `marriage.testimonies`.
       Cada nuevo taller o encuentro se añade como un álbum nuevo en `marriage.albums` (el más nuevo primero).
 - [ ] Devocionales: la serie «Viviendo la Navidad» termina el 19 de diciembre; preparar la siguiente.
