@@ -413,7 +413,11 @@ window.RDS = {
   marriage: {
     hero: ["pareja-12", "pareja-03", "pareja-14", "pareja-07", "pareja-15", "pareja-09"],
     albums: [
-      { title: "El amor puede permanecer", title_en: "Love can last", date: "Encuentro de Matrimonios", date_en: "Marriage gathering",
+      { title: "Hablar para entendernos", title_en: "Talking to understand each other", date: "Taller práctico para matrimonios · Septiembre 2026", date_en: "Practical workshop for couples · September 2026",
+        photos: ["sep-01", "sep-02", "sep-03", "sep-04", "sep-05", "sep-06", "sep-07", "sep-08", "sep-09", "sep-10", "sep-11", "sep-12", "sep-13",
+                 "sep-14", "sep-15", "sep-16", "sep-17"],
+        videos: [] },
+      { title: "El amor puede permanecer", title_en: "Love can last", date: "Encuentro de Matrimonios · Febrero 2026", date_en: "Marriage gathering · February 2026", soon: true,
         photos: ["escenario", "pareja-12", "pareja-01", "grupo", "pareja-03", "pareja-09", "confraternidad", "pareja-14", "pareja-05",
                  "pareja-02", "pareja-11", "pareja-07", "pareja-04", "pareja-06", "pareja-08", "pareja-10", "pareja-13", "pareja-15",
                  "pareja-16", "pareja-17", "pareja-18"],

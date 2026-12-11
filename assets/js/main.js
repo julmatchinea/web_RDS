@@ -835,14 +835,14 @@
     const [data, dir] = src;
     box.innerHTML = (data.albums || []).map((a, ai) => {
       // cuántas fotos se ven al inicio para llenar las filas: 11 si hay una tarjeta de video, 13 si no
-      const cut = (a.videos || []).length || box.dataset.albums === "mat" ? 11 : 13;
+      const cut = (a.videos || []).length || a.soon ? 11 : 13;   // a.soon: muestra la tarjeta «Video · Próximamente»
       const photos = (a.photos || []).map((n, i) => `
         <button type="button" class="mt-ph reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}${i >= cut ? " is-more" : ""}" data-lightbox="${B}assets/img/${dir}/${n}.jpg" aria-label="${L("Ver foto", "View photo")}">
           <img src="${B}assets/img/${dir}/${n}.jpg" alt="" loading="lazy">
         </button>`).join("");
       const vids = (a.videos || []).length
         ? a.videos.map(v => `<figure class="mt-vid reveal">${v.file ? `<video class="mt-file" src="${asset(v.file)}" ${v.poster ? `poster="${asset(v.poster)}"` : ""} controls playsinline preload="none"></video>` : videoHTML(v.id, tx(v, "caption"))}<figcaption>${tx(v, "caption")}</figcaption></figure>`).join("")
-        : box.dataset.albums !== "mat" ? "" : `<div class="mt-vid mt-vid-soon reveal"><span class="mt-vid-ico">${I.play}</span><b>${L("Video del encuentro", "Gathering video")}</b><small>${L("Próximamente", "Coming soon")}</small></div>`;
+        : !a.soon ? "" : `<div class="mt-vid mt-vid-soon reveal"><span class="mt-vid-ico">${I.play}</span><b>${L("Video del encuentro", "Gathering video")}</b><small>${L("Próximamente", "Coming soon")}</small></div>`;
       const more = (a.photos || []).length > cut;
       return `
         <article class="mt-album">
