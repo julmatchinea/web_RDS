@@ -13,7 +13,9 @@ my $MIN_SECS = 20 * 60;                        # ignora clips cortos: solo video
 
 sub fetch {
   my ($url) = @_;
-  my $out = `curl -sL --max-time 30 -H "Accept-Language: es-US,es;q=0.9" -A "Mozilla/5.0" "$url"`;
+  # La cookie de consentimiento evita que YouTube devuelva su página de "antes de continuar"
+  # (sin ella, desde GitHub no se veía la duración del video)
+  my $out = `curl -sL --max-time 30 -H "Accept-Language: es-US,es;q=0.9" -b "SOCS=CAI; CONSENT=YES+1" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" "$url"`;
   utf8::decode($out);
   return $out;
 }
@@ -49,8 +51,10 @@ for my $e (@entries[0 .. ($#entries < 5 ? $#entries : 5)]) {
   my $page = fetch("https://www.youtube.com/watch?v=$e->{id}");
   if ($page =~ /"isUpcoming":true|"isLiveNow":true|"isLive":true/) { print "Saltado (en vivo o programado): $e->{title}\n"; next; }
   my ($secs) = $page =~ /"lengthSeconds":"(\d+)"/;
+  ($secs) = map { int($_ / 1000) } $page =~ /"approxDurationMs":"(\d+)"/ unless $secs;
   if (defined $secs && $secs > 0 && $secs < $MIN_SECS) { print "Saltado (corto): $e->{title}\n"; next; }
   $e->{secs} = $secs if $secs;
+  print "Elegido: $e->{title} · ", ($secs ? hms($secs) : "duración desconocida"), "\n";
   $pick = $e;
   last;
 }
@@ -66,7 +70,8 @@ if ($current eq $pick->{id}) { print "Sin cambios: Inicio ya muestra $current\n"
 # 3. Título y predicador a partir del título de YouTube
 my $title = $pick->{title};
 my $speaker = "Iglesia RDS";
-if ($title =~ /^(.*?)\s+(?:\||l)\s+((?:Pastor|Pastora|Rev|Evangelista|Profeta|Apóstol|Hno|Hna)\b.*)$/) {
+# Separadores que usa el canal entre el título y el predicador: " | ", " l ", " // ", " - "
+if ($title =~ /^(.*?)\s+(?:\||l|\/\/|[-–])\s+((?:Pastor|Pastora|Pr\.|Rev|Dr|Evangelista|Profeta|Apóstol|Hno|Hna)\b.*)$/) {
   ($title, $speaker) = ($1, $2);
 }
 $title =~ s/_/ · /g;
