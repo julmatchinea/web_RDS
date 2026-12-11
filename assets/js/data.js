@@ -439,7 +439,7 @@ window.RDS = {
        Video propio: { file: "assets/video/archivo.mp4", poster: "assets/img/…jpg", caption: "…" }; de YouTube: { id: "código" }.
      - testimonies: historias reales (con permiso de la persona). */
   evangelism: {
-    form: "",
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/800e11",   // público: «RDS_Ministerio Evangelismo» (unirse al equipo). El formulario 5a2659 es interno del equipo: no se publica
     hero: ["caminata-02", "amor-03", "caminata-07", "amor-04", "caminata-01", "amor-13"],
     announcements: [],
     albums: [
