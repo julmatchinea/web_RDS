@@ -332,7 +332,7 @@ window.RDS = {
       desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad.", desc_en: "Men grounded in the Word, leaders at home and servants in their community." },
     { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html", photo: "assets/img/equipo/equipo-17.jpg?v=2",
       desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas.", desc_en: "We strengthen marriages with biblical principles, counseling and fellowship between couples." },
-    { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karen Hernández", photo: "assets/img/equipo/equipo-06.jpg",
+    { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karem Hernández", page: "evangelismo.html", photo: "assets/img/equipo/equipo-06.jpg",
       desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo.", desc_en: "We go out to the streets and our community to share the good news of Jesus Christ." },
     { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Ileana Martínez",
       desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos.", desc_en: "We take the gospel to the nations and support missionary work with prayer and resources." },
@@ -417,6 +417,35 @@ window.RDS = {
         photos: ["escenario", "pareja-12", "pareja-01", "grupo", "pareja-03", "pareja-09", "confraternidad", "pareja-14", "pareja-05",
                  "pareja-02", "pareja-11", "pareja-07", "pareja-04", "pareja-06", "pareja-08", "pareja-10", "pareja-13", "pareja-15",
                  "pareja-16", "pareja-17", "pareja-18"],
+        videos: [] }
+    ],
+    testimonies: []
+  },
+
+  /* EVANGELISMO (evangelismo.html)
+     - form: enlace del formulario público de Breeze "RDS_Ministerio Evangelismo" (para unirse al equipo).
+       Vacío = los botones "Únete al equipo" llevan a Contacto.
+     - hero: fotos de la portada (carpeta assets/img/evangelismo).
+     - announcements: tarjetas de "Próximas salidas". Se muestran solo las que no han pasado. Ejemplo:
+         { date: "2027-01-16", time: "9:00 am", title: "Amor en Acción", title_en: "Love in Action",
+           place: "Salimos desde la iglesia", place_en: "We leave from the church",
+           text: "Preparamos y repartimos comida y oramos con quienes lo pidan.", text_en: "…",
+           photo: "assets/img/evangelismo/amor-04.jpg" }
+     - albums: cada salida es un álbum de fotos y videos (el más nuevo primero), igual que en Matrimonios.
+       Video propio: { file: "assets/video/archivo.mp4", poster: "assets/img/…jpg", caption: "…" }; de YouTube: { id: "código" }.
+     - testimonies: historias reales (con permiso de la persona). */
+  evangelism: {
+    form: "",
+    hero: ["caminata-02", "amor-03", "caminata-07", "amor-04", "caminata-01", "amor-13"],
+    announcements: [],
+    albums: [
+      { title: "Caminata de Oración y Evangelismo", title_en: "Prayer & Evangelism Walk", date: "31 de octubre de 2026", date_en: "October 31, 2026",
+        photos: ["caminata-01", "caminata-02", "caminata-07", "caminata-03", "caminata-09", "caminata-11", "caminata-04", "caminata-08",
+                 "caminata-13", "caminata-05", "caminata-10", "caminata-06", "caminata-12", "caminata-14", "caminata-15"],
+        videos: [{ file: "assets/video/evangelismo-caminata.mp4", poster: "assets/img/evangelismo/caminata-12.jpg", caption: "Caminata de oración", caption_en: "Prayer walk" }] },
+      { title: "Amor en Acción", title_en: "Love in Action", date: "Comida, oración y el nombre de Jesús · 2026", date_en: "Food, prayer and the name of Jesus · 2026",
+        photos: ["amor-03", "amor-02", "amor-01", "amor-04", "amor-13", "amor-06", "amor-09", "amor-05", "amor-10", "amor-08", "amor-07",
+                 "amor-12", "amor-11", "amor-14", "amor-15", "amor-16", "amor-17"],
         videos: [] }
     ],
     testimonies: []

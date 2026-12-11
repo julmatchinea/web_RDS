@@ -2418,3 +2418,129 @@ a.ya-card:hover .ya-go { transform: translateX(4px); background: var(--gold); }
 .mt-leader-photo img { aspect-ratio: 4 / 4.4; object-position: 50% 22%; box-shadow: 18px 18px 0 var(--rds-red); }
 .mt-ring-sm { right: -12px; bottom: auto; top: 22px; width: 62px; height: 62px; }
 .mt-ring-sm svg { width: 28px; height: 28px; }
+
+/* ===================== EVANGELISMO (evangelismo.html) ===================== */
+/* Portada: foto de fondo que cambia, texto grande y dos cintas de fotos en movimiento */
+.ev-hero { position: relative; overflow: hidden; color: #fff; background: #050d22; min-height: min(96vh, 900px); display: flex; flex-direction: column; justify-content: center; padding: clamp(7rem, 13vw, 9.5rem) 0 0; }
+.ev-hero-bg { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.ev-hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.ev-hero-bg img.cy { opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 6s ease; }
+.ev-hero-bg img.cy.on { opacity: 1; transform: scale(1); }
+.ev-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 13, 34, .94) 0%, rgba(5, 13, 34, .78) 45%, rgba(5, 13, 34, .35) 100%), linear-gradient(0deg, #050d22 0%, transparent 45%); }
+.ev-hero-in { position: relative; }
+.ev-hero h1 { color: #fff; font-size: clamp(2.7rem, 7vw, 5.8rem); line-height: .98; letter-spacing: -.045em; margin: 1.2rem 0; max-width: 12ch; }
+.ev-hero h1 em { display: block; font-style: normal; background: linear-gradient(100deg, var(--gold-300), #ff8a3d 55%, var(--rds-red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ev-hero .lead { color: rgba(255, 255, 255, .85); max-width: 46ch; font-style: italic; }
+.ev-hero .hero-ctas { margin-top: 1.6rem; }
+.ev-hero .btn-outline, .ev-cta .btn-outline { color: #fff; }
+.ev-strips { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; gap: 12px; padding-bottom: 14px; transform: rotate(-2deg); margin-left: -2vw; margin-right: -2vw; }
+.ev-strip { overflow: hidden; }
+.ev-strip-in { display: flex; gap: 12px; width: max-content; animation: evSlide 60s linear infinite; }
+.ev-strip-rev .ev-strip-in { animation-direction: reverse; animation-duration: 70s; }
+.ev-strip img { width: 210px; height: 140px; object-fit: cover; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .15); filter: saturate(1.05); }
+.ev-strips:hover .ev-strip-in { animation-play-state: paused; }
+@keyframes evSlide { to { transform: translateX(-50%); } }
+
+/* Amor en acción: comida + oración + Jesús */
+.ev-three { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 14px; }
+.ev-one { position: relative; padding: 2rem 1.6rem 1.8rem; border-radius: 24px; background: #fff; border: 1px solid var(--gray-200, #e6e8ee); box-shadow: 0 24px 50px -36px rgba(11, 31, 68, .5); transition: transform .35s var(--ease), box-shadow .35s; height: 100%; }
+.ev-one:hover { transform: translateY(-8px); box-shadow: 0 34px 60px -34px rgba(214, 40, 57, .45); }
+.ev-one-n { position: absolute; top: 1rem; right: 1.3rem; font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; color: rgba(11, 31, 68, .07); line-height: 1; }
+.ev-one-ico { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(140deg, var(--rds-red), #ff8a3d); color: #fff; margin-bottom: 1.1rem; }
+.ev-one h3 { font-size: 1.35rem; margin: 0 0 .4rem; color: var(--navy-900); }
+.ev-one p { margin: 0; color: var(--ink-2); }
+.ev-plus { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: var(--rds-red); }
+
+/* La Gran Comisión: tres capas */
+.ev-gc { overflow: hidden; background: radial-gradient(ellipse at 90% 10%, rgba(214, 40, 57, .35), transparent 55%), #0b1736; color: #fff; padding: clamp(4.5rem, 9vw, 7rem) 0; }
+.ev-gc-in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.ev-gc h2 { color: #fff; font-size: clamp(2.2rem, 4.6vw, 3.5rem); letter-spacing: -.035em; margin: .4rem 0 1rem; }
+.ev-gc .eyebrow { color: var(--gold-300); }
+.ev-gc .lead { color: rgba(255, 255, 255, .82); }
+.ev-gc .lead b { color: var(--gold-300); }
+.ev-gc cite { display: inline-block; margin-top: .6rem; font-style: normal; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: rgba(255, 255, 255, .6); }
+.ev-layers { display: grid; gap: 10px; }
+.ev-layer { padding: 1.3rem 1.5rem; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+.ev-layer small { display: block; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; color: var(--gold-300); margin-bottom: .35rem; }
+.ev-layer p { margin: 0; color: rgba(255, 255, 255, .88); font-style: italic; }
+.ev-layer-mid { padding: 1.6rem 1.5rem; background: linear-gradient(140deg, var(--rds-red), #ff7a3d); border: 0; box-shadow: 0 30px 60px -28px rgba(214, 40, 57, .8); transform: scale(1.03); }
+.ev-layer-mid small { color: #fff; opacity: .85; }
+.ev-layer-mid ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ev-layer-mid li { padding: .45rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .18); font-weight: 700; }
+.ev-layer-mid li b { font-size: 1.1em; }
+.ev-layer-mid li:first-child { background: #fff; color: var(--rds-red); }
+
+/* A dónde vamos: dos tarjetas grandes con foto */
+.ev-focus { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.ev-focus-card { position: relative; overflow: hidden; border-radius: 26px; min-height: 460px; display: flex; align-items: flex-end; color: #fff; box-shadow: 0 30px 60px -34px rgba(11, 31, 68, .7); }
+.ev-focus-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform 1s var(--ease); }
+.ev-focus-card:hover > img { transform: scale(1.06); }
+.ev-focus-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 13, 34, .95) 0%, rgba(5, 13, 34, .55) 45%, transparent 75%); }
+.ev-focus-in { position: relative; padding: clamp(1.5rem, 3vw, 2.2rem); }
+.ev-focus-tag { display: inline-block; padding: .35rem .85rem; border-radius: 999px; background: var(--rds-red); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ev-focus-card h3 { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); margin: .8rem 0 .7rem; }
+.ev-focus-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+.ev-focus-card li { padding-left: 1.4rem; position: relative; color: rgba(255, 255, 255, .88); }
+.ev-focus-card li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-300); }
+
+/* Cómo salimos: 3 pasos + valores */
+.ev-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; position: relative; }
+.ev-steps::before { content: ""; position: absolute; top: 31px; left: 10%; right: 10%; height: 3px; background: repeating-linear-gradient(90deg, var(--rds-red) 0 12px, transparent 12px 22px); opacity: .4; }
+.ev-steps li { position: relative; text-align: center; padding: 0 .6rem; }
+.ev-steps li > span { position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 1rem; border-radius: 50%; background: var(--rds-red); color: #fff; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; box-shadow: 0 0 0 8px var(--sand, #f6f1e7), 0 14px 30px -10px rgba(214, 40, 57, .6); }
+.ev-steps h3 { font-size: 1.25rem; margin: 0 0 .4rem; color: var(--navy-900); }
+.ev-steps p { margin: 0 auto; color: var(--ink-2); max-width: 32ch; }
+.ev-values { list-style: none; margin: clamp(2.2rem, 5vw, 3.2rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.ev-values li { display: inline-flex; align-items: center; gap: .55rem; padding: .65rem 1.1rem; border-radius: 999px; background: #fff; font-weight: 700; color: var(--navy-900); box-shadow: 0 10px 24px -18px rgba(11, 31, 68, .6); }
+.ev-values li span { color: var(--rds-red); display: grid; }
+.ev-values li svg { width: 20px; height: 20px; }
+
+/* Anuncios: próximas salidas */
+.ev-news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+.ev-news { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; padding: 1.6rem; border-radius: 24px; background: linear-gradient(145deg, #0b1f44, #071530); color: #fff; box-shadow: 0 30px 60px -32px rgba(11, 31, 68, .8); }
+.ev-news > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .25; }
+.ev-news > *:not(img) { position: relative; }
+.ev-news-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 78px; height: 88px; border-radius: 18px; background: var(--rds-red); color: #fff; text-align: center; }
+.ev-news-date b { font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+.ev-news-date small { text-transform: uppercase; font-weight: 800; letter-spacing: .1em; font-size: .72rem; margin-top: .2rem; }
+.ev-news-date svg { width: 34px; height: 34px; }
+.ev-news-tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-300); }
+.ev-news h3 { color: #fff; font-size: 1.35rem; margin: .3rem 0 .4rem; }
+.ev-news p { color: rgba(255, 255, 255, .82); margin: 0 0 .8rem; }
+.ev-news .ev-news-when { color: #fff; font-weight: 600; }
+.ev-news-when span::first-letter { text-transform: uppercase; }
+.ev-news-when span { display: inline-block; }
+.ev-news-soon { grid-column: 1 / -1; max-width: 760px; background: linear-gradient(140deg, var(--rds-red), #ff7a3d); }
+.ev-news-soon .ev-news-date { background: #fff; color: var(--rds-red); }
+.ev-news-soon .ev-news-tag { color: #fff; opacity: .85; }
+.ev-news-soon p { color: rgba(255, 255, 255, .92); }
+.ev-news-soon .btn-gold { background: #fff; color: var(--rds-red); border-color: #fff; }
+
+/* Video propio en los álbumes */
+.mt-vid video.mt-file { width: 100%; height: 100%; min-height: 0; object-fit: cover; background: #000; display: block; }
+
+/* Directores y llamado final */
+.ev-leader-photo img { aspect-ratio: 4 / 4.2; object-position: 50% 25%; box-shadow: -18px 18px 0 var(--rds-red); }
+.ev-cta { background: radial-gradient(ellipse at 50% 120%, rgba(255, 138, 61, .5), transparent 60%), #0b1736; }
+.ev-cta h2 span { background: linear-gradient(100deg, var(--gold-300), #ff8a3d 50%, var(--rds-red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1000px) {
+  .ev-three { grid-template-columns: 1fr; }
+  .ev-plus { justify-self: center; line-height: .6; }
+  .ev-gc-in, .ev-focus { grid-template-columns: 1fr; }
+  .ev-focus-card { min-height: 400px; }
+}
+@media (max-width: 700px) {
+  .ev-steps { grid-template-columns: 1fr; gap: 1.6rem; }
+  .ev-steps::before { display: none; }
+  .ev-strip img { width: 150px; height: 100px; }
+  .ev-news { grid-template-columns: 1fr; }
+  .ev-news-date { flex-direction: row; gap: .5rem; width: auto; height: auto; padding: .5rem 1rem; justify-self: start; }
+  .ev-news-date small { margin: 0; }
+  .ev-news-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-strip-in { animation: none; }
+}
+.ev-focus-card::before { z-index: 1; }
+.ev-focus-in { z-index: 2; }

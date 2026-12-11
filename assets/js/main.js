@@ -774,32 +774,6 @@
       }, 4500);   // paneles con texto: 4.5 s para poder leer
     });
 
-    // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
-    $$("[data-mt-albums]").forEach(box => {
-      box.innerHTML = (M.albums || []).map((a, ai) => {
-        const photos = (a.photos || []).map((n, i) => `
-          <button type="button" class="mt-ph reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}${i >= 11 ? " is-more" : ""}" data-lightbox="${B}assets/img/matrimonios/${n}.jpg" aria-label="${L("Ver foto", "View photo")}">
-            <img src="${B}assets/img/matrimonios/${n}.jpg" alt="" loading="lazy">
-          </button>`).join("");
-        const vids = (a.videos || []).length
-          ? a.videos.map(v => `<figure class="mt-vid reveal">${videoHTML(v.id, tx(v, "caption"))}<figcaption>${tx(v, "caption")}</figcaption></figure>`).join("")
-          : `<div class="mt-vid mt-vid-soon reveal"><span class="mt-vid-ico">${I.play}</span><b>${L("Video del encuentro", "Gathering video")}</b><small>${L("Próximamente", "Coming soon")}</small></div>`;
-        const more = (a.photos || []).length > 11;
-        return `
-          <article class="mt-album">
-            <header class="mt-album-head reveal"><span class="eyebrow">${tx(a, "date")}</span><h3>${L("«", "“")}${tx(a, "title")}${L("»", "”")}</h3><span class="mt-count">${(a.photos || []).length} ${L("fotos", "photos")}</span></header>
-            <div class="mt-album-grid">${vids}${photos}</div>
-            ${more ? `<button type="button" class="btn btn-outline mt-more" data-mt-more>${L("Ver todas las fotos", "See all photos")}</button>` : ""}
-          </article>`;
-      }).join("");
-      $$("[data-mt-more]", box).forEach(b => b.addEventListener("click", () => {
-        const al = b.closest(".mt-album");
-        al.classList.add("show-all");
-        $$(".is-more", al).forEach(p => p.classList.add("in"));
-        b.remove();
-      }));
-      initVideos(box);
-    });
 
     // Corazones que suben en la portada
     $$("[data-mt-hearts]").forEach(h => {
@@ -807,12 +781,91 @@
       h.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--l:${(i * 8.3 + 3) % 100}%; --s:${.6 + (i % 4) * .25}; --t:${9 + (i % 5) * 2}s; --d:-${i * 1.3}s"></i>`).join("");
     });
   }
+  /* ---------- Evangelismo (evangelismo.html): cintas de fotos en movimiento y anuncios de próximas salidas ---------- */
+  function renderEvangelism() {
+    const E = D.evangelism;
+    if (!E || !$(".ev-page")) return;
+    if (E.form) $$("[data-ev-form]").forEach(a => { a.href = E.form; a.target = "_blank"; a.rel = "noopener"; });
+
+    // Dos cintas de fotos que se mueven en sentidos opuestos (se repiten para que no se corten)
+    const all = (E.albums || []).flatMap(a => a.photos || []);
+    $$("[data-ev-strip]").forEach((s, si) => {
+      const list = all.filter((_, i) => i % 2 === si);
+      const cells = list.map(n => `<img src="${B}assets/img/evangelismo/${n}.jpg" alt="" loading="lazy">`).join("");
+      s.innerHTML = `<div class="ev-strip-in">${cells}${cells}</div>`;
+    });
+
+    // Próximas salidas: solo las que no han pasado; si no hay, una tarjeta para invitar
+    $$("[data-ev-news]").forEach(g => {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const next = (E.announcements || []).filter(a => { const [y, m, d] = a.date.split("-").map(Number); return new Date(y, m - 1, d) >= today; })
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const fmt = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(L("es-ES", "en-US"), { weekday: "long", day: "numeric", month: "long" }); };
+      const formHref = E.form || "contacto.html";
+      const ext = E.form ? ' target="_blank" rel="noopener"' : "";
+      g.innerHTML = next.length ? next.map((a, i) => {
+        const [, m, d] = a.date.split("-").map(Number);
+        const mon = new Date(2000, m - 1, 1).toLocaleDateString(L("es-ES", "en-US"), { month: "short" }).replace(".", "");
+        return `<article class="ev-news tilt reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}">
+          ${a.photo ? `<img src="${asset(a.photo)}" alt="" loading="lazy">` : ""}
+          <div class="ev-news-date"><b>${d}</b><small>${mon}</small></div>
+          <div class="ev-news-body"><span class="ev-news-tag">${L("Próxima salida", "Next outreach")}</span>
+            <h3>${tx(a, "title")}</h3>
+            <p class="ev-news-when"><span>${fmt(a.date)}</span>${a.time ? " · " + a.time : ""}${tx(a, "place") ? "<br>" + tx(a, "place") : ""}</p>
+            ${tx(a, "text") ? `<p>${tx(a, "text")}</p>` : ""}
+            <a class="btn btn-gold" href="${formHref}"${ext}>${L("Quiero ir", "I want to go")}</a></div>
+          <span class="glare" aria-hidden="true"></span>
+        </article>`;
+      }).join("") : `
+        <article class="ev-news ev-news-soon reveal">
+          <div class="ev-news-date"><span>${I.calendar}</span></div>
+          <div class="ev-news-body"><span class="ev-news-tag">${L("Próxima salida", "Next outreach")}</span>
+            <h3>${L("Muy pronto anunciaremos la fecha", "We'll announce the date very soon")}</h3>
+            <p>${L("Únete al equipo y te avisamos de la próxima salida.", "Join the team and we'll let you know about the next outreach.")}</p>
+            <a class="btn btn-gold" href="${formHref}"${ext}>${L("Únete al equipo", "Join the team")}</a></div>
+        </article>`;
+    });
+  }
+  /* ---------- Álbumes de fotos y videos (Matrimonios, Evangelismo…): data-albums="mat" o "ev" ---------- */
+  function renderAlbums() {
+    // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
+  $$("[data-albums]").forEach(box => {
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"] }[box.dataset.albums];
+    if (!src || !src[0]) return;
+    const [data, dir] = src;
+    box.innerHTML = (data.albums || []).map((a, ai) => {
+      // cuántas fotos se ven al inicio para llenar las filas: 11 si hay una tarjeta de video, 13 si no
+      const cut = (a.videos || []).length || box.dataset.albums === "mat" ? 11 : 13;
+      const photos = (a.photos || []).map((n, i) => `
+        <button type="button" class="mt-ph reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}${i >= cut ? " is-more" : ""}" data-lightbox="${B}assets/img/${dir}/${n}.jpg" aria-label="${L("Ver foto", "View photo")}">
+          <img src="${B}assets/img/${dir}/${n}.jpg" alt="" loading="lazy">
+        </button>`).join("");
+      const vids = (a.videos || []).length
+        ? a.videos.map(v => `<figure class="mt-vid reveal">${v.file ? `<video class="mt-file" src="${asset(v.file)}" ${v.poster ? `poster="${asset(v.poster)}"` : ""} controls playsinline preload="none"></video>` : videoHTML(v.id, tx(v, "caption"))}<figcaption>${tx(v, "caption")}</figcaption></figure>`).join("")
+        : box.dataset.albums !== "mat" ? "" : `<div class="mt-vid mt-vid-soon reveal"><span class="mt-vid-ico">${I.play}</span><b>${L("Video del encuentro", "Gathering video")}</b><small>${L("Próximamente", "Coming soon")}</small></div>`;
+      const more = (a.photos || []).length > cut;
+      return `
+        <article class="mt-album">
+          <header class="mt-album-head reveal"><span class="eyebrow">${tx(a, "date")}</span><h3>${L("«", "“")}${tx(a, "title")}${L("»", "”")}</h3><span class="mt-count">${(a.photos || []).length} ${L("fotos", "photos")}</span></header>
+          <div class="mt-album-grid">${vids}${photos}</div>
+          ${more ? `<button type="button" class="btn btn-outline mt-more" data-mt-more>${L("Ver todas las fotos", "See all photos")}</button>` : ""}
+        </article>`;
+    }).join("");
+    $$("[data-mt-more]", box).forEach(b => b.addEventListener("click", () => {
+      const al = b.closest(".mt-album");
+      al.classList.add("show-all");
+      $$(".is-more", al).forEach(p => p.classList.add("in"));
+      b.remove();
+    }));
+    initVideos(box);
+  });
+  }
   /* ---------- Historias o testimonios (Jóvenes Adultos, Matrimonios): data-stories="ya" o "mat" ---------- */
   function renderStories() {
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1241,7 +1294,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
@@ -1696,6 +1749,8 @@
   renderYouth();
   renderYA();
   renderMarriage();
+  renderEvangelism();
+  renderAlbums();
   renderStories();
   renderUpcoming();
   renderMonthTheme();
