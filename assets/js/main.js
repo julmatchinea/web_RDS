@@ -749,20 +749,82 @@
       g.innerHTML = cards.join("");
     });
 
+  }
+  /* ---------- Matrimonios (matrimonios.html): camino de 4 etapas y álbumes de fotos y videos ---------- */
+  function renderMarriage() {
+    const M = D.marriage;
+    if (!M || !$(".mt-page")) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Camino del matrimonio: al tocar una etapa se muestra su detalle; si nadie toca, avanza sola
+    $$("[data-mt-path]").forEach(box => {
+      const steps = $$(".mt-step", box), panels = $$(".mt-panel", box);
+      let k = 0, touched = false;
+      const show = i => {
+        k = i;
+        steps.forEach((s, j) => { s.classList.toggle("is-on", j === i); s.classList.toggle("is-done", j < i); s.setAttribute("aria-selected", j === i); });
+        panels.forEach((p, j) => p.classList.toggle("is-on", j === i));
+        box.style.setProperty("--p", i / (steps.length - 1));
+      };
+      steps.forEach((s, i) => s.addEventListener("click", () => { touched = true; show(i); }));
+      show(0);
+      if (!still) setInterval(() => {
+        const r = box.getBoundingClientRect();
+        if (!touched && !document.hidden && r.bottom > 0 && r.top < innerHeight) show((k + 1) % steps.length);
+      }, 4500);
+    });
+
+    // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
+    $$("[data-mt-albums]").forEach(box => {
+      box.innerHTML = (M.albums || []).map((a, ai) => {
+        const photos = (a.photos || []).map((n, i) => `
+          <button type="button" class="mt-ph reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}${i >= 11 ? " is-more" : ""}" data-lightbox="${B}assets/img/matrimonios/${n}.jpg" aria-label="${L("Ver foto", "View photo")}">
+            <img src="${B}assets/img/matrimonios/${n}.jpg" alt="" loading="lazy">
+          </button>`).join("");
+        const vids = (a.videos || []).length
+          ? a.videos.map(v => `<figure class="mt-vid reveal">${videoHTML(v.id, tx(v, "caption"))}<figcaption>${tx(v, "caption")}</figcaption></figure>`).join("")
+          : `<div class="mt-vid mt-vid-soon reveal"><span class="mt-vid-ico">${I.play}</span><b>${L("Video del encuentro", "Gathering video")}</b><small>${L("Próximamente", "Coming soon")}</small></div>`;
+        const more = (a.photos || []).length > 11;
+        return `
+          <article class="mt-album">
+            <header class="mt-album-head reveal"><span class="eyebrow">${tx(a, "date")}</span><h3>${L("«", "“")}${tx(a, "title")}${L("»", "”")}</h3><span class="mt-count">${(a.photos || []).length} ${L("fotos", "photos")}</span></header>
+            <div class="mt-album-grid">${vids}${photos}</div>
+            ${more ? `<button type="button" class="btn btn-outline mt-more" data-mt-more>${L("Ver todas las fotos", "See all photos")}</button>` : ""}
+          </article>`;
+      }).join("");
+      $$("[data-mt-more]", box).forEach(b => b.addEventListener("click", () => {
+        const al = b.closest(".mt-album");
+        al.classList.add("show-all");
+        $$(".is-more", al).forEach(p => p.classList.add("in"));
+        b.remove();
+      }));
+      initVideos(box);
+    });
+
+    // Corazones que suben en la portada
+    $$("[data-mt-hearts]").forEach(h => {
+      if (still) return;
+      h.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--l:${(i * 8.3 + 3) % 100}%; --s:${.6 + (i % 4) * .25}; --t:${9 + (i % 5) * 2}s; --d:-${i * 1.3}s"></i>`).join("");
+    });
+  }
+  /* ---------- Historias o testimonios (Jóvenes Adultos, Matrimonios): data-stories="ya" o "mat" ---------- */
+  function renderStories() {
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
-    $$("[data-ya-stories]").forEach(box => {
-      const list = Y.testimonies || [];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $$("[data-stories]").forEach(box => {
+      const src = { ya: D.youngAdults, mat: D.marriage }[box.dataset.stories];
+      const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
         box.innerHTML = `
           <div class="ya-story ya-story-invite reveal">
             <span class="ya-quote-mark" aria-hidden="true">“</span>
-            <h3>${L("Tu historia puede inspirar a otros.", "Your story can inspire others.")}</h3>
-            <p>${L("¿Qué ha hecho Dios en tu vida? Cuéntanos y, con tu permiso, la compartiremos aquí.", "What has God done in your life? Tell us and, with your permission, we'll share it here.")}</p>
+            <h3>${box.dataset.inviteH || L("Tu historia puede inspirar a otros.", "Your story can inspire others.")}</h3>
+            <p>${box.dataset.inviteP || L("¿Qué ha hecho Dios en tu vida? Cuéntanos y, con tu permiso, la compartiremos aquí.", "What has God done in your life? Tell us and, with your permission, we'll share it here.")}</p>
             <a class="btn btn-gold" href="contacto.html">${L("Comparte tu historia", "Share your story")}</a>
           </div>
-          <div class="ya-story ya-story-soon reveal reveal-d1"><span class="ya-quote-mark" aria-hidden="true">“</span><b>${L("Próximamente", "Coming soon")}</b><small>${L("Historias de nuestros jóvenes adultos", "Stories from our young adults")}</small></div>
-          <div class="ya-story ya-story-soon reveal reveal-d2"><span class="ya-quote-mark" aria-hidden="true">“</span><b>${L("Próximamente", "Coming soon")}</b><small>${L("Historias de nuestros jóvenes adultos", "Stories from our young adults")}</small></div>`;
+          <div class="ya-story ya-story-soon reveal reveal-d1"><span class="ya-quote-mark" aria-hidden="true">“</span><b>${L("Próximamente", "Coming soon")}</b><small>${box.dataset.soon || L("Historias de nuestros jóvenes adultos", "Stories from our young adults")}</small></div>
+          <div class="ya-story ya-story-soon reveal reveal-d2"><span class="ya-quote-mark" aria-hidden="true">“</span><b>${L("Próximamente", "Coming soon")}</b><small>${box.dataset.soon || L("Historias de nuestros jóvenes adultos", "Stories from our young adults")}</small></div>`;
         return;
       }
       box.innerHTML = list.map((t, i) => `
@@ -772,7 +834,7 @@
           <blockquote>${tx(t, "text")}</blockquote>
           <figcaption><b>${t.name}</b>${tx(t, "detail") ? `<small>${tx(t, "detail")}</small>` : ""}</figcaption>
         </figure>`).join("");
-      const arrows = $("[data-ya-arrows]");
+      const arrows = box.parentElement.querySelector("[data-ya-arrows]");
       if (arrows && list.length > 1) {
         arrows.hidden = false;
         $$("button", arrows).forEach(b => b.addEventListener("click", () => {
@@ -1179,7 +1241,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
@@ -1633,6 +1695,8 @@
   renderAbout();
   renderYouth();
   renderYA();
+  renderMarriage();
+  renderStories();
   renderUpcoming();
   renderMonthTheme();
   initCalendar();

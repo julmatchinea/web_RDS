@@ -2274,3 +2274,144 @@ a.ya-card:hover .ya-go { transform: translateX(4px); background: var(--gold); }
   .ya-tag, .ya-story-soon { animation: none; }
   .ya-pill, .ya-pill img, .ya-pill p, .ya-words li { transition: none; }
 }
+
+/* ===================== MATRIMONIOS (matrimonios.html) ===================== */
+.mt-hero { overflow: hidden; background: radial-gradient(ellipse at 85% 30%, rgba(214, 40, 57, .45), transparent 55%), linear-gradient(150deg, #071530 0%, #0b1f44 50%, #2a0c22 100%); color: #fff; padding: clamp(6.5rem, 12vw, 9rem) 0 clamp(4rem, 8vw, 6rem); min-height: min(92vh, 860px); display: flex; align-items: center; }
+.mt-hero-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.mt-hero h1 { color: #fff; font-size: clamp(2.5rem, 6vw, 4.9rem); line-height: 1.02; letter-spacing: -.04em; margin: 1.2rem 0; }
+.mt-hero h1 em { display: block; font-style: normal; background: linear-gradient(100deg, #ff9aa8, var(--rds-red) 55%, var(--gold-300)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mt-hero .lead { color: rgba(255, 255, 255, .82); max-width: 44ch; }
+.mt-hero .hero-ctas { margin-top: 1.6rem; }
+.mt-hero .btn-outline, .mt-cta .btn-outline { color: #fff; }
+.mt-arch { position: relative; justify-self: center; width: min(100%, 420px); }
+.mt-arch-photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; overflow: hidden; border: 6px solid rgba(255, 255, 255, .1); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 183, 3, .35), 0 0 60px -10px rgba(214, 40, 57, .55); }
+.mt-arch-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.mt-arch-photo img.cy { opacity: 0; transform: scale(1.05); transition: opacity 1.3s ease, transform 6s ease; }
+.mt-arch-photo img.cy.on { opacity: 1; transform: scale(1); }
+.mt-ring { position: absolute; right: -14px; bottom: 34px; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--gold); color: var(--navy-900); box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .6); animation: yaFloat 5s ease-in-out infinite; }
+.mt-ring svg { width: 34px; height: 34px; }
+.mt-hearts { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.mt-hearts i { position: absolute; bottom: -40px; left: var(--l); width: 22px; height: 22px; transform: scale(var(--s)); opacity: 0; animation: mtRise var(--t) linear infinite; animation-delay: var(--d); }
+.mt-hearts i::before, .mt-hearts i::after { content: ""; position: absolute; top: 0; width: 12px; height: 19px; border-radius: 12px 12px 0 0; background: rgba(255, 110, 130, .55); }
+.mt-hearts i::before { left: 11px; transform: rotate(-45deg); transform-origin: 0 100%; }
+.mt-hearts i::after { left: -1px; transform: rotate(45deg); transform-origin: 100% 100%; }
+@keyframes mtRise { 0% { transform: translateY(0) scale(var(--s)); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-110vh) translateX(30px) scale(var(--s)); opacity: 0; } }
+
+/* Propósito y visión */
+.mt-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.6rem); line-height: 1.25; letter-spacing: -.02em; color: var(--navy-900); max-width: 30ch; margin: 0 auto clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+.mt-big em { font-style: normal; color: var(--rds-red); }
+.mt-pv { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.mt-pv-card { position: relative; padding: clamp(1.8rem, 3vw, 2.6rem); border-radius: 24px; background: var(--gray-50); border: 1px solid var(--line); }
+.mt-pv-card p { font-size: 1.1rem; line-height: 1.6; margin: .5rem 0 0; color: var(--ink); }
+.mt-pv-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--rds-red); color: #fff; margin-bottom: 1rem; }
+.mt-pv-dark { background: var(--navy-900); border-color: transparent; }
+.mt-pv-dark p { color: #fff; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.mt-pv-dark .eyebrow { color: var(--gold-300); }
+.mt-pv-dark .mt-pv-ico { background: var(--gold); color: var(--navy-900); }
+
+/* Camino: 4 etapas */
+.mt-path { --p: 0; background: #fff; border-radius: 26px; box-shadow: var(--shadow); padding: clamp(1.4rem, 3vw, 2.4rem); }
+.mt-steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.8rem; }
+.mt-steps::before, .mt-steps::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 26px; height: 4px; border-radius: 4px; background: var(--gray-100); }
+.mt-steps::after { right: auto; width: calc(75% * var(--p)); background: linear-gradient(90deg, var(--rds-red), var(--gold)); transition: width .8s var(--ease); }
+.mt-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .55rem; background: none; border: 0; cursor: pointer; font: 700 1rem var(--font-display); color: var(--ink-2); padding: 0; }
+.mt-step span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 3px solid var(--gray-100); font-size: 1.2rem; color: var(--ink-2); transition: all .4s var(--ease); }
+.mt-step.is-done span { border-color: var(--rds-red); color: var(--rds-red); }
+.mt-step.is-on { color: var(--navy-900); }
+.mt-step.is-on span { background: var(--rds-red); border-color: var(--rds-red); color: #fff; transform: scale(1.12); box-shadow: 0 0 0 8px rgba(214, 40, 57, .15); }
+.mt-panels { display: grid; }
+.mt-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .5s, transform .5s var(--ease), visibility .5s; display: grid; grid-template-columns: 1fr 1.2fr; grid-template-rows: auto 1fr; gap: 1rem 2rem; align-items: start; background: var(--gray-50); border-radius: 18px; padding: clamp(1.3rem, 3vw, 2rem); }
+.mt-panel.is-on { opacity: 1; visibility: visible; transform: none; }
+.mt-panel h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; color: var(--navy-900); }
+.mt-panel p { grid-column: 1; align-self: start; margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+.mt-panel ul { grid-column: 2; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.mt-panel li { position: relative; padding: .75rem 1rem .75rem 2.6rem; background: #fff; border-radius: 12px; font-weight: 600; color: var(--ink); }
+.mt-panel li::before { content: "♥"; position: absolute; left: 1rem; color: var(--rds-red); }
+
+/* Talleres */
+.mt-workshops { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.mt-ws { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; padding: clamp(1.5rem, 3vw, 2.2rem); border-radius: 24px; color: #fff; background: linear-gradient(145deg, var(--rds-red), #8f1430); box-shadow: 0 30px 60px -30px rgba(143, 20, 48, .7); }
+.mt-ws-blue { background: linear-gradient(145deg, var(--royal), var(--navy-900)); box-shadow: 0 30px 60px -30px rgba(11, 31, 68, .7); }
+.mt-ws-month { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 92px; height: 104px; border-radius: 18px; background: #fff; color: var(--navy-900); text-align: center; }
+.mt-ws-month b { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; color: var(--rds-red); }
+.mt-ws-blue .mt-ws-month b { color: var(--royal); }
+.mt-ws-month small { font-size: .68rem; font-weight: 700; line-height: 1.2; margin-top: .35rem; padding: 0 .3rem; }
+.mt-ws h3 { color: #fff; font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 0 0 .4rem; }
+.mt-ws p { color: rgba(255, 255, 255, .85); margin: 0 0 1rem; }
+.mt-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.mt-chips li { font-size: .82rem; font-weight: 600; padding: .35rem .75rem; border-radius: 999px; background: rgba(255, 255, 255, .15); border: 1px solid rgba(255, 255, 255, .25); }
+.mt-note { margin: 1.4rem 0 0; color: var(--ink-2); text-align: center; }
+.mt-note a { color: var(--rds-red); font-weight: 700; }
+
+/* Cómo los acompañamos */
+.mt-care { overflow: hidden; background: #0b1736; color: #fff; }
+.mt-care .yt-head h2 { color: #fff; }
+.mt-care .yt-head h2 em { background: linear-gradient(100deg, #ff9aa8, var(--gold-300)); -webkit-background-clip: text; background-clip: text; }
+.mt-care .eyebrow { color: var(--gold-300); }
+.mt-care-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.mt-care-card { padding: 1.6rem 1.4rem; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(6px); transition: transform .35s var(--ease), background .35s, border-color .35s; }
+.mt-care-card:hover { transform: translateY(-6px); background: rgba(255, 255, 255, .1); border-color: rgba(255, 183, 3, .5); }
+.mt-care-card > span { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: rgba(214, 40, 57, .9); color: #fff; margin-bottom: 1rem; }
+.mt-care-card h3 { color: #fff; font-size: 1.15rem; margin: 0 0 .45rem; }
+.mt-care-card p { color: rgba(255, 255, 255, .78); margin: 0; font-size: .95rem; }
+.mt-care-cta { justify-content: center; margin-top: 2rem; }
+
+/* Álbumes */
+.mt-album + .mt-album { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.mt-album-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin-bottom: 1.3rem; }
+.mt-album-head .eyebrow { width: 100%; }
+.mt-album-head h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0; color: var(--navy-900); }
+.mt-count { font-size: .85rem; font-weight: 700; color: var(--rds-red); background: rgba(214, 40, 57, .1); padding: .25rem .7rem; border-radius: 999px; }
+.mt-album-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; grid-auto-flow: dense; gap: 14px; }
+.mt-ph { position: relative; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--gray-100); }
+.mt-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .8s var(--ease); }
+.mt-ph:hover img { transform: scale(1.07); }
+.mt-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(214, 40, 57, .35)); opacity: 0; transition: opacity .4s; }
+.mt-ph:hover::after { opacity: 1; }
+.mt-album-grid > .mt-ph { grid-row: span 2; }
+.mt-album-grid > .mt-ph:nth-of-type(1), .mt-album-grid > .mt-ph:nth-of-type(4), .mt-album-grid > .mt-ph:nth-of-type(7) { grid-column: span 2; }
+.mt-ph.is-more { display: none; }
+.mt-album.show-all .mt-ph.is-more { display: block; }
+.mt-vid { grid-column: span 2; grid-row: span 2; margin: 0; border-radius: 16px; overflow: hidden; background: var(--navy-900); display: flex; flex-direction: column; }
+.mt-vid figcaption { color: #fff; font-weight: 600; padding: .7rem 1rem; }
+.mt-vid > :first-child { flex: 1; }
+.mt-vid-soon { align-items: center; justify-content: center; gap: .35rem; text-align: center; color: #fff; background: linear-gradient(135deg, var(--navy-900), #3a0d24); position: relative; overflow: hidden; }
+.mt-vid-soon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .08) 50%, transparent 70%); background-size: 250% 100%; animation: ytShine 3s linear infinite; }
+.mt-vid-ico { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--rds-red); margin-bottom: .5rem; box-shadow: 0 0 0 10px rgba(214, 40, 57, .2); }
+.mt-vid-soon b { font-family: var(--font-display); font-size: 1.15rem; }
+.mt-vid-soon small { color: var(--gold-300); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
+.mt-more { display: table; margin: 1.6rem auto 0; }
+
+/* Pastores sin foto: monograma */
+.mt-mono { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; aspect-ratio: 4 / 3.6; border-radius: var(--radius); background: radial-gradient(circle at 30% 20%, rgba(214, 40, 57, .55), transparent 60%), var(--navy-900); color: #fff; box-shadow: 18px 18px 0 var(--gold); }
+.mt-mono span { color: var(--gold-300); }
+.mt-mono span svg { width: 54px; height: 54px; }
+.mt-mono b { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 4.6rem); letter-spacing: -.04em; line-height: 1; }
+.mt-mono small { letter-spacing: .35em; text-transform: uppercase; font-weight: 700; color: rgba(255, 255, 255, .7); }
+.mt-cta { background: radial-gradient(ellipse at 50% 120%, rgba(214, 40, 57, .55), transparent 60%), #0b1736; }
+.mt-cta h2 span { background: linear-gradient(100deg, #ff9aa8, var(--rds-red) 50%, var(--gold-300)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1000px) {
+  .mt-hero-in, .mt-pv, .mt-workshops { grid-template-columns: 1fr; }
+  .mt-arch { width: min(100%, 360px); }
+  .mt-care-grid { grid-template-columns: 1fr 1fr; }
+  .mt-album-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .mt-panel { grid-template-columns: 1fr; }
+  .mt-panel ul { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .mt-step { font-size: .78rem; }
+  .mt-step span { width: 44px; height: 44px; font-size: 1rem; }
+  .mt-steps::before, .mt-steps::after { top: 20px; }
+  .mt-care-grid { grid-template-columns: 1fr; }
+  .mt-ws { grid-template-columns: 1fr; }
+  .mt-ws-month { flex-direction: row; gap: .6rem; width: auto; height: auto; padding: .6rem 1rem; justify-self: start; }
+  .mt-ws-month small { margin: 0; }
+  .mt-album-grid { grid-auto-rows: 150px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-ring, .mt-vid-soon::before { animation: none; }
+  .mt-panel, .mt-steps::after { transition: none; }
+}
+.mt-vid-soon > .mt-vid-ico { flex: none; }
+.mt-vid-ico svg { width: 26px; height: 26px; margin-left: 3px; }

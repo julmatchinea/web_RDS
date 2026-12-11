@@ -330,7 +330,7 @@ window.RDS = {
       desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida.", desc_en: "Women growing together in faith, prayer and purpose, supporting each other in every season of life." },
     { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/equipo/equipo-01.jpg",
       desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad.", desc_en: "Men grounded in the Word, leaders at home and servants in their community." },
-    { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo",
+    { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html",
       desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas.", desc_en: "We strengthen marriages with biblical principles, counseling and fellowship between couples." },
     { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karen Hernández", photo: "assets/img/equipo/equipo-06.jpg",
       desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo.", desc_en: "We go out to the streets and our community to share the good news of Jesus Christ." },
@@ -396,6 +396,28 @@ window.RDS = {
         text: "Momentos especiales durante el año para crecer y compartir.", text_en: "Special moments throughout the year to grow and spend time together." },
       { icon: "ig", title: "En línea", title_en: "Online", href: "https://www.instagram.com/iglesiardsag/",
         text: "Síguenos y comparte con tus amigos lo que Dios está haciendo.", text_en: "Follow us and share with your friends what God is doing." }
+    ],
+    testimonies: []
+  },
+
+  /* MATRIMONIOS (matrimonios.html)
+     - hero: fotos de la portada (carpeta assets/img/matrimonios), cambian solas.
+     - albums: cada encuentro o taller es un álbum de fotos y videos. Para añadir uno nuevo, copia el bloque:
+         { title: "Renovando el Pacto", title_en: "Renewing the Covenant", date: "Febrero 2027", date_en: "February 2027",
+           photos: ["taller27-01", "taller27-02"],          ← nombres de las fotos en assets/img/matrimonios (sin .jpg)
+           videos: [{ id: "códigoDeYouTube", caption: "Resumen", caption_en: "Highlights" }] }
+       El álbum más nuevo va primero. Si no tiene videos, se ve la tarjeta "Video: próximamente".
+     - testimonies: historias reales de parejas (con su permiso). Mientras esté vacío se ve la invitación a compartir.
+         { name: "Carlos y Ana", detail: "15 años de casados", detail_en: "Married 15 years", text: "…", text_en: "…",
+           photo: "assets/img/matrimonios/historia-01.jpg" }   ← o  video: "códigoDeYouTube" */
+  marriage: {
+    hero: ["pareja-12", "pareja-03", "pareja-14", "pareja-07", "pareja-15", "pareja-09"],
+    albums: [
+      { title: "El amor puede permanecer", title_en: "Love can last", date: "Encuentro de Matrimonios", date_en: "Marriage gathering",
+        photos: ["escenario", "pareja-12", "pareja-01", "grupo", "pareja-03", "pareja-09", "confraternidad", "pareja-14", "pareja-05",
+                 "pareja-02", "pareja-11", "pareja-07", "pareja-04", "pareja-06", "pareja-08", "pareja-10", "pareja-13", "pareja-15",
+                 "pareja-16", "pareja-17", "pareja-18"],
+        videos: [] }
     ],
     testimonies: []
   },
