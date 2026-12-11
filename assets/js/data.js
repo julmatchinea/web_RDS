@@ -249,7 +249,9 @@ window.RDS = {
     mca: "https://www.millenniumchristian.academy",
     /* Formulario de registro del Ministerio de Niños (Breeze). El código QR de ninos.html abre este mismo formulario. */
     kidsForm: "https://rosadesaronassemblyofgod.breezechms.com/form/f4e30f",
-    discipleshipForm: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad88486"
+    discipleshipForm: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad88486",
+    /* Formulario "Ministry Of Youth" (Breeze) del Ministerio de Jóvenes */
+    youthForm: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad8842"
   },
 
   /* day: 0 = domingo … 6 = sábado · hora en formato 24h · dur en minutos */
@@ -319,7 +321,7 @@ window.RDS = {
       desc: "Discípulos que hacen discípulos: Nivel 1 Primeros Pasos, Nivel 2 Expansión y Servicio, y la Escuela de Servidores.", desc_en: "Disciples who make disciples: Level 1 First Steps, Level 2 Expansion and Service, and the School of Servants." },
     { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html", photo: "assets/img/equipo/equipo-14.jpg",
       desc: "Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.", desc_en: "A safe, joy-filled place where kids, from babies to 5th grade, get to know Jesus every Sunday and Wednesday." },
-    { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", photo: "assets/img/equipo/equipo-03.jpg",
+    { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", page: "jovenes.html", photo: "assets/img/equipo/equipo-03.jpg",
       desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma.", desc_en: "A generation passionate about God: worship, the Word and friendships that transform." },
     { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jhoel & Joanna Patterson", photo: "assets/img/equipo/equipo-04.jpg",
       desc: "Comunidad para jóvenes adultos que buscan crecer en su fe, su propósito y sus relaciones.", desc_en: "A community for young adults who want to grow in their faith, purpose and relationships." },
@@ -351,6 +353,24 @@ window.RDS = {
        photo: "assets/img/testimonios/ana-luis.jpg",   // o video: "códigoDeYouTube"
        text: "Párrafo corto del testimonio…", text_en: "Short paragraph…" }, */
   testimonies: [],
+
+  /* Jóvenes (jovenes.html)
+     meet: día y hora de la reunión semanal (vacío = no se muestra). Ej.: "Viernes · 7:30 PM"
+     stack: fotos de la portada (assets/img/jovenes/), se barajan como fotos instantáneas.
+     moments: tarjetas de "Momentos". Agrega fotos o videos reales (con permiso de los padres si son menores):
+       { photo: "assets/img/jovenes/momento-01.jpg", caption: "Retiro 2027", caption_en: "2027 Retreat" }
+       { video: "códigoDeYouTube", caption: "…", caption_en: "…" }
+     Mientras haya pocas, se completan con tarjetas de "Próximamente" hasta llenar las filas. */
+  youth: {
+    meet: "", meet_en: "",
+    stack: ["foto-01", "foto-02", "foto-03", "foto-05", "foto-04"],
+    moments: [
+      { photo: "assets/img/jovenes/foto-03.jpg", caption: "Adoración", caption_en: "Worship" },
+      { photo: "assets/img/jovenes/foto-02.jpg", caption: "La Palabra", caption_en: "The Word" },
+      { photo: "assets/img/jovenes/foto-05.jpg", caption: "Encuentro con Dios", caption_en: "Meeting God" },
+      { photo: "assets/img/jovenes/foto-01.jpg", caption: "Amistad", caption_en: "Friendship" }
+    ]
+  },
 
   /* Liderazgo */
   seniorPastors: { name: "Dr. Rev. Jimiro & Lucy Feliciano", role: "Pastores Principales", role_en: "Senior Pastors" },

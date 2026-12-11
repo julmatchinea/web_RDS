@@ -612,6 +612,85 @@
     });
     initVideos(document);
   }
+  /* ---------- Jóvenes (jovenes.html): palabra que cambia, fotos instantáneas, tarjetas que giran y Momentos ---------- */
+  function renderYouth() {
+    const Y = D.youth;
+    if (!Y || !$(".yt-page")) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Reunión semanal (solo si data.js la tiene)
+    $$("[data-yt-meet]").forEach(el => { const m = tx(Y, "meet"); if (m) { el.querySelector("b").textContent = m; el.hidden = false; } });
+    $$("[data-yt-form]").forEach(a => { a.href = D.links.youthForm; a.target = "_blank"; a.rel = "noopener"; });
+
+    // Palabra que cambia en el título: "Una generación que adora / crece / conecta / impacta"
+    $$("[data-yt-rotate]").forEach(el => {
+      const words = el.dataset.ytRotate.split("|");
+      el.innerHTML = words.map((w, i) => `<span class="${i ? "" : "on"}">${w}</span>`).join("");
+      if (still) return;
+      let k = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        const s = el.children; s[k].classList.replace("on", "off") || s[k].classList.add("off");
+        const p = k; setTimeout(() => s[p].classList.remove("off"), 700);
+        k = (k + 1) % s.length; s[k].classList.add("on");
+      }, 2400);
+    });
+
+    // Fotos instantáneas que se barajan: la de arriba se va al fondo (cada 3.5 s o al tocarlas)
+    $$("[data-yt-stack]").forEach(st => {
+      const caps = (st.dataset.caps || "").split("|");
+      st.innerHTML = Y.stack.map((n, i) => `
+        <figure class="yt-pol" style="--r:${[-6, 5, -2, 7, -4][i % 5]}deg">
+          <img src="${B}assets/img/jovenes/${n}.jpg" alt="" ${i > 1 ? 'loading="lazy"' : ""}>
+          <figcaption>${caps[i % caps.length] || ""}</figcaption>
+        </figure>`).join("");
+      const cards = $$(".yt-pol", st);
+      let order = cards.map((_, i) => i);
+      const lay = () => order.forEach((c, pos) => { cards[c].style.zIndex = cards.length - pos; cards[c].dataset.pos = pos; });
+      lay();
+      const next = () => {
+        const top = cards[order[0]];
+        top.classList.add("fly");
+        setTimeout(() => { top.classList.remove("fly"); order.push(order.shift()); lay(); }, 520);
+      };
+      st.addEventListener("click", next);
+      st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
+      if (!still) setInterval(() => { const r = st.getBoundingClientRect(); if (!document.hidden && r.bottom > 0 && r.top < innerHeight) next(); }, 3500);
+    });
+
+    // Tarjetas que giran: al pasar el ratón o al tocarlas
+    $$(".yt-flip").forEach(c => {
+      const t = () => c.classList.toggle("is-flipped");
+      c.addEventListener("click", t);
+      c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+    });
+
+    // Momentos: fotos o videos reales; se completa con tarjetas "Próximamente" hasta 8
+    $$("[data-yt-moments]").forEach(g => {
+      const list = Y.moments || [];
+      const real = list.map((m, i) => {
+        const cap = tx(m, "caption");
+        const media = m.video ? videoHTML(m.video, cap) : `<img src="${asset(m.photo)}" alt="${cap}" loading="lazy">`;
+        return `<figure class="yt-mo tilt reveal ${i % 4 ? "reveal-d" + (i % 4) : ""}"${m.video ? "" : ` data-lightbox="${asset(m.photo)}"`}>${media}<figcaption>${cap}</figcaption><span class="glare" aria-hidden="true"></span></figure>`;
+      });
+      const soon = [L("Retiros", "Retreats"), L("Noches de adoración", "Worship nights"), L("Alcance", "Outreach"), L("Grupos pequeños", "Small groups"), L("Eventos", "Events"), L("Campamento", "Camp"), L("Servicio", "Service"), L("Amigos", "Friends")];
+      // en computadora la 1.ª foto ocupa 2 filas y la 4.ª dos columnas: se completa hasta llenar filas de 4
+      const cells = real.length + (real.length >= 1 ? 1 : 0) + (real.length >= 4 ? 1 : 0);
+      const extra = Math.min(soon.length, Math.max(12, Math.ceil(cells / 4) * 4) - cells);
+      const empty = soon.slice(0, extra).map((s, i) => `
+        <figure class="yt-mo yt-mo-soon reveal ${(real.length + i) % 4 ? "reveal-d" + ((real.length + i) % 4) : ""}">
+          <span class="yt-mo-ico">${I.camera}</span><b>${s}</b><small>${L("Próximamente", "Coming soon")}</small>
+        </figure>`);
+      g.innerHTML = real.concat(empty).join("");
+    });
+
+    // Luz que sigue al dedo o al ratón en las secciones oscuras
+    if (!still) $$(".yt-glow").forEach(s => s.addEventListener("pointermove", e => {
+      const r = s.getBoundingClientRect();
+      s.style.setProperty("--mx", `${e.clientX - r.left}px`); s.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }));
+    initVideos(document);
+  }
   function initials(name) {
     return name.replace(/(Dr\.|Rev\.|Evang\.|Pastores)/g, "").trim().split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join("");
   }
@@ -1460,6 +1539,7 @@
   renderMinistries();
   renderTeam();
   renderAbout();
+  renderYouth();
   renderUpcoming();
   renderMonthTheme();
   initCalendar();
