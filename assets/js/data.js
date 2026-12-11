@@ -234,6 +234,7 @@ window.RDS = {
   // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)
   minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-08", "portada-06", "portada-07", "portada-09"],
   aboutHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06"],
+  yaHero: ["portada-01", "portada-02", "portada-03", "portada-04"],
   aboutStory: ["historia-01", "historia-02", "historia-03", "historia-04", "historia-05", "historia-06", "historia-07"],
   // Turkey Drive a la comunidad, noviembre 2026 (assets/img/comunidad)
   giveServe: ["turkey-01", "turkey-08", "turkey-07", "turkey-04", "turkey-09"],
@@ -323,7 +324,7 @@ window.RDS = {
       desc: "Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.", desc_en: "A safe, joy-filled place where kids, from babies to 5th grade, get to know Jesus every Sunday and Wednesday." },
     { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", page: "jovenes.html", photo: "assets/img/equipo/equipo-03.jpg",
       desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma.", desc_en: "A generation passionate about God: worship, the Word and friendships that transform." },
-    { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jhoel & Joanna Patterson", photo: "assets/img/equipo/equipo-04.jpg",
+    { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jael & Johana Paterson", leaders_en: "Jael & Johana Paterson", page: "jovenes-adultos.html", photo: "assets/img/equipo/equipo-04.jpg",
       desc: "Comunidad para jóvenes adultos que buscan crecer en su fe, su propósito y sus relaciones.", desc_en: "A community for young adults who want to grow in their faith, purpose and relationships." },
     { key: "damas", name: "Damas", name_en: "Women", icon: "heart", leaders: "Yajaira Burgos", photo: "assets/img/equipo/equipo-02.jpg",
       desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida.", desc_en: "Women growing together in faith, prayer and purpose, supporting each other in every season of life." },
@@ -362,7 +363,7 @@ window.RDS = {
        { video: "códigoDeYouTube", caption: "…", caption_en: "…" }
      Mientras haya pocas, se completan con tarjetas de "Próximamente" hasta llenar las filas. */
   youth: {
-    meet: "", meet_en: "",
+    meet: "Miércoles · 7:30 pm · Gimnasio de la iglesia", meet_en: "Wednesdays · 7:30 PM · Church gym",
     stack: ["foto-01", "foto-02", "foto-03", "foto-05", "foto-04"],
     moments: [
       { photo: "assets/img/jovenes/foto-03.jpg", caption: "Adoración", caption_en: "Worship" },
@@ -370,6 +371,33 @@ window.RDS = {
       { photo: "assets/img/jovenes/foto-05.jpg", caption: "Encuentro con Dios", caption_en: "Meeting God" },
       { photo: "assets/img/jovenes/foto-01.jpg", caption: "Amistad", caption_en: "Friendship" }
     ]
+  },
+
+  /* JÓVENES ADULTOS (jovenes-adultos.html)
+     - meet: día y hora de la reunión (aparece en la portada y en la tarjeta "Reuniones"). Vacío = "Próximamente".
+     - form: enlace del formulario de registro (Breeze) cuando exista. Vacío = los botones llevan a Contacto.
+     - activities: tarjetas de "¿Cómo te conectas?". Se pueden añadir más, por ejemplo un retiro:
+         { icon: "calendar", title: "Retiro 2027", title_en: "2027 Retreat", text: "…", text_en: "…",
+           date: "Marzo 2027", date_en: "March 2027", photo: "assets/img/jovenes-adultos/retiro.jpg", href: "eventos.html" }
+     - testimonies: historias reales (con permiso de la persona). Mientras esté vacío se ve la invitación a compartir.
+         { name: "Nombre", detail: "Joven adulto", detail_en: "Young adult", text: "…", text_en: "…",
+           photo: "assets/img/jovenes-adultos/nombre.jpg" }   ← o  video: "códigoDeYouTube" */
+  youngAdults: {
+    meet: "Miércoles · 7:30 pm · En la iglesia", meet_en: "Wednesdays · 7:30 PM · At the church",
+    form: "",
+    activities: [
+      { icon: "calendar", key: "meet", title: "Reuniones", title_en: "Gatherings",
+        text: "Adoración, Palabra y comunidad cada miércoles. Si hay un evento especial, lo anunciamos en el calendario.", text_en: "Worship, the Word and community every Wednesday. If there is a special event, we announce it on the calendar." },
+      { icon: "users", title: "Grupos pequeños", title_en: "Small groups",
+        text: "Grupos por afinidad o etapa de vida, para conocerte y crecer juntos.", text_en: "Groups by shared interests or stage of life, to know each other and grow together." },
+      { icon: "hands", title: "Sirve", title_en: "Serve", href: "ministerios.html",
+        text: "Encuentra tu lugar en los ministerios de Rosa de Sarón.", text_en: "Find your place in the ministries of Rosa de Sarón." },
+      { icon: "heart", title: "Retiros y eventos", title_en: "Retreats & events", href: "eventos.html",
+        text: "Momentos especiales durante el año para crecer y compartir.", text_en: "Special moments throughout the year to grow and spend time together." },
+      { icon: "ig", title: "En línea", title_en: "Online", href: "https://www.instagram.com/iglesiardsag/",
+        text: "Síguenos y comparte con tus amigos lo que Dios está haciendo.", text_en: "Follow us and share with your friends what God is doing." }
+    ],
+    testimonies: []
   },
 
   /* Liderazgo */

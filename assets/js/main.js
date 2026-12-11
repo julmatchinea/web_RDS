@@ -691,6 +691,98 @@
     }));
     initVideos(document);
   }
+  /* ---------- Jóvenes Adultos (jovenes-adultos.html): pilares que se abren, palabras que se iluminan, tarjetas e historias ---------- */
+  function renderYA() {
+    const Y = D.youngAdults;
+    if (!Y || !$(".ya-page")) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = el => { const r = el.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight; };
+    const meet = tx(Y, "meet");
+
+    $$("[data-ya-meet]").forEach(el => { if (meet) { el.querySelector("b").textContent = meet; el.hidden = false; } });
+    if (Y.form) $$("[data-ya-form]").forEach(a => { a.href = Y.form; a.target = "_blank"; a.rel = "noopener"; });
+
+    // Pilares: se abre uno a la vez (al pasar, tocar o con el teclado); si nadie toca, avanzan solos
+    $$("[data-ya-pillars]").forEach(box => {
+      const ps = $$(".ya-pill", box);
+      let k = 0, touched = false;
+      const open = i => { k = i; ps.forEach((p, j) => p.classList.toggle("is-open", j === i)); };
+      ps.forEach((p, i) => {
+        const go = () => { touched = true; open(i); };
+        p.addEventListener("mouseenter", go); p.addEventListener("click", go); p.addEventListener("focus", go);
+      });
+      if (!still) setInterval(() => { if (!touched && seen(box)) open((k + 1) % ps.length); }, 4200);
+    });
+
+    // Temas: las palabras se iluminan una por una
+    $$("[data-ya-words]").forEach(ul => {
+      const ws = $$("li", ul);
+      let k = 0;
+      const on = i => { k = i; ws.forEach((w, j) => w.classList.toggle("on", j === i)); };
+      on(0);
+      ws.forEach((w, i) => w.addEventListener("mouseenter", () => on(i)));
+      if (!still) setInterval(() => { if (seen(ul) && !ul.matches(":hover")) on((k + 1) % ws.length); }, 1700);
+    });
+
+    // ¿Cómo te conectas?: tarjetas desde data.js + una tarjeta final para invitar
+    $$("[data-ya-cards]").forEach(g => {
+      const cards = (Y.activities || []).map((a, i) => {
+        const ext = /^https?:/.test(a.href || "");
+        const tag = a.href ? "a" : "div";
+        const attrs = a.href ? ` href="${a.href}"${ext ? ' target="_blank" rel="noopener"' : ""}` : "";
+        const badge = a.key === "meet" ? (meet || L("Día y hora: próximamente", "Day & time: coming soon")) : tx(a, "date");
+        return `<${tag} class="ya-card tilt reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}${a.photo ? " has-photo" : ""}"${attrs}>
+          ${a.photo ? `<img src="${asset(a.photo)}" alt="" loading="lazy">` : ""}
+          <span class="ya-card-ico">${I[a.icon] || I.heart}</span>
+          ${badge ? `<span class="ya-badge">${badge}</span>` : ""}
+          <h3>${tx(a, "title")}</h3><p>${tx(a, "text")}</p>
+          ${a.href ? `<span class="ya-go" aria-hidden="true">${I.arrowR}</span>` : ""}
+          <span class="glare" aria-hidden="true"></span>
+        </${tag}>`;
+      });
+      const formHref = Y.form || "contacto.html";
+      cards.push(`<a class="ya-card ya-card-cta reveal reveal-d2" href="${formHref}"${Y.form ? ' target="_blank" rel="noopener"' : ""}>
+        <span class="ya-card-ico">${I.hello}</span>
+        <h3>${L("Trae a un amigo", "Bring a friend")}</h3><p>${L("Lo mejor se vive acompañado. ¡Escríbenos y te esperamos!", "The best things are shared. Write to us, we'll be waiting for you!")}</p>
+        <span class="ya-go" aria-hidden="true">${I.arrowR}</span>
+      </a>`);
+      g.innerHTML = cards.join("");
+    });
+
+    // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
+    $$("[data-ya-stories]").forEach(box => {
+      const list = Y.testimonies || [];
+      if (!list.length) {
+        box.classList.add("is-empty");
+        box.innerHTML = `
+          <div class="ya-story ya-story-invite reveal">
+            <span class="ya-quote-mark" aria-hidden="true">“</span>
+            <h3>${L("Tu historia puede inspirar a otros.", "Your story can inspire others.")}</h3>
+            <p>${L("¿Qué ha hecho Dios en tu vida? Cuéntanos y, con tu permiso, la compartiremos aquí.", "What has God done in your life? Tell us and, with your permission, we'll share it here.")}</p>
+            <a class="btn btn-gold" href="contacto.html">${L("Comparte tu historia", "Share your story")}</a>
+          </div>
+          <div class="ya-story ya-story-soon reveal reveal-d1"><span class="ya-quote-mark" aria-hidden="true">“</span><b>${L("Próximamente", "Coming soon")}</b><small>${L("Historias de nuestros jóvenes adultos", "Stories from our young adults")}</small></div>
+          <div class="ya-story ya-story-soon reveal reveal-d2"><span class="ya-quote-mark" aria-hidden="true">“</span><b>${L("Próximamente", "Coming soon")}</b><small>${L("Historias de nuestros jóvenes adultos", "Stories from our young adults")}</small></div>`;
+        return;
+      }
+      box.innerHTML = list.map((t, i) => `
+        <figure class="ya-story reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}">
+          ${t.video ? videoHTML(t.video, t.name) : t.photo ? `<img class="ya-story-ph" src="${asset(t.photo)}" alt="${t.name}" loading="lazy">` : ""}
+          <span class="ya-quote-mark" aria-hidden="true">“</span>
+          <blockquote>${tx(t, "text")}</blockquote>
+          <figcaption><b>${t.name}</b>${tx(t, "detail") ? `<small>${tx(t, "detail")}</small>` : ""}</figcaption>
+        </figure>`).join("");
+      const arrows = $("[data-ya-arrows]");
+      if (arrows && list.length > 1) {
+        arrows.hidden = false;
+        $$("button", arrows).forEach(b => b.addEventListener("click", () => {
+          const card = $(".ya-story", box);
+          box.scrollBy({ left: +b.dataset.dir * (card ? card.offsetWidth + 20 : 320), behavior: still ? "auto" : "smooth" });
+        }));
+      }
+      initVideos(box);
+    });
+  }
   function initials(name) {
     return name.replace(/(Dr\.|Rev\.|Evang\.|Pastores)/g, "").trim().split(/\s+/).filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join("");
   }
@@ -1087,7 +1179,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
@@ -1540,6 +1632,7 @@
   renderTeam();
   renderAbout();
   renderYouth();
+  renderYA();
   renderUpcoming();
   renderMonthTheme();
   initCalendar();

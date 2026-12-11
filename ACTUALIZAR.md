@@ -50,9 +50,14 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
       **con permiso de cada persona**. Se agregan en `testimonies` de `data.js`.
 - [ ] Nosotros · Video de bienvenida de los pastores (60-90 s). Al subirlo a YouTube, poner su código
       en `welcomeVideo` de `data.js` y la sección aparece sola.
-- [ ] Jóvenes (`jovenes.html`): día y hora de la reunión semanal → `youth.meet` en `data.js`.
+- [ ] Jóvenes (`jovenes.html`): la reunión ya está puesta en `youth.meet` (miércoles 7:30 pm, gimnasio).
+      Si un miércoles hay un evento especial, se anuncia en el calendario general (Eventos).
       Fotos y videos de los jóvenes (**con permiso de los padres si son menores**) → `youth.moments`.
       El formulario "Ministry Of Youth" de Breeze está en inglés: decidir con Gilbert y Débora si se traduce.
+- [ ] Jóvenes Adultos (`jovenes-adultos.html`): la reunión ya está puesta en `youngAdults.meet` (miércoles 7:30 pm, en la iglesia).
+      Formulario de registro (si crean uno en Breeze) → `youngAdults.form`; mientras tanto los botones van a Contacto.
+      Testimonios reales (con permiso) → `youngAdults.testimonies`. Retiros y eventos con foto y fecha → `youngAdults.activities`.
+      Fotos propias de los jóvenes adultos para la portada y los 4 pilares.
 - [ ] Devocionales: la serie «Viviendo la Navidad» termina el 19 de diciembre; preparar la siguiente.
 - [ ] Comprimir las fotos más pesadas y poner la vista previa para compartir en las demás páginas
 - [ ] Al lanzar: quitar `noindex` de las páginas
