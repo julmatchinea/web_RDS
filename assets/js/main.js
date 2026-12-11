@@ -655,7 +655,7 @@
       };
       st.addEventListener("click", next);
       st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
-      if (!still) setInterval(() => { const r = st.getBoundingClientRect(); if (!document.hidden && r.bottom > 0 && r.top < innerHeight) next(); }, 3500);
+      if (!still) setInterval(() => { const r = st.getBoundingClientRect(); if (!document.hidden && r.bottom > 0 && r.top < innerHeight) next(); }, 3000);
     });
 
     // Tarjetas que giran: al pasar el ratón o al tocarlas
@@ -711,7 +711,7 @@
         const go = () => { touched = true; open(i); };
         p.addEventListener("mouseenter", go); p.addEventListener("click", go); p.addEventListener("focus", go);
       });
-      if (!still) setInterval(() => { if (!touched && seen(box)) open((k + 1) % ps.length); }, 4200);
+      if (!still) setInterval(() => { if (!touched && seen(box)) open((k + 1) % ps.length); }, 4500);   // paneles con texto: 4.5 s para poder leer
     });
 
     // Temas: las palabras se iluminan una por una
@@ -771,7 +771,7 @@
       if (!still) setInterval(() => {
         const r = box.getBoundingClientRect();
         if (!touched && !document.hidden && r.bottom > 0 && r.top < innerHeight) show((k + 1) % steps.length);
-      }, 4500);
+      }, 4500);   // paneles con texto: 4.5 s para poder leer
     });
 
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
@@ -1270,7 +1270,7 @@
         imgs[k].classList.remove("on");
         next.classList.add("on");
         k = n;
-      }, 3600), ci * 650);
+      }, 3000), ci * 650);   // cada foto ~3 s (igual que la portada y los arcos)
     });
   }
 
