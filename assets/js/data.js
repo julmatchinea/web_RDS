@@ -228,7 +228,9 @@ window.RDS = {
   // Portadas con fotos que se funden: Iglesia de Niños (assets/img/ninos/portada-NN.jpg, 1000x750)
   // y Discipulado (assets/img/discipulado/portada-NN.jpg, 720x960)
   kidsHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
-  discHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
+  discHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07", "portada-08", "portada-09"],
+  // Discipulado → Escuela de Servidores: fotos del Taller de Servidores (assets/img/discipulado/taller-NN.jpg, 1200x900)
+  discTaller: ["taller-01", "taller-02", "taller-03", "taller-04", "taller-05", "taller-06"],
   // Ofrendar (assets/img/ofrendar/portada-NN.jpg, 1000x750)
   giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)

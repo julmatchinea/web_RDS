@@ -2585,3 +2585,10 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
 .hl-mission { max-width: none; }
 .hl-mission b { display: block; font-size: min(1.75rem, 4.6cqi); font-weight: 800; white-space: nowrap; color: var(--navy-900); }
 .hl-mission span { display: block; margin-top: .45rem; font-size: min(1.08rem, 4.05cqi); white-space: nowrap; font-weight: 500; letter-spacing: -.01em; line-height: 1.45; color: var(--ink-2); }
+
+/* Discipulado → Escuela de Servidores: fotos del Taller que se funden */
+.dsc-taller { margin: 1.8rem 0 0; }
+.dsc-taller figcaption { margin-top: .7rem; font-size: .88rem; font-weight: 600; letter-spacing: .02em; color: var(--sky); }
+.dsc-taller figcaption { color: rgba(255, 255, 255, .85); font-weight: 500; line-height: 1.5; }
+.dsc-taller figcaption b { display: block; color: var(--sky); font-weight: 700; }
+.dsc-taller figcaption small { display: block; margin-top: .25rem; font-size: .82rem; color: rgba(255, 255, 255, .6); }
