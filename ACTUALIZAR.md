@@ -62,7 +62,7 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
       Formulario de registro (si crean uno en Breeze) → `youngAdults.form`; mientras tanto los botones van a Contacto.
       Testimonios reales (con permiso) → `youngAdults.testimonies`. Retiros y eventos con foto y fecha → `youngAdults.activities`.
       Fotos propias de los jóvenes adultos para la portada y los 4 pilares.
-- [ ] Matrimonios (`matrimonios.html`): la foto de los Pastores Aparcedo (`equipo/equipo-17.jpg`) es del encuentro con el fondo oscurecido; cambiarla cuando tengan una frente a la cortina negra.
+- [x] Matrimonios: foto nueva de los Pastores Aparcedo frente a la cortina negra (`equipo/aparcedo.jpg`, 13 dic 2026).
 - [ ] Evangelismo: anunciar las próximas salidas en `evangelism.announcements` (se ocultan solas cuando pasa la fecha) y añadir un álbum nuevo después de cada salida (`evangelism.albums`, el más nuevo primero).
 - [ ] Evangelismo: testimonios reales en `evangelism.testimonies`, con permiso de la persona. Evitar fotos donde se reconozca a personas sin hogar sin su permiso.
       Video del encuentro «El amor puede permanecer» → `marriage.albums[0].videos`. Testimonios de parejas (con permiso) → `marriage.testimonies`.
