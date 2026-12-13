@@ -73,6 +73,22 @@ window.RDS = {
       mottoVerse: "«Y el Verbo se hizo carne, y habitó entre nosotros.»",   // versículo que acompaña el lema (opcional)
       mottoRef: "Juan 1:14", mottoRef_en: "John 1:14",
       days: 7
+    },
+    "el-ano-se-esta-acabando": {
+      title: "El año se está acabando",
+      subtitle: "El final de un año no es solamente el cierre de una temporada, sino una oportunidad para reconocer la fidelidad de Dios, aprender de lo vivido y prepararnos para lo nuevo que Él desea hacer.",
+      motto: "El año se está acabando, pero la fidelidad de Dios sigue escribiendo nuestra historia. Lo que termina en el calendario, continúa en las manos del Señor.",
+      mottoVerse: "«Jesucristo es el mismo ayer, y hoy, y por los siglos.»",
+      mottoRef: "Hebreos 13:8", mottoRef_en: "Hebrews 13:8",
+      days: 7
+    },
+    "el-pasado-atras": {
+      title: "El pasado atrás, lo nuevo por venir",
+      subtitle: "Dios no nos llama a vivir atados a lo que fue, sino expectantes por lo que Él hará. Cada nueva temporada es una invitación a avanzar en fe, dejar atrás las cargas y abrazar los propósitos que el Señor tiene preparados.",
+      motto: "El pasado fue una escuela; el futuro es una promesa. Dios no te llama a vivir mirando lo que quedó atrás, sino avanzando hacia todo lo que Él ha preparado para ti.",
+      mottoVerse: "«Olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante.»",
+      mottoRef: "Filipenses 3:13", mottoRef_en: "Philippians 3:13",
+      days: 7
     }
   },
   devotionals: {
@@ -176,6 +192,108 @@ window.RDS = {
       passage: "Colosenses 2:6-7", passage_en: "Colossians 2:6-7",
       intro: "La Navidad no termina cuando concluye una celebración o cambia el calendario. Pablo exhorta a los creyentes a andar en Cristo de la misma manera en que le recibieron: arraigados, sobreedificados y confirmados en la fe, abundando en acciones de gracias. El propósito de Dios es que Cristo viva y gobierne cada área de nuestra vida durante todo el año.",
       thought: "Dios está llamándote a una fe constante y madura. La misma presencia de Cristo que celebras en Navidad quiere acompañarte cada día, en lo cotidiano y en lo extraordinario. El próximo año puede convertirse en una temporada de crecimiento, estabilidad y fruto espiritual. Permanece arraigado en Jesús, porque donde Él gobierna, florecen la paz, el propósito y la bendición. Cuando se apaguen las luces y se guarden los adornos, que tu fe siga encendida. Lleva a Cristo a tus decisiones, a tu hogar y a tu trabajo. Vivir la Navidad es dejar que Jesús sea el Señor de cada día del año. Que este nuevo tiempo te encuentre firme, agradecido y lleno de Su presencia, caminando cada paso tomado de Su mano."
+    },
+
+    /* ===== Serie 03 · El año se está acabando · 20 al 26 de diciembre de 2026 ===== */
+    "2026-12-20": {
+      series: "el-ano-se-esta-acabando", n: 1,
+      title: "El año se está acabando… pero Dios sigue siendo fiel",
+      passage: "Lamentaciones 3:22-23", passage_en: "Lamentations 3:22-23",
+      intro: "Al mirar hacia atrás, encontramos momentos de alegría, desafíos, victorias y lágrimas. Jeremías escribió Lamentaciones en medio de la ruina de Jerusalén, y aun allí declaró que las misericordias del Señor nunca se agotan y que son nuevas cada mañana. En cada estación hay una verdad que permanece inalterable: la fidelidad de Dios. Tal vez algunas cosas no ocurrieron como esperábamos, pero el Señor nunca dejó de sostenernos con Su gracia.",
+      thought: "Antes de enfocarte en lo que faltó, contempla todo aquello que Dios sí hizo. Él te levantó cada mañana, te dio fuerzas en la debilidad y te guardó en caminos que ni siquiera conocías. Su fidelidad no termina con el calendario. Así como te sostuvo durante este año, también abrirá camino para el próximo. Lo que hoy reconoces con gratitud se convertirá mañana en la base de una fe más fuerte. Dios no ha concluido Su obra en tu vida; está preparando nuevos testimonios para la siguiente temporada. Cierra este año diciendo con convicción: grande es Tu fidelidad, Señor. El mismo Dios que estuvo contigo en enero estará contigo en diciembre y en cada día del año que viene."
+    },
+    "2026-12-21": {
+      series: "el-ano-se-esta-acabando", n: 2,
+      title: "El año se está acabando… es tiempo de agradecer",
+      passage: "Salmo 103:1-5", passage_en: "Psalm 103:1-5",
+      intro: "David exhorta a su propia alma: «Bendice, alma mía, a Jehová, y no olvides ninguno de sus beneficios». Luego enumera esos beneficios: perdón, sanidad, rescate, misericordia y renovación. La gratitud tiene el poder de cambiar nuestra perspectiva. Cuando recordamos los beneficios del Señor, comprendemos que Su bondad ha estado presente incluso en los días difíciles. Un corazón agradecido reconoce la mano de Dios en cada detalle.",
+      thought: "La gratitud abre nuestros ojos para ver las oportunidades que Dios está colocando delante de nosotros. La queja encierra; el agradecimiento ensancha. Mientras agradeces por lo vivido, el Señor ensancha tu visión para lo que está por venir. Las puertas que se abrirán en la próxima temporada encontrarán un corazón preparado para recibirlas con humildad y confianza. Hoy toma un momento para dar gracias por tu familia, tu salud, tu iglesia, tu provisión y aun por las pruebas que te enseñaron a depender más de Él. Haz una lista y preséntala al Señor en oración. Un año que termina en gratitud prepara un año que comienza en bendición. Que tu último canto de este año sea de alabanza, y tu primera palabra del próximo sea gracias."
+    },
+    "2026-12-22": {
+      series: "el-ano-se-esta-acabando", n: 3,
+      title: "El año se está acabando… deja atrás las cargas",
+      passage: "Hebreos 12:1-2; Mateo 11:28-30", passage_en: "Hebrews 12:1-2; Matthew 11:28-30",
+      intro: "El escritor de Hebreos compara la vida cristiana con una carrera que se corre delante de una gran nube de testigos. Para correrla bien, nos exhorta a despojarnos de todo peso y del pecado que nos asedia, y a correr con paciencia puestos los ojos en Jesús. Ningún atleta compite cargando sacos sobre la espalda. Al cerrar el año, el Señor nos invita a revisar qué estamos cargando y a soltar aquello que nos impide avanzar con libertad.",
+      thought: "Hay pesos que no fueron diseñados para acompañarte al próximo año: el resentimiento, la preocupación, el cansancio acumulado y las expectativas que otros pusieron sobre ti. Jesús te dice hoy: «Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar». Él no te pide que te esfuerces más, sino que le entregues lo que te agobia y aprendas de Su corazón manso y humilde. Su yugo es fácil y Su carga es ligera. Haz un inventario sincero delante de Dios: nombra cada peso, entrégalo en oración y deja que Él te dé descanso. Corre lo que queda de este año con los ojos puestos en Jesús, el autor y consumador de tu fe. Lo que tú no puedes cargar, Él ya lo llevó."
+    },
+    "2026-12-23": {
+      series: "el-ano-se-esta-acabando", n: 4,
+      title: "El año se está acabando… aprende a contar tus bendiciones",
+      passage: "Salmo 90:12", passage_en: "Psalm 90:12",
+      intro: "Moisés, el autor de este salmo, conoció largos años de desierto y aprendió que la vida es breve. Por eso oró: «Enséñanos de tal modo a contar nuestros días, que traigamos al corazón sabiduría». Es fácil recordar las dificultades y olvidar las bendiciones. Sin embargo, la sabiduría comienza cuando reconocemos cómo Dios ha estado obrando a nuestro favor durante todo el recorrido.",
+      thought: "Cuando cuentas tus bendiciones descubres que Dios ha hecho más de lo que imaginabas. Las oraciones respondidas, las puertas que se abrieron, los peligros de los que fuiste librado y las personas que Él puso en tu camino son evidencias de Su amor. La memoria agradecida fortalece la esperanza futura. El Señor quiere que cierres este año viendo Su provisión, Su cuidado y Su amor. Lo que hoy recuerdas con gratitud alimentará tu fe para conquistar nuevos desafíos mañana. Esta semana, escribe tus bendiciones y compártelas con tu familia. Cada recuerdo de Su bondad es una piedra de testimonio para el camino. Quien aprende a contar sus bendiciones aprende también a confiar, porque descubre que Dios nunca ha fallado."
+    },
+    "2026-12-24": {
+      series: "el-ano-se-esta-acabando", n: 5,
+      title: "El año se está acabando… prepárate para algo nuevo",
+      passage: "Josué 3:5", passage_en: "Joshua 3:5",
+      intro: "Israel estaba a la orilla del Jordán, a punto de entrar en la Tierra Prometida después de cuarenta años en el desierto. Antes de cruzar, Josué no les dio una estrategia militar, sino una instrucción espiritual: «Santificaos, porque Jehová hará mañana maravillas entre vosotros». Lo que Dios haría al día siguiente dependía de cómo se prepararan ese día. Los nuevos comienzos de Dios siempre van precedidos por un tiempo de consagración.",
+      thought: "Estos últimos días del año no son solo para descansar o celebrar; son días para preparar el corazón. Dios tiene maravillas reservadas para la próxima temporada, pero te llama a consagrarte hoy. Santificarse es apartarse para Dios: ordenar las prioridades, renunciar a lo que estorba y renovar el compromiso con Su presencia. Antes de pedirle al Señor que abra el Jordán, entrégale tu vida en oración, en ayuno y en obediencia a Su Palabra. El mismo Dios que detuvo las aguas para Su pueblo puede abrir caminos donde hoy ves obstáculos. No llegues al nuevo año improvisando; llega preparado. Haz espacio en tu agenda para buscarle y en tu corazón para escucharle. Si te santificas hoy, mañana verás Sus maravillas."
+    },
+    "2026-12-25": {
+      series: "el-ano-se-esta-acabando", n: 6,
+      title: "El año se está acabando… fortalece tu esperanza",
+      passage: "Romanos 15:13", passage_en: "Romans 15:13",
+      intro: "Pablo bendice a los creyentes de Roma pidiendo que el Dios de esperanza los llene de todo gozo y paz en el creer, para que abunden en esperanza por el poder del Espíritu Santo. La esperanza cristiana no depende de las circunstancias, sino del carácter de Dios. Aunque algunos planes no se hayan cumplido todavía, el Señor continúa obrando conforme a Su voluntad perfecta.",
+      thought: "Dios está renovando tu esperanza para que enfrentes el futuro con confianza. Lo que parece retrasado no está olvidado por el Señor. Él sigue escribiendo tu historia, y ningún capítulo queda fuera de Su control. La próxima temporada traerá oportunidades para crecer, madurar y ver nuevas manifestaciones de Su gracia. Camina hacia adelante con expectativa, porque Dios aún tiene más para mostrarte. No permitas que las desilusiones de este año definan tus expectativas del próximo. Llena tu mente con Sus promesas y tu boca con declaraciones de fe. El Espíritu Santo es quien hace abundar la esperanza; pídele hoy que te llene de nuevo. Recuerda que tu esperanza no descansa en lo que tú puedes hacer, sino en lo que Dios ya prometió que hará."
+    },
+    "2026-12-26": {
+      series: "el-ano-se-esta-acabando", n: 7,
+      title: "El año se está acabando… pero el propósito continúa",
+      passage: "Jeremías 29:11", passage_en: "Jeremiah 29:11",
+      intro: "Dios dirigió estas palabras a un pueblo que llevaba años en Babilonia, lejos de su tierra. En medio de la espera, les recordó que Sus pensamientos hacia ellos eran de paz y no de mal, para darles el fin que esperaban. Un año termina, pero el llamado de Dios permanece. Los calendarios cambian; el propósito divino sigue avanzando. Cada experiencia vivida forma parte del proceso mediante el cual el Señor nos prepara para Su obra.",
+      thought: "No llegaste hasta aquí por casualidad. Dios ha estado formando tu carácter, fortaleciendo tu fe y guiando tus pasos, aun en los momentos que no entendías. El cierre de este año no representa un final, sino una transición. Lo aprendido, lo sembrado y lo perseverado dará fruto en el tiempo correcto. Avanza con la certeza de que el Dios que te acompañó hasta hoy continuará guiándote hacia el cumplimiento de Sus planes. Renueva tu compromiso con el llamado que Él puso en ti. Lo que termina en el calendario continúa en las manos del Señor, y en Sus manos tu futuro está seguro. Jesucristo es el mismo ayer, hoy y por los siglos; Él fue fiel en este año y lo será en el próximo."
+    },
+
+    /* ===== Serie 04 · El pasado atrás, lo nuevo por venir · 27 de diciembre de 2026 al 2 de enero de 2027 ===== */
+    "2026-12-27": {
+      series: "el-pasado-atras", n: 1,
+      title: "El pasado atrás… Dios tiene un nuevo comienzo",
+      passage: "Isaías 43:18-19", passage_en: "Isaiah 43:18-19",
+      intro: "Muchas veces nuestra mirada permanece fija en experiencias pasadas, ya sean buenas o dolorosas. Israel, en el exilio, recordaba con nostalgia las grandes obras de Dios en Egipto, pero el Señor les dijo: «No os acordéis de las cosas pasadas… He aquí que yo hago cosa nueva». Dios nos invita a levantar la vista y reconocer que Él está obrando hoy. Lo que vivimos fue parte de nuestro proceso, pero no define nuestro destino.",
+      thought: "No permitas que los éxitos de ayer te conformen ni que las heridas de ayer te detengan. Ambos pueden convertirse en anclas que te impiden avanzar. El Señor está preparando caminos donde parecía no haber salida y ríos donde solo había desierto. Hay oportunidades donde parecía no existir esperanza. Este es un tiempo para mirar adelante con fe. Dios está escribiendo un nuevo capítulo de tu historia y te llama a caminar con expectativa, porque lo mejor de Su propósito aún está por manifestarse. Pregúntale hoy: «Señor, ¿qué cosa nueva quieres hacer en mí?». Abre tus ojos espirituales, porque lo nuevo ya está brotando. ¿No lo conoceréis? Lo que Dios comienza, Él mismo lo completa."
+    },
+    "2026-12-28": {
+      series: "el-pasado-atras", n: 2,
+      title: "El pasado atrás… la gracia es mayor que los errores",
+      passage: "Filipenses 3:13-14", passage_en: "Philippians 3:13-14",
+      intro: "Todos cargamos recuerdos de decisiones equivocadas, oportunidades perdidas o momentos que nos gustaría cambiar. Pablo mismo había perseguido a la iglesia, y aun así escribió: «olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante, prosigo a la meta». Él no negó su pasado, pero se negó a vivir atado a él. El Evangelio nos recuerda que la gracia de Dios es más poderosa que nuestros fracasos.",
+      thought: "Dios no te define por los errores que cometiste, sino por la obra que Cristo realizó por ti en la cruz. Si confesaste tu pecado, Él es fiel y justo para perdonarte; no sigas castigándote por lo que Dios ya borró. Lo que parecía una derrota será utilizado por el Señor como parte de tu formación. Avanza sin culpa y sin temor. El mismo Dios que te perdonó está preparando nuevos desafíos, nuevas victorias y una nueva temporada de crecimiento espiritual. Levántate, sacude el polvo del ayer y prosigue a la meta. Tu historia no terminó en tu caída; continúa en Su gracia. Donde abundó el pecado, sobreabundó la gracia; esa es la buena noticia que te permite empezar otra vez con esperanza."
+    },
+    "2026-12-29": {
+      series: "el-pasado-atras", n: 3,
+      title: "El pasado atrás… la sanidad está por delante",
+      passage: "Salmo 147:3", passage_en: "Psalm 147:3",
+      intro: "Algunas heridas no son visibles a los ojos humanos, pero Dios las conoce perfectamente. Él ve las decepciones, las pérdidas y las lágrimas que nadie más comprende. El salmista declara que el Señor sana a los quebrantados de corazón y venda sus heridas. El mismo Dios que cuenta las estrellas y las llama por su nombre se inclina con ternura hacia el dolor de Sus hijos.",
+      thought: "El Señor está trayendo restauración a áreas que han permanecido sensibles por mucho tiempo. Tal vez aprendiste a vivir con una herida abierta, pero Dios no quiere que la cargues para siempre. Donde hubo tristeza nacerá consuelo; donde hubo pérdida surgirá esperanza; donde hubo rechazo florecerá Su aceptación. Dios está sanando tu corazón para prepararte para el futuro que tiene reservado para ti. Lo nuevo que viene requiere un corazón libre y fortalecido por Su amor. Lleva hoy tu dolor a Su presencia, ora con sinceridad y permite que Él vende cada herida. La sanidad no borra tu historia, pero le quita el poder de seguir lastimándote. Recibe hoy Su consuelo y camina hacia lo nuevo con un corazón restaurado."
+    },
+    "2026-12-30": {
+      series: "el-pasado-atras", n: 4,
+      title: "El pasado atrás… Dios renueva nuestras fuerzas",
+      passage: "Isaías 40:31", passage_en: "Isaiah 40:31",
+      intro: "Hay temporadas que nos dejan cansados física, emocional y espiritualmente. Isaías reconoce que aun los jóvenes se fatigan y los más fuertes caen. Sin embargo, Dios promete que los que esperan en Él tendrán nuevas fuerzas, levantarán alas como las águilas, correrán y no se cansarán, caminarán y no se fatigarán. Esperar en el Señor no es pasividad; es confianza activa en Su poder.",
+      thought: "No entrarás en la próxima etapa dependiendo únicamente de tus recursos. Dios te fortalecerá con Su poder. Donde hubo agotamiento habrá renovación; donde hubo desgaste habrá nuevas energías. El Señor te está preparando para correr con perseverancia la carrera que tienes por delante y para alcanzar metas que antes parecían inalcanzables. Como el águila que se eleva sobre la tormenta usando las corrientes del viento, tú te elevarás sobre las circunstancias en el poder del Espíritu. Busca Su presencia, descansa en Sus promesas y aliméntate de Su Palabra. Las fuerzas que el pasado te quitó, Dios te las devolverá multiplicadas para lo que viene. Espera en Él, y verás que Su poder se perfecciona en tu debilidad cada día."
+    },
+    "2026-12-31": {
+      series: "el-pasado-atras", n: 5,
+      title: "El pasado atrás… Dios abre nuevas puertas",
+      passage: "Apocalipsis 3:8", passage_en: "Revelation 3:8",
+      intro: "Jesús habló a la iglesia de Filadelfia, una congregación con poca fuerza, pero fiel a Su palabra. A ella le dijo: «He aquí, he puesto delante de ti una puerta abierta, la cual nadie puede cerrar». Cuando Dios abre una puerta, nadie puede cerrarla. Muchas veces nos enfocamos en las puertas que se cerraron, sin percibir las oportunidades que Él está poniendo delante de nosotros.",
+      thought: "Deja de lamentar las oportunidades perdidas. Algunas puertas se cerraron porque no eran parte del plan de Dios para ti. El Señor tiene recursos inagotables y sigue siendo capaz de sorprenderte. Vienen nuevas conexiones, nuevas posibilidades y nuevas experiencias que reflejarán Su fidelidad. Mantente atento a Su dirección, porque Dios está guiando tus pasos hacia oportunidades preparadas por Su mano. No necesitas una fuerza extraordinaria; necesitas fidelidad, como Filadelfia. Guarda Su palabra, no niegues Su nombre y camina en obediencia. Cuando Dios abre, no hay oposición que pueda cerrar. Prepárate para entrar con fe por las puertas que el Señor ya ha abierto delante de ti. Lo que Él abre, nadie lo cierra; lo que Él promete, nadie lo detiene."
+    },
+    "2027-01-01": {
+      series: "el-pasado-atras", n: 6,
+      title: "El pasado atrás… vive con una nueva mentalidad",
+      passage: "Romanos 12:2", passage_en: "Romans 12:2",
+      intro: "La transformación comienza en la mente. Pablo nos exhorta a no conformarnos a este siglo, sino a transformarnos por medio de la renovación de nuestro entendimiento, para comprobar cuál es la buena, agradable y perfecta voluntad de Dios. No podemos experimentar una vida nueva si seguimos pensando de la misma manera que antes. Lo que creemos determina cómo vivimos.",
+      thought: "Dios quiere renovar tu manera de ver las circunstancias, a los demás y a ti mismo. Hay pensamientos de derrota, temor y limitación que no vienen de Él y que deben ser reemplazados por Su verdad. Lo que parecía imposible comenzará a verse desde la perspectiva de la fe. El Señor está ampliando tu visión espiritual para que descubras todo lo que puede hacer en tu vida. Un futuro diferente comienza con una mente renovada por Su verdad. Llena tus pensamientos con la Palabra, cuida lo que escuchas y declara lo que Dios dice de ti. Cuando cambia tu mente, cambia tu manera de caminar, y cuando cambia tu caminar, cambia tu destino. Hoy es un buen día para empezar a pensar como Dios piensa y a ver como Él ve."
+    },
+    "2027-01-02": {
+      series: "el-pasado-atras", n: 7,
+      title: "El pasado atrás… camina hacia tu futuro con fe",
+      passage: "Hebreos 11:8", passage_en: "Hebrews 11:8",
+      intro: "Abraham salió de Ur sin conocer todos los detalles del camino. Dejó su tierra, su parentela y su seguridad porque confió en Aquel que lo había llamado. La Escritura dice que salió sin saber a dónde iba. La fe siempre nos impulsa a avanzar más allá de nuestra zona de comodidad, y cada paso de obediencia abre espacio para que Dios cumpla Sus promesas.",
+      thought: "No necesitas conocer cada paso para confiar en Dios. Él ya está en el futuro al que te dirige. Lo que hoy parece incierto se convertirá en una prueba de Su fidelidad. Camina con valentía y esperanza. El Señor está guiando tus pasos hacia nuevas oportunidades, nuevas experiencias y una nueva dimensión de crecimiento espiritual que glorificará Su nombre. Así como Abraham llegó a ser padre de multitudes porque obedeció, tu obediencia de hoy será bendición para otros mañana. El pasado fue una escuela; el futuro es una promesa. Toma la mano de Dios y da el siguiente paso con fe. Lo nuevo de Dios te espera. El Dios que llamó a Abraham sigue llamando hoy, y te llama a ti por tu nombre."
     }
   },
 

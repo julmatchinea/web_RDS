@@ -67,7 +67,7 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
 - [ ] Evangelismo: testimonios reales en `evangelism.testimonies`, con permiso de la persona. Evitar fotos donde se reconozca a personas sin hogar sin su permiso.
       Video del encuentro «El amor puede permanecer» → `marriage.albums[0].videos`. Testimonios de parejas (con permiso) → `marriage.testimonies`.
       Cada nuevo taller o encuentro se añade como un álbum nuevo en `marriage.albums` (el más nuevo primero).
-- [ ] Devocionales: la serie «Viviendo la Navidad» termina el 19 de diciembre; preparar la siguiente.
+- [x] Devocionales: cargadas las series 03 «El año se está acabando» (20–26 dic) y 04 «El pasado atrás, lo nuevo por venir» (27 dic – 2 ene 2027). Preparar la serie 05 (desde el 3 de enero) antes del 26 de diciembre.
 - [ ] Comprimir las fotos más pesadas y poner la vista previa para compartir en las demás páginas
 - [ ] Al lanzar: quitar `noindex` de las páginas
 - [ ] Dominio propio (GoDaddy): conectarlo después de lo anterior; no cancelar Wix hasta comprobarlo
