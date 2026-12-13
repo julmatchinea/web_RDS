@@ -2558,3 +2558,12 @@ a.ya-card:hover .ya-go { transform: translateX(4px); background: var(--gold); }
 .site-header .bar { text-shadow: 0 0 14px rgba(255, 255, 255, .6); }
 body.menu-open .site-header::before { bottom: 0; -webkit-mask-image: none; mask-image: none; background: rgba(246, 250, 253, .8); backdrop-filter: saturate(1.6) blur(22px); -webkit-backdrop-filter: saturate(1.6) blur(22px); }
 body.menu-open .mobile-menu { background: rgba(246, 250, 253, .8); backdrop-filter: saturate(1.6) blur(22px); -webkit-backdrop-filter: saturate(1.6) blur(22px); }
+
+/* Redes sociales: el mismo globo en toda la web (menú, Inicio, pie, contacto).
+   Blanco suave con un toque celeste, sombra difusa y sin borde; al pasar el mouse toma el color de cada red. */
+.socials a, .footer-brand .socials a, .mobile-menu .socials a, .hl-socials a {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #f6fafd 55%, #e6f1f9 100%); color: var(--navy-900);
+  box-shadow: 0 6px 16px -8px rgba(6, 53, 75, .35), 0 1px 3px rgba(6, 53, 75, .06);
+  transition: background .25s, color .25s, transform .25s var(--ease), box-shadow .25s; }
+.socials a:hover, .footer-brand .socials a:hover, .mobile-menu .socials a:hover, .hl-socials a:hover { color: #fff; transform: translateY(-3px) scale(1.06); }
