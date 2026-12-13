@@ -296,6 +296,14 @@
     const onScroll = () => header && header.classList.toggle("solid", window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    // La portada de cada página sube por detrás de la barra (vidrio sobre la foto, no sobre blanco).
+    // Se le suma a su espacio de arriba la altura de la barra para que el texto quede en el mismo lugar.
+    const first = $("main > :first-child");
+    if (header && first) {
+      document.body.classList.add("hdr-over");
+      const fit = () => { first.style.paddingTop = ""; first.style.paddingTop = (parseFloat(getComputedStyle(first).paddingTop) + header.offsetHeight) + "px"; };
+      fit(); addEventListener("resize", fit, { passive: true });
+    }
     if (toggle) toggle.addEventListener("click", () => {
       const open = document.body.classList.toggle("menu-open");
       toggle.setAttribute("aria-expanded", open);

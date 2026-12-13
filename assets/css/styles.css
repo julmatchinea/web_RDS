@@ -2567,3 +2567,15 @@ body.menu-open .mobile-menu { background: rgba(246, 250, 253, .8); backdrop-filt
   box-shadow: 0 6px 16px -8px rgba(6, 53, 75, .35), 0 1px 3px rgba(6, 53, 75, .06);
   transition: background .25s, color .25s, transform .25s var(--ease), box-shadow .25s; }
 .socials a:hover, .footer-brand .socials a:hover, .mobile-menu .socials a:hover, .hl-socials a:hover { color: #fff; transform: translateY(-3px) scale(1.06); }
+
+/* La barra flota sobre la portada: arriba del todo es casi transparente y deja ver la foto;
+   al bajar se vuelve un poco más clara (vidrio) para que el menú se lea sobre cualquier sección. */
+body.hdr-over .site-header { margin-bottom: calc(-1 * var(--header-h)); }
+body.hdr-over .site-header:not(.solid)::before { background: linear-gradient(90deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .22) 60%, rgba(238, 247, 253, .18) 100%); }
+/* Arriba del todo (sobre la portada oscura) las letras de la barra van en blanco; al bajar vuelven al azul */
+body.hdr-over:not(.menu-open) .site-header:not(.solid) .bar { text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
+body.hdr-over:not(.menu-open) .site-header:not(.solid) :is(.brand, .brand-text strong, .new-link, .main-nav .nav-top, .lang-switch, .menu-toggle) { color: #fff; }
+body.hdr-over:not(.menu-open) .site-header:not(.solid) .lang-switch { border-color: rgba(255, 255, 255, .55); background: transparent; }
+body.hdr-over:not(.menu-open) .site-header:not(.solid) .menu-toggle span, body.hdr-over:not(.menu-open) .site-header:not(.solid) .menu-toggle span::before, body.hdr-over:not(.menu-open) .site-header:not(.solid) .menu-toggle span::after { background: #fff; }
+body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover { color: var(--sky); }
+.site-header :is(.brand, .new-link, .nav-top, .lang-switch, .menu-toggle) { transition: color .35s, border-color .35s; }
