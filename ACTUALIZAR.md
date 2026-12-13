@@ -26,6 +26,10 @@ y subir el número `?v=` de las páginas (para que los celulares vean la versió
 | ☐ | **Serie de mensajes** actual, si empieza una nueva | `currentSeries` |
 | ☐ | Fotos nuevas de servicios y actividades (con permiso de los padres si hay niños) | `assets/img/…` |
 
+**De dónde salen las fotos y los documentos:** Google Drive, carpeta **«Recursos para la Web – Servidores de RDS»**.
+Hay una subcarpeta por ministerio, más «Sube aquí tus fotos, videos o documentos», que es donde llega lo que
+envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de cada subcarpeta.
+
 ## Cuando cambie algo (sin fecha fija)
 
 - Líderes, pastores o ministerios nuevos → `staff`, `ministries`
