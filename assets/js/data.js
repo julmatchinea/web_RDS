@@ -310,11 +310,11 @@ window.RDS = {
     { video: "inicio-v1", pos: "50% 34%" },
     "inicio-03", "inicio-04",
     { video: "inicio-v3", pos: "42% 50%" },   // bienvenida en la puerta (6 dic 2026)
-    "inicio-05", "inicio-06", "inicio-07",
+    "inicio-05", "inicio-06", "inicio-21",
     "inicio-17", "inicio-02", "inicio-08", "inicio-18", "inicio-09",
     { video: "inicio-v2", pos: "50% 42%" },
     "inicio-10", "inicio-11", "inicio-12", "inicio-13", "inicio-14",
-    "inicio-19", "inicio-15", "inicio-20", "inicio-21", "inicio-16", "inicio-22"   // 17-20: adoración y abrazos (6 dic 2026); 21-22: adoración (13 dic 2026)
+    "inicio-19", "inicio-15", "inicio-20", "inicio-16", "inicio-22"   // 17-20: adoración y abrazos (6 dic 2026); 21-22: adoración (13 dic 2026)
   ],
 
   // Arco de "Planifica tu visita": tarjetas 4:3 (assets/img/visita/visita-NN.jpg, 840x630)
