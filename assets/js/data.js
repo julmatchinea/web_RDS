@@ -314,7 +314,7 @@ window.RDS = {
     "inicio-17", "inicio-02", "inicio-08", "inicio-18", "inicio-09",
     { video: "inicio-v2", pos: "50% 42%" },
     "inicio-10", "inicio-11", "inicio-12", "inicio-13", "inicio-14",
-    "inicio-19", "inicio-15", "inicio-20", "inicio-16"   // 17-20: adoración y abrazos (6 dic 2026)
+    "inicio-19", "inicio-15", "inicio-20", "inicio-21", "inicio-16", "inicio-22"   // 17-20: adoración y abrazos (6 dic 2026); 21-22: adoración (13 dic 2026)
   ],
 
   // Arco de "Planifica tu visita": tarjetas 4:3 (assets/img/visita/visita-NN.jpg, 840x630)
@@ -353,7 +353,7 @@ window.RDS = {
   giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)
   minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-08", "portada-06", "portada-07", "portada-09"],
-  aboutHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06"],
+  aboutHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07"],
   yaHero: ["portada-01", "portada-02", "portada-03", "portada-04"],
   aboutStory: ["historia-01", "historia-02", "historia-03", "historia-04", "historia-05", "historia-06", "historia-07"],
   // Turkey Drive a la comunidad, noviembre 2026 (assets/img/comunidad)
