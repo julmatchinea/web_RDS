@@ -406,11 +406,12 @@ window.RDS = {
      - preview: el segundo donde empieza el fragmento sin sonido que se ve en movimiento
        (por ejemplo 1500 = minuto 25:00). Se repiten unos 45 segundos desde ahí.
      Si el video está en la lista de abajo, toma de ahí el título y la duración. */
-  homeVideo: { id: "noYnUW1sTA0", preview: 1430 },
+  homeVideo: { id: "301niCXH9Mo", preview: 1500 },
 
   /* Mensajes recientes (YouTube) — el primero aparece destacado.
      Las prédicas son en español: los títulos se muestran igual en las dos versiones. */
   messages: [
+    { id: "301niCXH9Mo", title: "Un Gozo Que Nadie Te puede Quitar", speaker: "Pastor Fernando Costas", dur: "", tags: ["Servicios"] },
     { id: "noYnUW1sTA0", title: "¡Las siete trompetas del juicio! ¿Qué sucederá cuando suenen?", speaker: "Pastor Julio Chinea", dur: "1:35:21", tags: ["Servicios"] },
     { id: "1gGuFk1qF4Q", title: "¿De dónde viene nuestro gozo?", speaker: "Pastor & Evangelista José Zárate", dur: "2:06:44", tags: ["Servicios"] },
     { id: "2iODPXN7XRE", title: "La gratitud cambia tu perspectiva", speaker: "Pastor Jimiro Feliciano", dur: "2:14:19", tags: ["Vida cristiana"] },
