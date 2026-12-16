@@ -457,6 +457,8 @@ window.RDS = {
       desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo.", desc_en: "We go out to the streets and our community to share the good news of Jesus Christ." },
     { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Iliana Martínez", page: "misiones.html", photo: "assets/img/equipo/martinez.jpg",
       desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos.", desc_en: "We take the gospel to the nations and support missionary work with prayer and resources." },
+    { key: "ujieres", name: "Ujieres", name_en: "Ushers", icon: "hello", leaders: "Hnos. Ricardo & Esperanza Salas", leaders_en: "Ricardo & Esperanza Salas", page: "ujieres.html", photo: "assets/img/equipo/salas.jpg",
+      desc: "Orden y bienvenida en el santuario: recibimos a cada persona con dignidad para que pueda adorar sin distracciones.", desc_en: "Order and welcome in the sanctuary: we receive every person with dignity so they can worship without distractions." },
     { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/equipo/equipo-07.jpg",
       desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia.", desc_en: "Servants who prepare God's house and welcome every person with excellence." },
     { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/equipo/equipo-16.jpg",
@@ -648,6 +650,20 @@ window.RDS = {
         photos: ["dia-2025-01", "dia-2025-02", "dia-2025-03", "dia-2025-04", "dia-2025-05", "dia-2025-06", "dia-2025-07"] }
     ],
     testimonies: []
+  },
+
+  /* Ujieres (ujieres.html) — fotos en assets/img/ujieres/
+     form: formulario público de Breeze «RDS_Ministerio Ujieres» (unirse al equipo).
+     hero: fotos verticales que cambian dentro de la puerta de la portada (puerta-01…). */
+  ushers: {
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/c58661",
+    hero: ["puerta-01", "puerta-02", "puerta-03", "puerta-04", "puerta-05"],
+    albums: [
+      { title: "Bienvenidos a casa", title_en: "Welcome home", date: "Orden, bienvenida y servicio en el santuario", date_en: "Order, welcome and service in the sanctuary",
+        photos: ["uj-01", "uj-02", "uj-03", "uj-09", "uj-06", "uj-04", "uj-07", "uj-14", "uj-12", "uj-10", "uj-08", "uj-15", "uj-13",
+                 "uj-05", "uj-11", "uj-16", "uj-17"],
+        videos: [] }
+    ]
   },
 
   /* Liderazgo */

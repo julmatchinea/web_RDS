@@ -2731,3 +2731,103 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
 @media (max-width: 1100px) { .mi-partners { grid-template-columns: repeat(2, 1fr); } .mi-projects { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) { .mi-faith { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .mi-partners, .mi-projects { grid-template-columns: 1fr; } .mi-next { flex-direction: column; align-items: flex-start; } }
+
+/* ===================== UJIERES (ujieres.html) ===================== */
+/* Identidad: azul marino y dorado (orden y excelencia). La portada es una puerta en arco con fotos de bienvenida. */
+.uj-page .yt-head h2 em { background: linear-gradient(100deg, var(--gold-700), var(--gold) 55%, #e0a93b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.uj-hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 78% 40%, rgba(212, 168, 75, .28), transparent 55%), radial-gradient(ellipse at 10% 100%, rgba(37, 84, 180, .35), transparent 55%), #050d22; padding: clamp(7.5rem, 13vw, 9.5rem) 0 clamp(4rem, 8vw, 6rem); }
+.uj-hero-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.uj-hero h1 { color: #fff; font-size: clamp(2.6rem, 6.4vw, 5.3rem); line-height: 1; letter-spacing: -.045em; margin: 1.2rem 0; max-width: 12ch; }
+.uj-hero h1 em { display: block; font-style: normal; background: linear-gradient(100deg, #fff3cf, var(--gold-300) 45%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.uj-hero .lead { color: rgba(255, 255, 255, .85); max-width: 40ch; font-style: italic; }
+.uj-hero .hero-ctas { margin-top: 1.6rem; }
+.uj-hero .btn-outline, .uj-cta .btn-outline { color: #fff; }
+.uj-door-wrap { position: relative; justify-self: center; width: min(100%, 420px); }
+.uj-door { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 26px 26px; border: 3px solid var(--gold); box-shadow: 0 0 0 12px rgba(212, 168, 75, .12), 0 0 90px -10px rgba(212, 168, 75, .55), 0 40px 80px -30px rgba(0, 0, 0, .8); }
+.uj-door::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 13, 34, .55), transparent 40%); pointer-events: none; }
+.uj-door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.uj-door img.cy { opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 6s ease; }
+.uj-door img.cy.on { opacity: 1; transform: scale(1); }
+.uj-door-key { position: absolute; top: -14px; left: 50%; z-index: 2; width: 34px; height: 40px; transform: translateX(-50%); background: linear-gradient(180deg, #f6dc9a, var(--gold)); clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%); box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.uj-door-badge { position: absolute; left: -8%; bottom: 12%; z-index: 2; display: inline-flex; align-items: center; gap: .55rem; padding: .75rem 1.15rem; border-radius: 999px; background: #fff; color: var(--navy-900); font-weight: 800; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .7); animation: ujFloat 5s ease-in-out infinite; }
+.uj-door-badge span { display: grid; color: var(--gold-700); }
+.uj-door-badge svg { width: 22px; height: 22px; }
+@keyframes ujFloat { 50% { transform: translateY(-8px); } }
+
+/* El valor de la puerta */
+.uj-quote { background: linear-gradient(100deg, var(--gold-700), var(--gold) 60%, #e6b955); color: #fff; padding: clamp(2.6rem, 5vw, 3.6rem) 0; text-align: center; }
+.uj-quote p { margin: 0 auto; max-width: 30ch; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.uj-quote em { font-style: normal; color: var(--navy-900); }
+
+/* Cuatro propósitos */
+.uj-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.uj-pillar { position: relative; overflow: hidden; min-height: 420px; border-radius: 200px 200px 22px 22px; display: flex; align-items: flex-end; color: #fff; box-shadow: 0 30px 60px -36px rgba(11, 31, 68, .8); }
+.uj-pillar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.uj-pillar:hover > img { transform: scale(1.06); }
+.uj-pillar::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(5, 13, 34, .96) 0%, rgba(5, 13, 34, .6) 42%, transparent 72%); }
+.uj-pillar-in { position: relative; z-index: 2; padding: 1.5rem 1.4rem 1.6rem; }
+.uj-pillar small { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-300); }
+.uj-pillar h3 { color: #fff; font-size: 1.6rem; margin: .3rem 0 .4rem; }
+.uj-pillar p { margin: 0; color: rgba(255, 255, 255, .86); font-size: .95rem; }
+
+/* Orden: 1 Corintios 14:40 */
+.uj-order { position: relative; overflow: hidden; background: radial-gradient(ellipse at 15% 20%, rgba(212, 168, 75, .22), transparent 55%), #0b1736; color: #fff; padding: clamp(4.5rem, 9vw, 7rem) 0; }
+.uj-taxis { position: absolute; right: 3vw; top: 50%; transform: translateY(-50%); font-family: Georgia, serif; font-style: italic; font-size: clamp(7rem, 18vw, 15rem); line-height: 1; color: rgba(212, 168, 75, .09); pointer-events: none; }
+.uj-order-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.uj-order .eyebrow { color: var(--gold-300); }
+.uj-order blockquote { margin: .6rem 0 .8rem; font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; }
+.uj-order cite { font-style: normal; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: rgba(255, 255, 255, .6); }
+.uj-greek { margin: 1.4rem 0 0; color: rgba(255, 255, 255, .75); }
+.uj-greek b { font-family: Georgia, serif; font-style: italic; font-size: 1.25rem; color: var(--gold-300); }
+.uj-vision { padding: clamp(1.6rem, 3vw, 2.4rem); border-radius: 24px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(212, 168, 75, .3); }
+.uj-vision p { color: rgba(255, 255, 255, .86); margin: .6rem 0 0; }
+.uj-vision .uj-vision-line { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); font-weight: 700; font-style: italic; color: var(--gold-300); }
+
+/* Un culto con los ujieres */
+.uj-day { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; }
+.uj-day::before { content: ""; position: absolute; top: 31px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent); opacity: .6; }
+.uj-day li { position: relative; text-align: center; padding: 0 .6rem; }
+.uj-day li > span { position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 1rem; border-radius: 50%; background: var(--navy-900); color: var(--gold-300); box-shadow: 0 0 0 8px var(--sand, #f6f1e7), 0 14px 30px -10px rgba(11, 31, 68, .6); }
+.uj-day li > span svg { width: 28px; height: 28px; }
+.uj-day small { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-700); }
+.uj-day h3 { font-size: 1.25rem; margin: .3rem 0 .4rem; color: var(--navy-900); }
+.uj-day p { margin: 0 auto; color: var(--ink-2); max-width: 32ch; }
+
+/* Posiciones del equipo y valores */
+.uj-roles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.uj-role { display: block; padding: 1.7rem 1.4rem; border-radius: 22px; background: #fff; border: 1px solid var(--line, #e6e8ee); box-shadow: 0 24px 50px -38px rgba(11, 31, 68, .55); transition: transform .35s var(--ease), box-shadow .35s; color: inherit; text-decoration: none; }
+.uj-role:hover { transform: translateY(-8px); box-shadow: 0 34px 60px -34px rgba(212, 168, 75, .6); }
+.uj-role-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(140deg, var(--navy-900), #1d3b7a); color: var(--gold-300); margin-bottom: 1rem; }
+.uj-role-ico svg { width: 26px; height: 26px; }
+.uj-role h3 { font-size: 1.2rem; margin: 0 0 .35rem; color: var(--navy-900); }
+.uj-role p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.uj-role-cta { background: linear-gradient(150deg, var(--gold-700), var(--gold)); border: 0; }
+.uj-role-cta h3, .uj-role-cta p { color: #fff; }
+.uj-role-cta .uj-role-ico { background: #fff; color: var(--gold-700); }
+.uj-values { list-style: none; margin: clamp(2.2rem, 5vw, 3.2rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.uj-values li { display: inline-flex; align-items: center; gap: .55rem; padding: .65rem 1.15rem; border-radius: 999px; background: var(--navy-900); color: #fff; font-weight: 700; }
+.uj-values li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-300); }
+
+/* Líderes y llamado final */
+.uj-leader-photo img { aspect-ratio: 4 / 4.2; object-position: 50% 25%; border-radius: 999px 999px var(--radius) var(--radius); box-shadow: 18px 18px 0 var(--gold); }
+.uj-cta { background: radial-gradient(ellipse at 50% 120%, rgba(212, 168, 75, .5), transparent 60%), #0b1736; }
+.uj-cta h2 span { background: linear-gradient(100deg, #fff3cf, var(--gold-300) 45%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1100px) {
+  .uj-pillars { grid-template-columns: repeat(2, 1fr); }
+  .uj-roles { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .uj-hero-in, .uj-order-in { grid-template-columns: 1fr; }
+  .uj-door-wrap { width: min(80%, 360px); margin-top: 1rem; }
+}
+@media (max-width: 700px) {
+  .uj-pillars, .uj-roles { grid-template-columns: 1fr; }
+  .uj-pillar { min-height: 380px; }
+  .uj-day { grid-template-columns: 1fr; gap: 1.6rem; }
+  .uj-day::before { display: none; }
+  .uj-door-badge { left: -4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uj-door-badge { animation: none; }
+}
