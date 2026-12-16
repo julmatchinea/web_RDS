@@ -669,11 +669,10 @@ window.RDS = {
      hero: fotos verticales que cambian dentro de la puerta de la portada (puerta-01…). */
   ushers: {
     form: "https://rosadesaronassemblyofgod.breezechms.com/form/c58661",
-    hero: ["puerta-01", "puerta-02", "puerta-03", "puerta-04", "puerta-05"],
+    hero: ["puerta-01", "puerta-02", "puerta-03", "puerta-04", "puerta-06"],
     albums: [
       { title: "Bienvenidos a casa", title_en: "Welcome home", date: "Orden, bienvenida y servicio en el santuario", date_en: "Order, welcome and service in the sanctuary",
-        photos: ["uj-01", "uj-02", "uj-03", "uj-09", "uj-06", "uj-04", "uj-07", "uj-14", "uj-12", "uj-10", "uj-08", "uj-15", "uj-13",
-                 "uj-05", "uj-11", "uj-16", "uj-17"],
+        photos: ["uj-01", "uj-02", "uj-03", "uj-18", "uj-06", "uj-04", "uj-12", "uj-15", "uj-13", "uj-05", "uj-17"],
         videos: [] }
     ]
   },
