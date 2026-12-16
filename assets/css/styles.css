@@ -2846,6 +2846,20 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
   #lista .door-card .door { width: 100%; }
 }
 
+/* Simetría: cada tarjeta usa las filas de su hilera (subgrid), así puerta, título, frase y líderes
+   quedan a la misma altura en toda la fila aunque un nombre ocupe dos líneas. */
+#lista .door-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+#lista .door-info { display: contents; }
+#lista .door-info h3, #lista .door-info p, #lista .door-info .leaders { text-wrap: balance; }
+#lista .door-info h3 { align-self: end; }
+#lista .door-info p { margin: .15rem 0 .5rem; }
+#lista .door-info .leaders { align-self: start; }
+@media (max-width: 700px) {
+  #lista .door-info h3 { font-size: 1rem; line-height: 1.2; }
+  #lista .door-info p { font-size: .84rem; line-height: 1.4; }
+  #lista .door-info .leaders { font-size: .74rem; line-height: 1.3; }
+}
+
 /* Portada de Ministerios: mosaico vivo «Hay un lugar para…»
    6 recuadros de tamaños distintos; cada uno cambia entre 2-3 fotos (data.js → minMosaic).
    La palabra dorada del título cambia y enciende su recuadro (data-hi en .mo-grid). */
