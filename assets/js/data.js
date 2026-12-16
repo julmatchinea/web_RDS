@@ -455,7 +455,7 @@ window.RDS = {
       desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas.", desc_en: "We strengthen marriages with biblical principles, counseling and fellowship between couples." },
     { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karem Hernández", page: "evangelismo.html", photo: "assets/img/equipo/equipo-06.jpg",
       desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo.", desc_en: "We go out to the streets and our community to share the good news of Jesus Christ." },
-    { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Ileana Martínez", photo: "assets/img/equipo/martinez.jpg",
+    { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Iliana Martínez", page: "misiones.html", photo: "assets/img/equipo/martinez.jpg",
       desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos.", desc_en: "We take the gospel to the nations and support missionary work with prayer and resources." },
     { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/equipo/equipo-07.jpg",
       desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia.", desc_en: "Servants who prepare God's house and welcome every person with excellence." },
@@ -572,6 +572,80 @@ window.RDS = {
         photos: ["amor-03", "amor-02", "amor-01", "amor-04", "amor-13", "amor-06", "amor-09", "amor-05", "amor-10", "amor-08", "amor-07",
                  "amor-12", "amor-11", "amor-14", "amor-15", "amor-16", "amor-17"],
         videos: [] }
+    ],
+    testimonies: []
+  },
+
+  /* MISIONES (misiones.html)
+     - form: formulario público de Breeze «RDS_Ministerio Misiones» (botones "Quiero colaborar", "Avísame"…).
+     - next: PRÓXIMO PROYECTO que se anuncia arriba de los proyectos. Vacío (title: "") = "Aquí anunciaremos el próximo proyecto".
+         Ejemplo: { title: "Campaña de ropa para Cuba", title_en: "Clothing drive for Cuba", date: "Enero 2027", date_en: "January 2027",
+                    text: "Qué se necesita, fechas y lugares de entrega.", text_en: "…", photo: "assets/img/misiones/foto.jpg" }
+     - hero: fotos del fondo de la portada (carpeta assets/img/misiones), cambian solas.
+     - projects: proyectos realizados (el más nuevo primero). stat = número grande (opcional); album = true si tiene álbum en Momentos;
+       slides = fotos que van cambiando en la tarjeta (la primera debe ser la misma de "photo").
+     - partners: organizaciones aliadas.
+     - albums: fotos y videos de cada proyecto (carpeta assets/img/misiones), igual que en Evangelismo.
+     - testimonies: historias reales del campo misionero (con permiso de la persona). */
+  missions: {
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/16bac6",
+    hero: ["dia-2026-01", "honduras-06", "camaguey-01", "mochilas-01", "dia-2026-04", "honduras-02"],   // fondo de la portada (cambian solas)
+    next: { title: "", title_en: "", date: "", date_en: "", text: "", text_en: "", photo: "" },
+    projects: [
+      { title: "Viaje misionero a Honduras", title_en: "Mission trip to Honduras", place: "Honduras", date: "Noviembre 2026", date_en: "November 2026",
+        photo: "assets/img/misiones/honduras-01.jpg", slides: ["honduras-01", "honduras-02", "honduras-06", "honduras-03", "honduras-07"], stat: "13", statLabel: "jóvenes bautizados", statLabel_en: "young adults baptized", album: true,
+        items: ["Misión de corto plazo del equipo de Misiones RDS", "Biblias, útiles, conferencias y talleres en la universidad", "Biblias para misioneros en las montañas", "Equipos e instrumentos musicales"],
+        items_en: ["Short-term trip by the RDS Missions team", "Bibles, supplies, conferences and workshops at the university", "Bibles for missionaries in the mountains", "Sound equipment and musical instruments"] },
+      { title: "Unidos en la necesidad y en la fe", title_en: "United in need and in faith", place: "Camagüey, Cuba", date: "Cada domingo", date_en: "Every Sunday",
+        photo: "assets/img/misiones/camaguey-02.jpg", slides: ["camaguey-02", "camaguey-03", "camaguey-07", "camaguey-10", "camaguey-05"], stat: "250+", statLabel: "familias alimentadas cada domingo", statLabel_en: "families fed every Sunday", album: true,
+        items: ["Preparamos alimentos cada domingo para más de 250 familias"],
+        items_en: ["We prepare meals every Sunday for more than 250 families"] },
+      { title: "Proyecto Colón", title_en: "Colón Project", place: "Colón, Matanzas, Cuba", date: "2026", date_en: "2026",
+        photo: "assets/img/misiones/matanzas-02.jpg", slides: ["matanzas-02", "matanzas-01", "matanzas-06", "matanzas-09", "matanzas-12"], album: true,
+        items: ["Pozo de agua para la comunidad, que no tenía agua potable", "Alimentos para pastores y misioneros", "Ropa, zapatos y artículos personales", "Patineta eléctrica para el trabajo misionero"],
+        items_en: ["A water well for a community without drinking water", "Food for pastors and missionaries", "Clothing, shoes and personal items", "An electric scooter for mission work"] },
+      { title: "Ayuda tras el huracán Melissa", title_en: "Relief after Hurricane Melissa", place: "Santiago de Cuba", date: "2026", date_en: "2026",
+        photo: "assets/img/misiones/santiago-01.jpg", slides: ["santiago-01", "santiago-02", "santiago-03"], stat: "50", statLabel: "familias pastorales", statLabel_en: "pastors' families",
+        items: ["Ayuda a 50 familias pastorales de la zona oriental", "1,000 libras de útiles, alimentos, medicinas y ropa"],
+        items_en: ["Help for 50 pastors' families in eastern Cuba", "1,000 pounds of supplies, food, medicine and clothing"] },
+      { title: "Mochilas y útiles escolares", title_en: "Backpacks and school supplies", place: "Cuba", date: "Inicio del curso escolar", date_en: "Back to school",
+        photo: "assets/img/misiones/mochilas-01.jpg", slides: ["mochilas-01", "mochilas-04", "mochilas-05", "mochilas-06", "mochilas-08"], album: true, stat: "250", statLabel: "familias alcanzadas", statLabel_en: "families reached",
+        items: ["Mochilas y útiles escolares para niños"],
+        items_en: ["Backpacks and school supplies for children"] },
+      { title: "Nevera comercial para Teen Challenge", title_en: "Commercial refrigerator for Teen Challenge", place: "Nicaragua", date: "2026", date_en: "2026",
+        photo: "assets/img/misiones/nicaragua-01.jpg", slides: ["nicaragua-01", "nicaragua-02", "nicaragua-04"], album: true,
+        items: ["Compramos una nevera comercial para la institución de Teen Challenge"],
+        items_en: ["We bought a commercial refrigerator for the Teen Challenge center"] }
+    ],
+    partners: [
+      { name: "Distrito Multicultural de la Florida", place: "Ministerio de Misiones (FMD)", place_en: "Missions Ministry (FMD)", icon: "globe", url: "https://fmdag.org/es/missions/",
+        text: "Junto a su Ministerio de Misiones sostenemos a 21 misioneros en Asia, el Medio Oriente y Centroamérica.",
+        text_en: "Together with its Missions Ministry we support 21 missionaries in Asia, the Middle East and Central America." },
+      { name: "Hogar El Buen Samaritano", place: "República Dominicana", place_en: "Dominican Republic", icon: "kids",
+        text: "Apoyamos económicamente este hogar para niños sin amparo familiar.",
+        text_en: "We give financial support to this home for children without family care." },
+      { name: "Teen Challenge", place: "Nicaragua", place_en: "Nicaragua", icon: "hands",
+        text: "Una institución que ayuda a personas a salir de las adicciones. Les donamos una nevera comercial.",
+        text_en: "A center that helps people overcome addiction. We donated a commercial refrigerator." },
+      { name: "World Vision", place: "En todo el mundo", place_en: "Worldwide", icon: "heart", url: "https://www.worldvision.org/",
+        text: "Organización cristiana que sirve a niños, familias y comunidades en todo el mundo.",
+        text_en: "A Christian organization serving children, families and communities around the world." }
+    ],
+    albums: [
+      { title: "Viaje misionero a Honduras", title_en: "Mission trip to Honduras", date: "Noviembre 2026", date_en: "November 2026",
+        photos: ["honduras-01", "honduras-02", "honduras-03", "honduras-04", "honduras-05", "honduras-06", "honduras-07", "honduras-08", "honduras-09", "honduras-10"] },
+      { title: "Unidos en la necesidad y en la fe · Camagüey", title_en: "United in need and in faith · Camagüey", date: "Noviembre y diciembre 2026", date_en: "November and December 2026",
+        photos: ["camaguey-01", "camaguey-02", "camaguey-03", "camaguey-04", "camaguey-05", "camaguey-06", "camaguey-07", "camaguey-08", "camaguey-09", "camaguey-10", "camaguey-11", "camaguey-12"] },
+      { title: "Proyecto Colón · Matanzas", title_en: "Colón Project · Matanzas", date: "2026", date_en: "2026",
+        photos: ["matanzas-01", "matanzas-02", "matanzas-03", "matanzas-04", "matanzas-05", "matanzas-06", "matanzas-07", "matanzas-08", "matanzas-09", "matanzas-10", "matanzas-11", "matanzas-12"] },
+      { title: "Mochilas y útiles escolares · Cuba", title_en: "Backpacks and school supplies · Cuba", date: "Inicio del curso escolar", date_en: "Back to school",
+        photos: ["mochilas-01", "mochilas-02", "mochilas-03", "mochilas-04", "mochilas-05", "mochilas-06", "mochilas-07", "mochilas-08", "mochilas-09", "mochilas-10"] },
+      { title: "Nevera para Teen Challenge · Nicaragua", title_en: "Refrigerator for Teen Challenge · Nicaragua", date: "2026", date_en: "2026",
+        photos: ["nicaragua-01", "nicaragua-02", "nicaragua-03", "nicaragua-04"] },
+      { title: "Día Internacional de Misiones", title_en: "International Missions Day", date: "24 de mayo de 2026", date_en: "May 24, 2026",
+        photos: ["dia-2026-01", "dia-2026-02", "dia-2026-03", "dia-2026-04", "dia-2026-05", "dia-2026-06", "dia-2026-07", "dia-2026-08"] },
+      { title: "Día Internacional de Misiones", title_en: "International Missions Day", date: "2025", date_en: "2025",
+        photos: ["dia-2025-01", "dia-2025-02", "dia-2025-03", "dia-2025-04", "dia-2025-05", "dia-2025-06", "dia-2025-07"] }
     ],
     testimonies: []
   },

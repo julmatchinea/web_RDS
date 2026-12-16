@@ -834,13 +834,78 @@
         </article>`;
     });
   }
+  /* ---------- Misiones (misiones.html): próximo proyecto, proyectos realizados y organizaciones aliadas ---------- */
+  function renderMissions() {
+    const M = D.missions;
+    if (!M || !$(".mi-page")) return;
+    const formHref = M.form || "contacto.html", ext = M.form ? ' target="_blank" rel="noopener"' : "";
+    if (M.form) $$("[data-mi-form]").forEach(a => { a.href = M.form; a.target = "_blank"; a.rel = "noopener"; });
+
+    // Próximo proyecto: tarjeta de anuncio; vacía = "Pronto anunciaremos…"
+    $$("[data-mi-next]").forEach(box => {
+      const n = M.next || {};
+      box.innerHTML = n.title ? `
+        <article class="mi-next has-photo reveal">
+          ${n.photo ? `<img src="${asset(n.photo)}" alt="" loading="lazy">` : ""}
+          <div class="mi-next-in">
+            <span class="mi-tag">${L("Próximo proyecto", "Next project")}${tx(n, "date") ? " · " + tx(n, "date") : ""}</span>
+            <h3>${tx(n, "title")}</h3>${tx(n, "text") ? `<p>${tx(n, "text")}</p>` : ""}
+            <div class="hero-ctas"><a class="btn btn-white" href="${formHref}"${ext}>${L("Quiero ayudar", "I want to help")}</a><a class="btn btn-outline" href="ofrendar.html">${L("Ofrendar", "Give")}</a></div>
+          </div>
+        </article>` : `
+        <article class="mi-next reveal">
+          <span class="mi-next-ico">${I.megaphone}</span>
+          <div class="mi-next-in">
+            <span class="mi-tag">${L("Próximo proyecto", "Next project")}</span>
+            <h3>${L("Aquí anunciaremos el próximo proyecto misionero", "Our next mission project will be announced here")}</h3>
+            <p>${L("Déjanos tus datos y serás de los primeros en saber cómo orar, dar o ir.", "Leave us your details and you'll be among the first to know how to pray, give or go.")}</p>
+            <div class="hero-ctas"><a class="btn btn-white" href="${formHref}"${ext}>${L("Avísame", "Let me know")}</a></div>
+          </div>
+        </article>`;
+    });
+
+    // Proyectos realizados: foto, lugar, título y lo que se hizo
+    $$("[data-mi-projects]").forEach(g => {
+      g.innerHTML = (M.projects || []).map((p, i) => {
+        const items = (L(p.items, p.items_en || p.items) || []);
+        return `
+        <article class="mi-proj tilt reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}">
+          ${p.photo ? `<button type="button" class="mi-proj-ph"${(p.slides || []).length > 1 ? ` data-cycle="mi-${i}" data-dir="misiones"` : ""} data-lightbox="${asset(p.photo)}" aria-label="${L("Ver foto", "View photo")}"><img src="${asset(p.photo)}" alt="" loading="lazy"><span class="mi-proj-place">${I.pin}${tx(p, "place")}</span></button>`
+            : `<div class="mi-proj-ph is-ico"><span class="mi-proj-big">${I[p.icon] || I.globe}</span><span class="mi-proj-place">${I.pin}${tx(p, "place")}</span></div>`}
+          <div class="mi-proj-in">
+            ${p.stat ? `<b class="mi-proj-stat">${p.stat}<small>${tx(p, "statLabel")}</small></b>` : ""}
+            <span class="eyebrow">${tx(p, "date")}</span>
+            <h3>${tx(p, "title")}</h3>
+            <ul>${items.map(t => `<li>${t}</li>`).join("")}</ul>
+            ${p.album ? `<a class="link-arrow" href="#momentos">${L("Ver fotos", "See photos")}</a>` : ""}
+          </div>
+          <span class="glare" aria-hidden="true"></span>
+        </article>`;
+      }).join("");
+    });
+
+    // Organizaciones aliadas
+    $$("[data-mi-partners]").forEach(g => {
+      g.innerHTML = (M.partners || []).map((p, i) => `
+        <article class="mi-partner reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}">
+          <span class="mi-partner-ico">${I[p.icon] || I.globe}</span>
+          ${p.place ? `<small>${tx(p, "place")}</small>` : ""}<h3>${p.name}</h3><p>${tx(p, "text")}</p>${p.url ? `<a class="link-arrow" href="${p.url}" target="_blank" rel="noopener">${L("Visitar sitio", "Visit website")}</a>` : ""}
+        </article>`).join("");
+    });
+  }
   /* ---------- Álbumes de fotos y videos (Matrimonios, Evangelismo…): data-albums="mat" o "ev" ---------- */
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
+    // Sin álbumes todavía: tarjetas "Próximamente"
+    if (!(data.albums || []).length && box.dataset.soon) {
+      box.innerHTML = `<div class="mi-soon-grid">${[L("Fotos", "Photos"), L("Videos", "Videos"), L("Proyectos", "Projects")].map((t, i) => `
+        <div class="mi-soon reveal ${i ? "reveal-d" + i : ""}"><span class="mi-soon-ico">${i === 1 ? I.play : I.camera}</span><b>${t}</b><small>${L("Próximamente", "Coming soon")} · ${box.dataset.soon}</small></div>`).join("")}</div>`;
+      return;
+    }
     box.innerHTML = (data.albums || []).map((a, ai) => {
       // cuántas fotos se ven al inicio para llenar las filas: 11 si hay una tarjeta de video, 13 si no
       const cut = (a.videos || []).length || a.soon ? 11 : 13;   // a.soon: muestra la tarjeta «Video · Próximamente»
@@ -873,7 +938,7 @@
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1302,7 +1367,8 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || [];
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle]
+        || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const dir = card.dataset.dir || card.dataset.cycle;
@@ -1758,6 +1824,7 @@
   renderYA();
   renderMarriage();
   renderEvangelism();
+  renderMissions();
   renderAlbums();
   renderStories();
   renderUpcoming();
