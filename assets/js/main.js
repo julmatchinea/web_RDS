@@ -1367,7 +1367,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero,aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle]
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero,aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle]
         || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1824,6 +1824,18 @@
   renderYA();
   renderMarriage();
   renderEvangelism();
+  // Ministerios: la palabra dorada del título («Hay un lugar para…») cambia y enciende su recuadro del mosaico
+  $$("[data-mo-words]").forEach(w => {
+    const list = JSON.parse(w.dataset.moWords), grid = $(".mo-grid", w.closest("section"));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden || w.getBoundingClientRect().bottom < 0) return;
+      i = (i + 1) % list.length;
+      w.classList.add("out");
+      setTimeout(() => { w.textContent = list[i][0]; w.classList.remove("out"); if (grid) grid.dataset.hi = list[i][1]; }, 350);
+    }, 2800);
+  });
   // Ujieres: los botones «Únete al equipo» abren el formulario público de Breeze
   if (D.ushers && D.ushers.form) $$("[data-uj-form]").forEach(a => { a.href = D.ushers.form; a.target = "_blank"; a.rel = "noopener"; });
   renderMissions();

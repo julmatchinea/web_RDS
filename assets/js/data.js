@@ -352,6 +352,15 @@ window.RDS = {
   // Ofrendar (assets/img/ofrendar/portada-NN.jpg, 1000x750)
   giveHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
   // Ministerios (assets/img/ministerios/portada-NN.jpg, 1000x750)
+  /* Ministerios · mosaico vivo de la portada: cada recuadro cambia entre estas fotos (assets/img/ministerios/) */
+  minMosaic: {
+    "mo-fam": ["mo-fam-1", "mo-fam-2"],
+    "mo-nin": ["mo-nin-1", "mo-nin-2", "mo-nin-3"],
+    "mo-jov": ["mo-jov-1", "mo-jov-2", "mo-jov-3"],
+    "mo-ado": ["mo-ado-1", "mo-ado-2", "mo-ado-3"],
+    "mo-gen": ["mo-gen-1", "mo-gen-2"],
+    "mo-ser": ["mo-ser-1", "mo-ser-2", "mo-ser-3"]
+  },
   minHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-08", "portada-06", "portada-07", "portada-09"],
   aboutHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07"],
   yaHero: ["portada-01", "portada-02", "portada-03", "portada-04"],
@@ -433,38 +442,41 @@ window.RDS = {
     { id: "QiqWzT8MlhY", title: "Mi Redentor", speaker: "Iglesia RDS", dur: "3:06:08", tags: ["Servicios"] }
   ],
 
-  /* Ministerios — descripciones en borrador: revisar con cada líder.
-     photo: foto del líder (opcional). Fotos del equipo en assets/img/equipo/
-     page: (opcional) página propia del ministerio, por ejemplo "ministerios/jovenes.html".
-           Cada tarjeta es una "puerta": sin page muestra "Próximamente"; con page se vuelve un enlace "Entrar". */
+  /* Ministerios — 15 puertas (filas completas de 5 en computadora, de 3 en tableta).
+     photo: foto del líder recortada para la puerta (assets/img/ministerios/door-*.jpg: personas ~85 % del marco).
+     page: (opcional) página propia del ministerio. Sin page la puerta muestra "Próximamente"; con page se vuelve un enlace "Entrar".
+     desc: una sola frase de impacto. */
   ministries: [
-    // Discipulado: el corazón de la iglesia (sin foto por ahora; la puerta muestra el nombre)
-    { key: "discipulado", name: "Discipulado", name_en: "Discipleship", icon: "book", leaders: "Pastor Rev. Julio Chinea", leaders_en: "Pastor Rev. Julio Chinea", page: "discipulado.html", photo: "assets/img/equipo/equipo-12.jpg",
-      desc: "Discípulos que hacen discípulos: Nivel 1 Primeros Pasos, Nivel 2 Expansión y Servicio, y la Escuela de Servidores.", desc_en: "Disciples who make disciples: Level 1 First Steps, Level 2 Expansion and Service, and the School of Servants." },
-    { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html", photo: "assets/img/equipo/equipo-14.jpg",
-      desc: "Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.", desc_en: "A safe, joy-filled place where kids, from babies to 5th grade, get to know Jesus every Sunday and Wednesday." },
-    { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", page: "jovenes.html", photo: "assets/img/equipo/equipo-03.jpg",
-      desc: "Una generación apasionada por Dios: adoración, Palabra y amistad que transforma.", desc_en: "A generation passionate about God: worship, the Word and friendships that transform." },
-    { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jael & Johana Paterson", leaders_en: "Jael & Johana Paterson", page: "jovenes-adultos.html", photo: "assets/img/equipo/equipo-04.jpg",
-      desc: "Comunidad para jóvenes adultos que buscan crecer en su fe, su propósito y sus relaciones.", desc_en: "A community for young adults who want to grow in their faith, purpose and relationships." },
-    { key: "damas", name: "Damas", name_en: "Women", icon: "heart", leaders: "Yajaira Burgos", photo: "assets/img/equipo/equipo-02.jpg",
-      desc: "Mujeres que crecen juntas en fe, oración y propósito, apoyándose en cada etapa de la vida.", desc_en: "Women growing together in faith, prayer and purpose, supporting each other in every season of life." },
-    { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/equipo/equipo-01.jpg",
-      desc: "Hombres firmes en la Palabra, líderes en su hogar y siervos en su comunidad.", desc_en: "Men grounded in the Word, leaders at home and servants in their community." },
-    { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html", photo: "assets/img/equipo/aparcedo.jpg?v=2",
-      desc: "Fortalecemos los matrimonios con principios bíblicos, consejería y comunión entre parejas.", desc_en: "We strengthen marriages with biblical principles, counseling and fellowship between couples." },
-    { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karem Hernández", page: "evangelismo.html", photo: "assets/img/equipo/equipo-06.jpg",
-      desc: "Salimos a las calles y a nuestra comunidad para compartir las buenas nuevas de Jesucristo.", desc_en: "We go out to the streets and our community to share the good news of Jesus Christ." },
-    { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Iliana Martínez", page: "misiones.html", photo: "assets/img/equipo/martinez.jpg",
-      desc: "Llevamos el evangelio a las naciones y apoyamos la obra misionera con oración y recursos.", desc_en: "We take the gospel to the nations and support missionary work with prayer and resources." },
-    { key: "ujieres", name: "Ujieres", name_en: "Ushers", icon: "hello", leaders: "Hnos. Ricardo & Esperanza Salas", leaders_en: "Ricardo & Esperanza Salas", page: "ujieres.html", photo: "assets/img/equipo/salas.jpg",
-      desc: "Orden y bienvenida en el santuario: recibimos a cada persona con dignidad para que pueda adorar sin distracciones.", desc_en: "Order and welcome in the sanctuary: we receive every person with dignity so they can worship without distractions." },
-    { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/equipo/equipo-07.jpg",
-      desc: "Servidores que preparan la casa de Dios y reciben a cada persona con excelencia.", desc_en: "Servants who prepare God's house and welcome every person with excellence." },
-    { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/equipo/equipo-16.jpg",
-      desc: "Transmisiones, diseño, fotografía y redes para llevar el mensaje más lejos.", desc_en: "Livestreams, design, photography and social media to take the message further." },
-    { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", photo: "assets/img/equipo/equipo-05.jpg",
-      desc: "Cuidamos a cada familia para que todos puedan adorar en un ambiente seguro.", desc_en: "We look after every family so everyone can worship in a safe environment." }
+    { key: "discipulado", name: "Discipulado", name_en: "Discipleship", icon: "book", leaders: "Pastor Rev. Julio Chinea", leaders_en: "Pastor Rev. Julio Chinea", page: "discipulado.html", photo: "assets/img/ministerios/door-discipulado.jpg",
+      desc: "Ayudamos a cada persona a crecer en Cristo y vivir una fe firme y activa.", desc_en: "We help every person grow in Christ and live a firm, active faith." },
+    { key: "ninos", name: "Iglesia de Niños", name_en: "Children's Church", icon: "kids", leaders: "Pastora Rev. Martha Chinea", leaders_en: "Pastor Rev. Martha Chinea", page: "ninos.html", photo: "assets/img/ministerios/door-ninos.jpg",
+      desc: "Guiamos a los niños a conocer a Jesús en un ambiente seguro y alegre.", desc_en: "We guide children to know Jesus in a safe, joyful environment." },
+    { key: "jovenes", name: "Jóvenes", name_en: "Youth", icon: "youth", leaders: "Pastores Gilbert & Débora Torres", leaders_en: "Pastors Gilbert & Débora Torres", page: "jovenes.html", photo: "assets/img/ministerios/door-jovenes.jpg",
+      desc: "Formamos una generación apasionada por Jesús y comprometida con su propósito.", desc_en: "We raise a generation passionate about Jesus and committed to His purpose." },
+    { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jael & Johana Paterson", leaders_en: "Jael & Johana Paterson", page: "jovenes-adultos.html", photo: "assets/img/ministerios/door-jovenes-adultos.jpg",
+      desc: "Conectamos jóvenes adultos para crecer juntos en fe, propósito y comunidad.", desc_en: "We connect young adults to grow together in faith, purpose and community." },
+    { key: "damas", name: "Damas", name_en: "Women", icon: "heart", leaders: "Yajaira Burgos", photo: "assets/img/ministerios/door-damas.jpg",
+      desc: "Mujeres que crecen en Cristo y se fortalecen juntas en cada etapa de la vida.", desc_en: "Women growing in Christ and strengthening one another in every season of life." },
+    { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/ministerios/door-caballeros.jpg",
+      desc: "Hombres comprometidos a liderar con integridad en su hogar y comunidad.", desc_en: "Men committed to leading with integrity at home and in their community." },
+    { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html", photo: "assets/img/ministerios/door-matrimonios.jpg",
+      desc: "Fortalecemos matrimonios saludables basados en principios bíblicos y amor genuino.", desc_en: "We strengthen healthy marriages built on biblical principles and genuine love." },
+    { key: "adoracion", name: "Adoración y Músicos", name_en: "Worship & Musicians", icon: "heart", leaders: "Pastora Rev. Lucy Feliciano", leaders_en: "Pastor Rev. Lucy Feliciano", photo: "assets/img/ministerios/door-adoracion.jpg",
+      desc: "Guiamos a la iglesia a la presencia de Dios con adoración, excelencia y un corazón rendido.", desc_en: "We lead the church into God's presence with worship, excellence and a surrendered heart." },
+    { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karem Hernández", page: "evangelismo.html", photo: "assets/img/ministerios/door-evangelismo.jpg",
+      desc: "Llevamos el mensaje de Jesús a nuestra comunidad con amor y esperanza.", desc_en: "We take the message of Jesus to our community with love and hope." },
+    { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Iliana Martínez", page: "misiones.html", photo: "assets/img/ministerios/door-misiones.jpg",
+      desc: "Apoyamos la expansión del evangelio sirviendo y alcanzando a las naciones.", desc_en: "We support the spread of the gospel by serving and reaching the nations." },
+    { key: "hospitalidad", name: "Hospitalidad", name_en: "Hospitality", icon: "home", leaders: "Pastores Fernando & María Costas", leaders_en: "Pastors Fernando & María Costas", photo: "assets/img/ministerios/door-hospitalidad.jpg",
+      desc: "Hacemos que cada persona se sienta en casa desde el primer momento.", desc_en: "We make every person feel at home from the very first moment." },
+    { key: "ujieres", name: "Ujieres", name_en: "Ushers", icon: "hello", leaders: "Hnos. Ricardo & Esperanza Salas", leaders_en: "Ricardo & Esperanza Salas", page: "ujieres.html", photo: "assets/img/ministerios/door-ujieres.jpg",
+      desc: "Recibimos a cada persona con orden, servicio y una cálida bienvenida.", desc_en: "We receive every person with order, service and a warm welcome." },
+    { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/ministerios/door-servicio.jpg",
+      desc: "Servimos con excelencia preparando espacios que reflejen honra a Dios.", desc_en: "We serve with excellence, preparing spaces that honor God." },
+    { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/ministerios/door-media.jpg",
+      desc: "Utilizamos la creatividad y la tecnología para compartir el mensaje de Jesús.", desc_en: "We use creativity and technology to share the message of Jesus." },
+    { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", photo: "assets/img/ministerios/door-seguridad.jpg",
+      desc: "Ayudamos a brindar un entorno seguro para cada familia y visitante.", desc_en: "We help provide a safe environment for every family and guest." }
   ],
 
   /* Nosotros · Video de bienvenida de los pastores (60-90 s).

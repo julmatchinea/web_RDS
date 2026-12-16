@@ -2831,3 +2831,53 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
 @media (prefers-reduced-motion: reduce) {
   .uj-door-badge { animation: none; }
 }
+
+/* ===================== MINISTERIOS (ministerios.html): 15 puertas en filas completas ===================== */
+#lista .min-grid:has(.door-card) { grid-template-columns: repeat(5, 1fr); gap: 2.2rem 1.1rem; }
+#lista .door { --f: 11px; margin-bottom: 20px; }
+#lista .door-info h3 { font-size: 1.08rem; }
+#lista .door-info p { font-size: .86rem; line-height: 1.45; margin-bottom: .45rem; }
+#lista .door-info .leaders { font-size: .78rem; }
+#lista .door-inside b { font-size: 1.05rem; }
+@media (max-width: 1100px) { #lista .min-grid:has(.door-card) { grid-template-columns: repeat(3, 1fr); gap: 2.4rem 1.4rem; } }
+@media (max-width: 700px) {
+  #lista .min-grid:has(.door-card) { grid-template-columns: repeat(2, 1fr); gap: 2rem .9rem; }
+  #lista .door-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; }
+  #lista .door-card .door { width: 100%; }
+}
+
+/* Portada de Ministerios: mosaico vivo «Hay un lugar para…»
+   6 recuadros de tamaños distintos; cada uno cambia entre 2-3 fotos (data.js → minMosaic).
+   La palabra dorada del título cambia y enciende su recuadro (data-hi en .mo-grid). */
+.mo-hero .container.mo-hero-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+.mo-hero h1 { line-height: 1.02; }
+.mo-word { display: inline-block; color: var(--gold); transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
+.mo-word.out { opacity: 0; transform: translateY(.35em); filter: blur(4px); }
+.mo-grid { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); gap: 10px; aspect-ratio: 1 / 1.02; }
+.mo-grid::before { content: ""; position: absolute; inset: 16px -16px -16px 16px; border: 2px solid var(--gold); border-radius: 26px; z-index: -1; }
+.mo-t { position: relative; overflow: hidden; border-radius: 18px; background: var(--navy-900); box-shadow: 0 24px 50px -26px rgba(0, 0, 0, .8); transition: transform .6s var(--ease), filter .6s ease, box-shadow .6s ease; }
+.mo-t img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mo-t img.cy { opacity: 0; transform: scale(1.12); transition: opacity 1.1s ease, transform 6s ease-out; }
+.mo-t img.cy.on { opacity: 1; transform: scale(1); }
+.mo-t::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 13, 34, .7), transparent 42%); pointer-events: none; }
+.mo-t b { position: absolute; left: 10px; bottom: 9px; z-index: 1; padding: .28rem .7rem; border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--navy-900); font-size: .74rem; font-weight: 800; transition: background .4s, color .4s; }
+.mo-fam { grid-area: 1 / 1 / 5 / 3; }
+.mo-nin { grid-area: 1 / 3 / 3 / 5; }
+.mo-jov { grid-area: 1 / 5 / 4 / 7; }
+.mo-ado { grid-area: 3 / 3 / 7 / 5; }
+.mo-gen { grid-area: 5 / 1 / 7 / 3; }
+.mo-ser { grid-area: 4 / 5 / 7 / 7; }
+.mo-grid[data-hi]:not([data-hi="all"]) .mo-t { filter: saturate(.55) brightness(.6); }
+.mo-grid[data-hi="fam"] .mo-fam, .mo-grid[data-hi="nin"] .mo-nin, .mo-grid[data-hi="jov"] .mo-jov,
+.mo-grid[data-hi="ado"] .mo-ado, .mo-grid[data-hi="gen"] .mo-gen, .mo-grid[data-hi="ser"] .mo-ser {
+  filter: none; transform: scale(1.04); z-index: 2; box-shadow: 0 0 0 3px var(--gold), 0 30px 60px -20px rgba(255, 183, 3, .45); }
+.mo-grid[data-hi="fam"] .mo-fam b, .mo-grid[data-hi="nin"] .mo-nin b, .mo-grid[data-hi="jov"] .mo-jov b,
+.mo-grid[data-hi="ado"] .mo-ado b, .mo-grid[data-hi="gen"] .mo-gen b, .mo-grid[data-hi="ser"] .mo-ser b { background: var(--gold); color: var(--navy-950); }
+@media (max-width: 900px) {
+  .mo-hero .container.mo-hero-in { grid-template-columns: 1fr; }
+  .mo-grid { gap: 7px; margin-right: 14px; }
+  .mo-grid::before { inset: 10px -10px -10px 10px; }
+  .mo-t { border-radius: 14px; }
+  .mo-t b { font-size: .68rem; left: 7px; bottom: 6px; padding: .2rem .55rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mo-word, .mo-t { transition: none; } }

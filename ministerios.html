@@ -12,20 +12,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261216a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261216c">
 </head>
 <body>
   <div id="site-header"></div>
   <main id="main">
-    <!-- PORTADA: fotos que se funden (data.js → minHero) -->
-    <section class="page-hero kids-hero has-fig">
+    <!-- PORTADA: mosaico vivo «Hay un lugar para…» (data.js → minMosaic). La palabra dorada cambia y enciende su recuadro. -->
+    <section class="page-hero kids-hero mo-hero">
       <div class="bg"><div class="fx-bg" aria-hidden="true"><i></i><i></i><i></i></div></div>
-      <div class="container">
-        <span class="eyebrow light">Ministerios</span>
-        <h1>Hay un lugar para ti</h1>
-        <p class="lead">Cada etapa de la vida tiene un espacio en la iglesia. Encuentra tu comunidad y usa tus dones para servir.</p>
-        <div class="hero-ctas"><a class="btn btn-gold" href="#lista">Ver los ministerios</a><a class="btn btn-outline" href="contacto.html">Quiero servir</a></div>
-        <figure class="hero-fig"><div class="hero-fig-in" data-cycle="minHero" data-dir="ministerios"><img src="assets/img/ministerios/portada-01.jpg" alt="Hermanas del ministerio de Damas de Rosa de Sarón" width="1000" height="750" fetchpriority="high"></div></figure>
+      <div class="container mo-hero-in">
+        <div>
+          <span class="eyebrow light">Ministerios</span>
+          <h1>Hay un lugar<br>para <span class="mo-word" data-mo-words='[["ti","all"],["tus hijos","nin"],["los jóvenes","jov"],["tu familia","fam"],["adorar","ado"],["cada generación","gen"],["servir","ser"]]'>ti</span></h1>
+          <p class="lead">Cada etapa de la vida tiene un espacio en la iglesia. Encuentra tu comunidad y usa tus dones para servir.</p>
+          <div class="hero-ctas"><a class="btn btn-gold" href="#lista">Ver los ministerios</a><a class="btn btn-outline" href="contacto.html">Quiero servir</a></div>
+        </div>
+        <div class="mo-grid" data-hi="all">
+          <span class="mo-t mo-fam" data-cycle="mo-fam" data-dir="ministerios"><img src="assets/img/ministerios/mo-fam-1.jpg" alt="Una familia de Rosa de Sarón con sus hijos" fetchpriority="high"><b>Familias</b></span>
+          <span class="mo-t mo-nin" data-cycle="mo-nin" data-dir="ministerios"><img src="assets/img/ministerios/mo-nin-1.jpg" alt="Niños felices en la Iglesia de Niños" loading="lazy"><b>Niños</b></span>
+          <span class="mo-t mo-jov" data-cycle="mo-jov" data-dir="ministerios"><img src="assets/img/ministerios/mo-jov-1.jpg" alt="Jóvenes cantando en el altar" loading="lazy"><b>Jóvenes</b></span>
+          <span class="mo-t mo-ado" data-cycle="mo-ado" data-dir="ministerios"><img src="assets/img/ministerios/mo-ado-1.jpg" alt="La congregación adorando con las manos en alto" loading="lazy"><b>Adoración</b></span>
+          <span class="mo-t mo-gen" data-cycle="mo-gen" data-dir="ministerios"><img src="assets/img/ministerios/mo-gen-1.jpg" alt="Hermanas mayores adorando en el culto" loading="lazy"><b>Generaciones</b></span>
+          <span class="mo-t mo-ser" data-cycle="mo-ser" data-dir="ministerios"><img src="assets/img/ministerios/mo-ser-1.jpg" alt="Un ujier recibiendo en la puerta de la iglesia" loading="lazy"><b>Servir</b></span>
+        </div>
       </div>
     </section>
 
@@ -73,7 +82,7 @@
     <div style="height:clamp(3rem,6vw,5rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261216a"></script>
-  <script src="assets/js/main.js?v=20261216a"></script>
+  <script src="assets/js/data.js?v=20261216c"></script>
+  <script src="assets/js/main.js?v=20261216c"></script>
 </body>
 </html>
