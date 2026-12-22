@@ -137,6 +137,7 @@
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
       ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
       ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
+      ["hospitalidad.html", L("Hospitalidad", "Hospitality")],
       ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["discipulado.html", L("Discipulado", "Discipleship")],
@@ -898,7 +899,7 @@
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"], ho: [D.hospitality, "hospitalidad"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
     // Sin álbumes todavía: tarjetas "Próximamente"
@@ -939,7 +940,7 @@
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men, ad: D.worship }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men, ad: D.worship, ho: D.hospitality }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1368,7 +1369,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero, cbHero: D.men && D.men.hero, adHero: D.worship && D.worship.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero, cbHero: D.men && D.men.hero, adHero: D.worship && D.worship.hero, hoHero: D.hospitality && D.hospitality.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
         || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1916,6 +1917,36 @@
       ws.forEach((w, i) => w.classList.toggle("on", i / ws.length < k));
     };
     addEventListener("scroll", lit, { passive: true }); addEventListener("resize", lit); lit();
+  });
+  /* ---------- Hospitalidad: gafete y tres momentos ----------
+     El nombre que se escribe solo cambia los textos con data-name; no se guarda ni se envía. */
+  $$("[data-ho-form]").forEach(a => { if (D.hospitality && D.hospitality.form) { a.href = D.hospitality.form; a.target = "_blank"; a.rel = "noopener"; } });
+  if ($("#ho-name")) {
+    const inp = $("#ho-name"), els = $$("[data-name]").map(el => ({ el, html: el.innerHTML }));
+    let tm;
+    const paint = () => {
+      const raw = inp.value.trim().replace(/\s+/g, " "), n = raw.charAt(0).toUpperCase() + raw.slice(1);
+      els.forEach(({ el, html }) => {
+        el.classList.add("is-out");
+        setTimeout(() => {
+          if (!n) el.innerHTML = html;
+          else {
+            el.textContent = "";
+            el.dataset.name.split("|").forEach((s, i) => { if (i) el.append(document.createElement("br")); el.append(s.replace("{n}", () => n)); });
+          }
+          el.classList.remove("is-out");
+        }, 240);
+      });
+    };
+    inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(paint, 450); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
+  }
+  $$("[data-ho-story]").forEach(box => {
+    const st = $$(".ho-step", box), pics = $$(".ho-stage img", box);
+    const show = i => { st.forEach((s, j) => s.classList.toggle("is-on", j === i)); pics.forEach((p, j) => p.classList.toggle("is-on", j === i)); };
+    show(0);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(st.indexOf(e.target)); }), { rootMargin: "-48% 0px -48% 0px" });
+    st.forEach(s => io.observe(s));
   });
   if (D.ushers && D.ushers.form) $$("[data-uj-form]").forEach(a => { a.href = D.ushers.form; a.target = "_blank"; a.rel = "noopener"; });
   renderMissions();

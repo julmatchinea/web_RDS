@@ -468,7 +468,7 @@ window.RDS = {
       desc: "Llevamos a Jesús a nuestra comunidad.", desc_en: "Taking Jesus to our community." },
     { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Iliana Martínez", page: "misiones.html", photo: "assets/img/ministerios/door-misiones.jpg",
       desc: "Llevamos el evangelio a las naciones.", desc_en: "Taking the gospel to the nations." },
-    { key: "hospitalidad", name: "Hospitalidad", name_en: "Hospitality", icon: "home", leaders: "Pastores Fernando & María Costas", leaders_en: "Pastors Fernando & María Costas", photo: "assets/img/ministerios/door-hospitalidad.jpg",
+    { key: "hospitalidad", name: "Hospitalidad", name_en: "Hospitality", icon: "home", leaders: "Pastores Fernando & María Costas", leaders_en: "Pastors Fernando & María Costas", page: "hospitalidad.html", photo: "assets/img/ministerios/door-hospitalidad.jpg",
       desc: "Que cada persona se sienta en casa.", desc_en: "Helping everyone feel at home." },
     { key: "ujieres", name: "Ujieres", name_en: "Ushers", icon: "hello", leaders: "Hnos. Ricardo & Esperanza Salas", leaders_en: "Ricardo & Esperanza Salas", page: "ujieres.html", photo: "assets/img/ministerios/door-ujieres.jpg?v=2",
       desc: "Orden, servicio y una cálida bienvenida.", desc_en: "Order, service and a warm welcome." },
@@ -718,6 +718,18 @@ window.RDS = {
         videos: [] },
       { title: "Noche de Talentos", title_en: "Talent Night", date: "30 de julio y 29 de octubre de 2025", date_en: "July 30 and October 29, 2025",
         photos: ["noche-01@50% 40%", "noche-02@60% 50%", "noche-03@38% 50%", "noche-04@50% 40%", "noche-05@30% 50%", "noche-06@60% 50%", "noche-07@50% 60%", "noche-08@62% 60%", "noche-09@30% 60%", "noche-10@55% 60%", "noche-11@50% 60%", "noche-12@30% 50%", "noche-13@28% 50%"],
+        videos: [] }
+    ],
+    testimonies: []
+  },
+
+  /* Hospitalidad (hospitalidad.html). form: registro de visitas en Breeze (público). */
+  hospitality: {
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/ce077a",
+    hero: ["mesa-01", "puerta-01", "abrazo-02", "familia-01"],
+    albums: [
+      { title: "Bienvenidos a casa", title_en: "Welcome home", date: "Domingos en Rosa de Sarón", date_en: "Sundays at Rosa de Sarón",
+        photos: ["familia-02", "puerta-06@60% 40%", "abrazo-04", "familia-03", "abrazo-03@55% 40%", "puerta-05@55% 60%"],
         videos: [] }
     ],
     testimonies: []

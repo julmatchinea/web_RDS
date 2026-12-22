@@ -64,6 +64,7 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
       Fotos propias de los jóvenes adultos para la portada y los 4 pilares.
 - [x] Matrimonios: foto nueva de los Pastores Aparcedo frente a la cortina negra (`equipo/aparcedo.jpg`, 13 dic 2026).
 - [ ] Damas (`damas.html`): testimonios reales (con permiso) → `women.testimonies`. Cada celebración o retiro nuevo es un álbum en `women.albums` (el más nuevo primero).
+- [ ] Hospitalidad (`hospitalidad.html`): testimonios reales → `hospitality.testimonies`. El registro de visitas está en `hospitality.form`.
 - [ ] Adoración (`adoracion.html`): crear el formulario en Breeze y pegar el enlace en `worship.form` (`assets/js/data.js`). Testimonios reales → `worship.testimonies`.
 - [ ] Caballeros (`caballeros.html`): testimonios reales (con permiso) → `men.testimonies`. Cada retiro o actividad nueva es un álbum en `men.albums` (el más nuevo primero).
 - [ ] Evangelismo: anunciar las próximas salidas en `evangelism.announcements` (se ocultan solas cuando pasa la fecha) y añadir un álbum nuevo después de cada salida (`evangelism.albums`, el más nuevo primero).
