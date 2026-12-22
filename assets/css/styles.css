@@ -2950,15 +2950,15 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
 @media (max-width: 760px) { .lec-groups { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .lec-page .ps div { grid-template-columns: 1fr; gap: 0; } }
 /* Barra principal con 8 opciones: más compacta en pantallas medianas para que nada choque */
-@media (min-width: 1021px) and (max-width: 1500px) { .brand-text { display: none; } }
-@media (min-width: 1021px) and (max-width: 1340px) { .main-nav a.nav-top, .main-nav button.nav-top { padding-inline: .45rem; font-size: .95rem; } }
+@media (min-width: 1021px) and (max-width: 1430px) { .brand-text { display: none; } }
+@media (min-width: 1021px) and (max-width: 1340px) { .main-nav a.nav-top, .main-nav button.nav-top { padding-inline: .65rem; font-size: .95rem; } }
 @media (min-width: 1021px) and (max-width: 1250px) { .new-link { display: none; } }
-@media (min-width: 1021px) and (max-width: 1090px) { .main-nav a.nav-top, .main-nav button.nav-top { padding-inline: .3rem; font-size: .9rem; } }
-@media (min-width: 1501px) { .main-nav a.nav-top, .main-nav button.nav-top { padding-inline: .55rem; } }
+@media (min-width: 1021px) and (max-width: 1090px) { .main-nav a.nav-top, .main-nav button.nav-top { padding-inline: .5rem; font-size: .9rem; } }
+@media (min-width: 1501px) { .main-nav a.nav-top, .main-nav button.nav-top { padding-inline: .85rem; } }
 
 /* Lecciones: código de colores de la Guía del Presentador (--c color, --t fondo suave para leer) */
 .lec-page .c-gris { --c: #4b5563; --t: #f1f3f5; }
-.lec-page .c-azul { --c: #1456c4; --t: #eaf2ff; }
+.lec-page .c-azul { --c: #0f4289; --t: #e9f0fb; }
 .lec-page .c-agua { --c: #0b7a70; --t: #e6f7f4; }
 .lec-page .c-amarillo { --c: #ffb703; --t: #fff5d6; }
 .lec-page .c-verde { --c: #18803b; --t: #e8f7ec; }
@@ -2980,7 +2980,7 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
 .lec-page .sec .pledge { color: var(--c); }
 .lec-page .sec .copy { background: var(--c); }
 .lec-page .sec .copy:hover { background: var(--navy-900); }
-.lec-now .verse { background: #1456c4; }
+.lec-now .verse { background: #0f4289; }
 .lec-now .verse small { color: #ffe08a; }
 .is-preview .lec-now .tag { background: var(--gold); color: var(--navy-950); box-shadow: 0 0 0 4px rgba(255, 183, 3, .28); }
 .lec-code[hidden] { display: none; }
@@ -2989,3 +2989,27 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
 .lec-code div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
 .lec-foot .lec-code input { flex: 1 1 180px; width: auto; min-width: 0; height: 48px; padding: 0 1rem; border: 1px solid #b9c7d1; border-radius: 10px; font: inherit; font-size: 1rem; }
 .lec-code p { margin: .6rem 0 0; color: #b3131f; font-weight: 600; }
+
+/* Lista de lecciones: abierta (azul), vista previa de líderes (dorado) y cerrada (gris) */
+.lec-page .arch ol { gap: 12px; }
+.lec-page .arch button { --k: #0f4289; min-height: 76px; padding: .9rem 1.1rem; border: 2px solid #b5c9e4; border-radius: 16px; box-shadow: 0 3px 10px rgba(6, 53, 75, .09); transition: transform .25s, border-color .25s, box-shadow .25s, background .25s; }
+.lec-page .arch button.is-pv { --k: #8a5a00; background: #fff8e1; border-color: #f0c14b; }
+.lec-page .arch button.is-soon { --k: #5b6773; background: #eef1f4; border-color: #cfd7de; box-shadow: none; }
+.lec-page .arch .n { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--k); color: #fff; font-size: 1.2rem; transition: transform .25s; }
+.lec-page .arch .is-pv .n { background: var(--gold); color: var(--navy-950); }
+.lec-page .arch .st { padding: .35rem .8rem; border-radius: 999px; background: #fff; border: 1.5px solid var(--k); color: var(--k); font-size: .84rem; font-weight: 700; white-space: nowrap; transition: background .25s, color .25s; }
+.lec-page .arch button.is-pv[aria-current="true"] { background: #ffefb8; }
+.lec-page .arch button[aria-current="true"] { border-color: var(--k); box-shadow: inset 6px 0 0 var(--gold), 0 3px 10px rgba(6, 53, 75, .09); }
+.lec-page .arch button:active:not(:disabled) { transform: scale(.99); }
+@media (hover: hover) {
+  .lec-page .arch button:not(:disabled):hover { transform: translateY(-4px); border-color: var(--k); box-shadow: 0 14px 28px rgba(6, 53, 75, .2); }
+  .lec-page .arch button:not(:disabled):hover .n { transform: scale(1.1); }
+  .lec-page .arch button:not(:disabled):hover .st { background: var(--k); color: #fff; }
+  .lec-page .arch button.is-pv:hover .st { background: var(--gold); border-color: var(--gold); color: var(--navy-950); }
+  .lec-page .arch button.is-soon:hover { border-color: #9aa8b4; background: #e6ebef; }
+}
+@media (max-width: 520px) {
+  .lec-page .arch button { grid-template-columns: 46px minmax(0, 1fr); }
+  .lec-page .arch .st { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .lec-page .arch button, .lec-page .arch .n, .lec-page .arch .st { transition: none; transform: none !important; } }

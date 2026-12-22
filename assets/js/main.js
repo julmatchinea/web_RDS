@@ -162,7 +162,7 @@
       [D.links.facebook, "Facebook", true],
       [D.links.instagram, "Instagram", true]
     ]},
-    { t: L("Lecciones de Grupos", "Group Lessons"), h: "lecciones.html" },
+    { t: L("Lecciones de Grupos", "Group Lessons"), short: L("Lecciones", "Lessons"), h: "lecciones.html" },
     { t: L("Donar", "Give"), h: "ofrendar.html", btn: true }
   ];
   // Pie de página: Nosotros conserva su columna con las partes de la página
@@ -183,7 +183,7 @@
     if (!host) return;
     const nav = MENU.map((m, i) => {
       if (m.btn) return `<a class="btn btn-gold nav-give" href="${m.h}">${m.t}</a>`;
-      const label = m.live ? `<span class="live-dot" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${m.t}</span></span>` : m.t;
+      const label = m.live ? `<span class="live-dot" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${m.t}</span></span>` : m.short || m.t;
       if (!m.items) return `<a class="nav-top" href="${m.h}"${here(m.h) && !m.h.includes("#") ? ' aria-current="page"' : ""}>${label}</a>`;
       const on = m.items.some(([h]) => here(h)) ? " is-current" : "";
       return `<div class="nav-item${on}">
