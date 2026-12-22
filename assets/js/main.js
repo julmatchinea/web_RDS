@@ -1918,6 +1918,86 @@
     };
     addEventListener("scroll", lit, { passive: true }); addEventListener("resize", lit); lit();
   });
+  /* ---------- Media & Creativo: tomas, enfoque, áreas y pantallas ---------- */
+  $$("[data-mc-form]").forEach(a => { if (D.media && D.media.form) { a.href = D.media.form; a.target = "_blank"; a.rel = "noopener"; } });
+  // Cambia la foto visible con un corte de estudio: barrido, círculo, persiana o empuje
+  const mcCuts = [
+    [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+    [{ clipPath: "circle(0% at 60% 45%)" }, { clipPath: "circle(120% at 60% 45%)" }],
+    [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+    [{ transform: "translateX(100%)" }, { transform: "none" }]
+  ];
+  const mcCut = (imgs, i) => {
+    const on = imgs.find(x => x.classList.contains("is-on")), nx = imgs[i];
+    if (on === nx) return;
+    imgs.forEach(x => { x.classList.remove("is-prev"); x.getAnimations().forEach(a => a.cancel()); });
+    if (on) { on.classList.remove("is-on"); on.classList.add("is-prev"); }
+    nx.classList.add("is-on");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) nx.animate(mcCuts[i % mcCuts.length], { duration: 720, easing: "cubic-bezier(.7,0,.2,1)" });
+  };
+  // Avanza solo mientras se ve; se detiene para siempre cuando el visitante toma el control
+  const mcAuto = (el, step, ms) => {
+    let id = 0, off = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stop = () => { clearInterval(id); id = 0; };
+    new IntersectionObserver(es => { stop(); if (es[0].isIntersecting && !off) id = setInterval(step, ms); }, { threshold: .35 }).observe(el);
+    return () => { off = true; stop(); };
+  };
+  $$("[data-switcher]").forEach(box => {
+    const shots = $$(".mc-shot", box), cams = $$(".mc-cam", box); let n = 0;
+    const go = i => { n = i; mcCut(shots, i); cams.forEach((c, k) => c.setAttribute("aria-pressed", k === i)); };
+    const end = mcAuto(box, () => go((n + 1) % shots.length), 4200);
+    cams.forEach((c, i) => c.addEventListener("click", () => { end(); go(i); }));
+  });
+  $$("[data-focus]").forEach(box => {
+    const inp = $("input", box); let mine = false;
+    const put = () => box.style.setProperty("--f", inp.value / 100);
+    inp.addEventListener("input", () => { mine = true; put(); });
+    // autoenfoque: al llegar, el lente busca y aclara la foto
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { inp.value = 100; put(); return; }
+      let t0 = 0;
+      const run = now => {
+        if (mine) return;
+        t0 = t0 || now;
+        const t = Math.min(1, (now - t0) / 2600);
+        inp.value = 100 * (t < .5 ? .72 * Math.sin(t * Math.PI) : t < .7 ? .72 - (t - .5) * 1.4 : .44 + (t - .7) / .3 * .56);
+        put(); if (t < 1) requestAnimationFrame(run);
+      };
+      setTimeout(() => requestAnimationFrame(run), 700);
+    }, { threshold: .5 });
+    io.observe(box); put();
+  });
+  $$("[data-areas]").forEach(box => {
+    const bs = $$(".mc-area", box), imgs = $$(".mc-frame img", box); let n = 0;
+    const go = i => { n = i; mcCut(imgs, i); bs.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.setAttribute("aria-expanded", k === i); }); };
+    const end = mcAuto(box, () => go((n + 1) % bs.length), 3600);
+    bs.forEach((b, i) => b.addEventListener("click", () => { end(); go(i); }));
+  });
+  $$("[data-formats]").forEach(box => {
+    const bs = $$(".mc-fm", box), stage = $(".mc-stage", box), scr = $(".mc-screen", box);
+    // proporción (ancho/alto), borde y esquinas de cada pantalla
+    const F = { ancha: [2.35, 10, 8], tele: [16 / 9, 14, 16], movil: [9 / 18.5, 9, 36], cuadro: [1, 0, 6] };
+    let n = 0;
+    const fit = () => {
+      const [r, bz, rd] = F[bs[n].dataset.fm], W = stage.clientWidth, H = stage.clientHeight, q = bs[n].dataset.fm === "ancha" && W < 600 ? 1.7 : r, w = Math.min(W, H * q);
+      scr.style.setProperty("--w", w + "px"); scr.style.setProperty("--h", w / q + "px");
+      scr.style.setProperty("--bz", bz + "px"); scr.style.setProperty("--rd", rd + "px");
+    };
+    const go = i => {
+      n = i; bs.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      $$("[data-fl]", box).forEach(a => { a.hidden = a.dataset.fl !== bs[i].dataset.fm; }); fit();
+    };
+    fit(); addEventListener("resize", fit);
+    const end = mcAuto(stage, () => go((n + 1) % bs.length), 3400);
+    bs.forEach((b, i) => b.addEventListener("click", () => { end(); go(i); }));
+  });
+  $$(".mc-lens").forEach(box => {
+    const reel = $(".mc-reel", box);
+    $$("[data-dir]", box).forEach(b => b.addEventListener("click", () => reel.scrollBy({ left: b.dataset.dir * reel.clientWidth * .6, behavior: "smooth" })));
+  });
+  $$("[data-mc-video]").forEach(el => { const m = D.messages[0]; el.innerHTML = videoHTML(m.id, m.title) + `<p>${m.title}</p>`; initVideos(el); });
   /* ---------- Seguridad: la linterna, las cuatro fotos y las luces de la casa ---------- */
   $$("[data-sg-form]").forEach(a => { if (D.security && D.security.form) { a.href = D.security.form; a.target = "_blank"; a.rel = "noopener"; } });
   $$("[data-lantern]").forEach(sec => {

@@ -474,7 +474,7 @@ window.RDS = {
       desc: "Orden, servicio y una cálida bienvenida.", desc_en: "Order, service and a warm welcome." },
     { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Liz Mary Concepción", page: "servicio.html", photo: "assets/img/ministerios/door-servicio.jpg?v=2",
       desc: "Preparamos la casa de Dios con excelencia.", desc_en: "Preparing God's house with excellence." },
-    { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/ministerios/door-media.jpg",
+    { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", page: "media.html", photo: "assets/img/ministerios/door-media.jpg",
       desc: "Creatividad y tecnología para el evangelio.", desc_en: "Creativity and technology for the gospel." },
     { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", page: "seguridad.html", photo: "assets/img/ministerios/door-seguridad.jpg",
       desc: "Un lugar seguro para cada familia.", desc_en: "A safe place for every family." }
@@ -722,6 +722,10 @@ window.RDS = {
     ],
     testimonies: []
   },
+
+  /* Media & Creativo (media.html). form: enlace del formulario de Breeze cuando exista.
+     Mientras esté vacío, los botones llevan a "Conectarme" en contacto.html. El video es el primero de "messages". */
+  media: { form: "" },
 
   /* Seguridad (seguridad.html). form: enlace del formulario de Breeze cuando exista.
      Mientras esté vacío, los botones llevan a "Conectarme" en contacto.html. */
