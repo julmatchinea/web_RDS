@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><!-- BORRADOR: quitar al publicar oficialmente -->
+  <title>Lecciones de Grupos (Ministerios) 2027 · Iglesia Rosa de Sarón</title>
+  <meta name="description" content="Lecciones de los miércoles para Damas y Caballeros, Jóvenes Adultos, Jóvenes y Juveniles de la Iglesia Rosa de Sarón.">
+  <link rel="alternate" hreflang="es" href="lecciones.html">
+  <link rel="alternate" hreflang="en" href="en/lecciones.html">
+  <link rel="icon" href="assets/img/icono-rds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261221a">
+</head>
+<body class="yt-page lec-page">
+  <div id="site-header"></div>
+  <main id="main">
+    <!-- PORTADA: título, idioma y los 4 grupos (los botones los crea assets/js/lecciones.js) -->
+    <section class="lec-hero yt-glow">
+      <div class="container">
+        <div class="lec-top">
+          <span class="yt-chip"><span class="yt-dot"></span>Miércoles</span>
+          <div class="lec-lang" id="lang" role="group" aria-label="Idioma de las lecciones" hidden><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+        </div>
+        <h1 id="ttl">Lecciones de Grupos (Ministerios) 2027</h1>
+        <p class="lead" id="sub">Aprender · Hacer · Compartir</p>
+        <nav class="lec-groups" id="groups" aria-label="Grupo"></nav>
+      </div>
+    </section>
+
+    <!-- LECCIÓN: se llena sola según la fecha (cada una abre su miércoles) -->
+    <div class="lec-w">
+      <section class="lec-now" id="hero"></section>
+      <div id="body"></div>
+      <section class="arch"><h3 id="archT">Todas las lecciones</h3><ol id="arch"></ol></section>
+      <div class="lec-foot">
+        <p id="foot"></p>
+        <label><input type="checkbox" id="prev"> <span id="prevL">Vista previa para líderes: mostrar todas las lecciones</span></label>
+        <form class="lec-code" id="code" hidden>
+          <label for="codeI" id="codeL"></label>
+          <div><input type="text" id="codeI" autocomplete="off" autocapitalize="none" spellcheck="false" required><button type="submit" class="btn btn-dark" id="codeB"></button></div>
+          <p id="codeE" role="alert" hidden></p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js?v=20261221a"></script>
+  <script src="assets/js/main.js?v=20261221a"></script>
+  <!-- Va después de main.js. Aquí están las 26 lecciones de cada grupo (DATA) y el calendario -->
+  <script src="assets/js/lecciones.js?v=20261221a"></script>
+</body>
+</html>

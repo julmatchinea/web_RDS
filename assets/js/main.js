@@ -162,6 +162,7 @@
       [D.links.facebook, "Facebook", true],
       [D.links.instagram, "Instagram", true]
     ]},
+    { t: L("Lecciones de Grupos", "Group Lessons"), h: "lecciones.html" },
     { t: L("Donar", "Give"), h: "ofrendar.html", btn: true }
   ];
   // Pie de página: Nosotros conserva su columna con las partes de la página
