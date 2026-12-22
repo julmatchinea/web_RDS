@@ -462,7 +462,7 @@ window.RDS = {
       desc: "Hombres que lideran con integridad.", desc_en: "Men who lead with integrity." },
     { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html", photo: "assets/img/ministerios/door-matrimonios.jpg",
       desc: "Matrimonios firmes en la Palabra y el amor.", desc_en: "Marriages grounded in the Word and love." },
-    { key: "adoracion", name: "Adoración y Músicos", name_en: "Worship & Musicians", icon: "heart", leaders: "Pastora Rev. Lucy Feliciano", leaders_en: "Pastor Rev. Lucy Feliciano", photo: "assets/img/ministerios/door-adoracion.jpg",
+    { key: "adoracion", name: "Adoración y Músicos", name_en: "Worship & Musicians", icon: "heart", leaders: "Pastora Rev. Lucy Feliciano", leaders_en: "Pastor Rev. Lucy Feliciano", page: "adoracion.html", photo: "assets/img/ministerios/door-adoracion.jpg",
       desc: "Músicos y cantores que nos guían a Su presencia.", desc_en: "Musicians and singers leading us into His presence." },
     { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karem Hernández", page: "evangelismo.html", photo: "assets/img/ministerios/door-evangelismo.jpg",
       desc: "Llevamos a Jesús a nuestra comunidad.", desc_en: "Taking Jesus to our community." },
@@ -693,7 +693,7 @@ window.RDS = {
 
   /* Caballeros (caballeros.html): igual que Damas. hero: fotos de la portada (assets/img/caballeros/). */
   men: {
-    form: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad884",   // público: «RDS_Ministerio Hombres» (el mismo del código QR)
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad884",   // formulario público de Caballeros (el mismo del código QR)
     hero: ["retiro-14", "retiro-11", "retiro-07", "retiro-04"],
     albums: [
       { title: "Alrededor del fuego", title_en: "Around the fire", date: "Retiro de Caballeros", date_en: "Men's retreat",
@@ -702,6 +702,22 @@ window.RDS = {
         videos: [] },
       { title: "Día del Padre", title_en: "Father's Day", date: "Celebración de los padres · 14 de junio de 2025", date_en: "Fathers' celebration · June 14, 2025",
         photos: ["padres-01@50% 40%", "padres-02@42% 40%", "padres-03@50% 60%", "padres-04@50% 30%", "padres-05@60% 50%", "padres-06", "padres-07@50% 50%", "padres-08@30% 50%", "padres-09@55% 60%"],
+        videos: [] }
+    ],
+    testimonies: []
+  },
+
+  /* Adoración (adoracion.html). form: cuando exista el formulario en Breeze, pegar aquí el enlace;
+     mientras esté vacío, los botones abren Contacto → Conectarme. hero: fotos de la portada. */
+  worship: {
+    form: "",
+    hero: ["equipo-03", "equipo-01", "culto-04", "culto-07"],
+    albums: [
+      { title: "Domingos en casa", title_en: "Sundays at home", date: "Nuestros servicios", date_en: "Our services",
+        photos: ["culto-01@50% 60%", "culto-02", "culto-03@60% 50%", "culto-04@50% 50%", "culto-05", "culto-06@42% 50%", "culto-07@30% 40%", "culto-08", "culto-09@60% 50%", "culto-10@42% 50%", "culto-11", "culto-12", "culto-13"],
+        videos: [] },
+      { title: "Noche de Talentos", title_en: "Talent Night", date: "30 de julio y 29 de octubre de 2025", date_en: "July 30 and October 29, 2025",
+        photos: ["noche-01@50% 40%", "noche-02@60% 50%", "noche-03@38% 50%", "noche-04@50% 40%", "noche-05@30% 50%", "noche-06@60% 50%", "noche-07@50% 60%", "noche-08@62% 60%", "noche-09@30% 60%", "noche-10@55% 60%", "noche-11@50% 60%", "noche-12@30% 50%", "noche-13@28% 50%"],
         videos: [] }
     ],
     testimonies: []

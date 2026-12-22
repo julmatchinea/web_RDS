@@ -898,7 +898,7 @@
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
     // Sin álbumes todavía: tarjetas "Próximamente"
@@ -939,7 +939,7 @@
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men, ad: D.worship }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1368,7 +1368,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero, cbHero: D.men && D.men.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero, cbHero: D.men && D.men.hero, adHero: D.worship && D.worship.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
         || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1855,6 +1855,67 @@
       const r = box.getBoundingClientRect();
       if (!touched && !document.hidden && r.bottom > 0 && r.top < innerHeight) show((k + 1) % ps.length);
     }, 4500);
+  });
+  /* ---------- Adoración: consola y frase que se enciende ----------
+     Cinco canales suben solos al verse; el sexto («Tu voz») lo sube el visitante.
+     Con los seis arriba, las seis fotos se vuelven una sola: la iglesia adorando. */
+  $$("[data-ad-form]").forEach(a => { if (D.worship && D.worship.form) { a.href = D.worship.form; a.target = "_blank"; a.rel = "noopener"; } });
+  $$("[data-mixer]").forEach(box => {
+    const chs = $$(".ad-ch", box), you = chs[chs.length - 1], sec = box.parentElement;
+    const q = $("[data-mix-v]", sec), ref = $("[data-mix-r]", sec), reset = $("[data-mix-reset]", sec);
+    const val = chs.map(() => 0);
+    let timers = [], risen = false;
+    const read = c => { q.textContent = c.dataset.verse; ref.textContent = c.dataset.ref; };
+    const set = (i, v) => {
+      val[i] = Math.max(0, Math.min(1, v));
+      chs[i].style.setProperty("--v", val[i].toFixed(3));
+      $("input", chs[i]).value = Math.round(val[i] * 100);
+      you.classList.toggle("is-wait", val[val.length - 1] < .1);
+      const one = val.every(x => x > .85);
+      box.classList.toggle("is-one", one);
+      reset.hidden = !one;
+      if (one) read(you);
+    };
+    const mine = () => { timers.forEach(clearTimeout); chs.forEach((c, i) => { if (c !== you && (c.dataset.auto || !risen) && val[i] < .1) set(i, 1); delete c.dataset.auto; }); risen = true; };
+    const rise = () => {
+      risen = true; timers.forEach(clearTimeout);
+      timers = chs.slice(0, -1).map((c, i) => { c.dataset.auto = "1"; return setTimeout(() => { set(i, 1); read(c); }, 350 + i * 800); });
+    };
+    chs.forEach((c, i) => {
+      set(i, 0);
+      let y0 = null, v0 = 0, moved = false;
+      c.addEventListener("pointerdown", e => {
+        y0 = e.clientY; v0 = val[i]; moved = false;
+        if (e.pointerType === "mouse") { e.preventDefault(); c.setPointerCapture(e.pointerId); }
+      });
+      c.addEventListener("pointermove", e => {                 // con el mouse se arrastra; en el teléfono se toca
+        if (y0 === null || e.pointerType !== "mouse") return;
+        if (!moved && Math.abs(e.clientY - y0) < 5) return;
+        if (!moved) { moved = true; mine(); v0 = val[i]; c.classList.add("is-drag"); read(c); }
+        set(i, v0 + (y0 - e.clientY) / (c.clientHeight * .75));
+      });
+      const up = () => { y0 = null; c.classList.remove("is-drag"); };
+      c.addEventListener("pointerup", up);
+      c.addEventListener("pointercancel", up);
+      c.addEventListener("click", () => {
+        if (moved) { moved = false; return; }
+        if (box.classList.contains("is-one")) return;
+        const v = val[i]; mine(); read(c); set(i, v > .5 ? 0 : 1);
+      });
+      $("input", c).addEventListener("input", e => { const v = e.target.value / 100; mine(); read(c); set(i, v); });
+    });
+    reset.addEventListener("click", e => { chs.forEach((c, i) => set(i, 0)); read(chs[0]); if (!e.detail) $("input", you).focus({ preventScroll: true }); rise(); });
+    new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!risen) rise(); } }, { threshold: .35 }).observe(box);
+  });
+  $$("[data-lit]").forEach(p => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(" ");
+    const ws = $$("span", p);
+    const lit = () => {
+      const r = p.getBoundingClientRect(), k = (innerHeight * .82 - r.top) / (r.height + innerHeight * .22);
+      ws.forEach((w, i) => w.classList.toggle("on", i / ws.length < k));
+    };
+    addEventListener("scroll", lit, { passive: true }); addEventListener("resize", lit); lit();
   });
   if (D.ushers && D.ushers.form) $$("[data-uj-form]").forEach(a => { a.href = D.ushers.form; a.target = "_blank"; a.rel = "noopener"; });
   renderMissions();
