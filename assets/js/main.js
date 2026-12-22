@@ -899,7 +899,7 @@
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"], ho: [D.hospitality, "hospitalidad"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"], ho: [D.hospitality, "hospitalidad"], sv: [D.service, "servicio"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
     // Sin álbumes todavía: tarjetas "Próximamente"
@@ -940,7 +940,7 @@
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men, ad: D.worship, ho: D.hospitality }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men, ad: D.worship, ho: D.hospitality, sv: D.service }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1917,6 +1917,31 @@
       ws.forEach((w, i) => w.classList.toggle("on", i / ws.length < k));
     };
     addEventListener("scroll", lit, { passive: true }); addEventListener("resize", lit); lit();
+  });
+  /* ---------- Servicio & ProTemplo: arma tu turno ----------
+     La comanda solo cambia en pantalla; quien quiere servir llena el formulario de Breeze. */
+  $$("[data-sv-form]").forEach(a => { if (D.service && D.service.form) { a.href = D.service.form; a.target = "_blank"; a.rel = "noopener"; } });
+  $$("[data-sv-order]").forEach(box => {
+    const ars = $$(".sv-ar", box), days = $$(".sv-day", box), pics = $$(".sv-ph img", box), paper = $(".sv-paper", box);
+    const mark = (b, on) => { b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); };
+    const print = () => {
+      const i = ars.findIndex(b => b.classList.contains("is-on"));
+      $("[data-tk=area]", box).textContent = ars[i].textContent;
+      $("[data-tk=what]", box).textContent = ars[i].dataset.what;
+      $("[data-tk=days]", box).textContent = days.filter(b => b.classList.contains("is-on")).map(b => b.textContent).join(" · ");
+      pics.forEach((p, j) => p.classList.toggle("is-on", j === i));
+      paper.classList.remove("is-print"); void paper.offsetWidth; paper.classList.add("is-print");
+    };
+    ars.forEach(b => b.addEventListener("click", () => { ars.forEach(x => mark(x, x === b)); print(); }));
+    days.forEach(b => b.addEventListener("click", () => {
+      const on = b.classList.contains("is-on");
+      if (on && days.filter(x => x.classList.contains("is-on")).length === 1) return;   // siempre queda un día
+      mark(b, !on); print();
+    }));
+  });
+  $$("[data-sv-sale]").forEach(box => {
+    const s = D.service && D.service.sale; if (!s) return;
+    box.innerHTML = `<div class="sv-sale"><div><small>${L("Próxima venta ProTemplo", "Next ProTemplo sale")}</small><h3>${L(s.title, s.title_en || s.title)}</h3></div><p><b>${L(s.date, s.date_en || s.date)}</b><br>${L(s.goal, s.goal_en || s.goal)}</p></div>`;
   });
   /* ---------- Hospitalidad: gafete y tres momentos ----------
      El nombre que se escribe solo cambia los textos con data-name; no se guarda ni se envía. */

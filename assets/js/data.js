@@ -472,7 +472,7 @@ window.RDS = {
       desc: "Que cada persona se sienta en casa.", desc_en: "Helping everyone feel at home." },
     { key: "ujieres", name: "Ujieres", name_en: "Ushers", icon: "hello", leaders: "Hnos. Ricardo & Esperanza Salas", leaders_en: "Ricardo & Esperanza Salas", page: "ujieres.html", photo: "assets/img/ministerios/door-ujieres.jpg?v=2",
       desc: "Orden, servicio y una cálida bienvenida.", desc_en: "Order, service and a warm welcome." },
-    { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", photo: "assets/img/ministerios/door-servicio.jpg",
+    { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", page: "servicio.html", photo: "assets/img/ministerios/door-servicio.jpg",
       desc: "Preparamos la casa de Dios con excelencia.", desc_en: "Preparing God's house with excellence." },
     { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/ministerios/door-media.jpg",
       desc: "Creatividad y tecnología para el evangelio.", desc_en: "Creativity and technology for the gospel." },
@@ -718,6 +718,20 @@ window.RDS = {
         videos: [] },
       { title: "Noche de Talentos", title_en: "Talent Night", date: "30 de julio y 29 de octubre de 2025", date_en: "July 30 and October 29, 2025",
         photos: ["noche-01@50% 40%", "noche-02@60% 50%", "noche-03@38% 50%", "noche-04@50% 40%", "noche-05@30% 50%", "noche-06@60% 50%", "noche-07@50% 60%", "noche-08@62% 60%", "noche-09@30% 60%", "noche-10@55% 60%", "noche-11@50% 60%", "noche-12@30% 50%", "noche-13@28% 50%"],
+        videos: [] }
+    ],
+    testimonies: []
+  },
+
+  /* Servicio & ProTemplo (servicio.html). form: voluntarios en Breeze (público).
+     sale: próxima venta. Mientras sea null no aparece nada. Ejemplo:
+     { title: "Venta de pasteles", title_en: "Pasteles sale", date: "Domingo 10 de enero", date_en: "Sunday, January 10", goal: "Para Misiones", goal_en: "For Missions" } */
+  service: {
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/16bac653",
+    sale: null,
+    albums: [
+      { title: "Cena en familia", title_en: "Family dinner", date: "16 de diciembre de 2026", date_en: "December 16, 2026",
+        photos: ["cocina-02", "carrito@50% 60%", "cocina-03", "mesa-01", "mesa-02", "cena-01"],
         videos: [] }
     ],
     testimonies: []
