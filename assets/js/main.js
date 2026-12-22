@@ -1918,6 +1918,45 @@
     };
     addEventListener("scroll", lit, { passive: true }); addEventListener("resize", lit); lit();
   });
+  /* ---------- Seguridad: la linterna, las cuatro fotos y las luces de la casa ---------- */
+  $$("[data-sg-form]").forEach(a => { if (D.security && D.security.form) { a.href = D.security.form; a.target = "_blank"; a.rel = "noopener"; } });
+  $$("[data-lantern]").forEach(sec => {
+    const scene = $(".sg-scene", sec), lit = $(".sg-lit", sec), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W, H, x, y, tx, ty, r = 0, hand = 0, seen = true;   // hand: última vez que alguien movió la luz
+    const size = () => { W = lit.clientWidth; H = lit.clientHeight; };
+    size(); addEventListener("resize", size);
+    x = tx = W * .7; y = ty = H * .38;
+    const put = () => { lit.style.setProperty("--x", x + "px"); lit.style.setProperty("--y", y + "px"); lit.style.setProperty("--r", r + "px"); };
+    if (still) { r = Math.max(W, H) * .5; put(); return; }
+    scene.addEventListener("pointermove", e => { const b = scene.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; hand = performance.now(); }, { passive: true });
+    new IntersectionObserver(es => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) requestAnimationFrame(tick); }).observe(sec);
+    function tick(now) {
+      if (!seen) return;
+      if (!hand || now - hand > 2600) {   // sin mouse ni dedo, la luz recorre sola a la congregación
+        tx = W * (.52 + .4 * Math.sin(now / 2300)); ty = H * (.4 + .13 * Math.sin(now / 1500));
+      }
+      const go = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / Math.max(1, (sec.offsetHeight - scene.offsetHeight) * .85)));
+      const base = Math.max(180, Math.min(W * .3, 420)), full = Math.hypot(W, H) * 2.2;
+      r += ((base + (full - base) * go * go) - r) * .12;
+      x += (tx - x) * .09; y += (ty - y) * .09;
+      put(); requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+  $$("[data-sg-pans]").forEach(box => {
+    const ps = $$(".sg-pan", box);
+    const open = p => ps.forEach(x => { x.classList.toggle("is-on", x === p); x.setAttribute("aria-expanded", x === p); });
+    ps.forEach(p => { p.addEventListener("click", () => open(p)); p.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(p); }); });
+  });
+  $$("[data-sg-house]").forEach(box => {
+    const sws = $$(".sg-sw", box), msg = $(".sg-house-p", box), first = msg.textContent;
+    sws.forEach(s => s.addEventListener("click", () => {
+      s.setAttribute("aria-pressed", s.classList.toggle("is-on"));
+      const n = sws.filter(q => q.classList.contains("is-on")).length;
+      box.style.setProperty("--on", n);
+      msg.textContent = n === sws.length ? msg.dataset.done : first;
+    }));
+  });
   /* ---------- Servicio & ProTemplo: arma tu turno ----------
      La comanda solo cambia en pantalla; quien quiere servir llena el formulario de Breeze. */
   $$("[data-sv-form]").forEach(a => { if (D.service && D.service.form) { a.href = D.service.form; a.target = "_blank"; a.rel = "noopener"; } });

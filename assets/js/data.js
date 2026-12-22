@@ -476,7 +476,7 @@ window.RDS = {
       desc: "Preparamos la casa de Dios con excelencia.", desc_en: "Preparing God's house with excellence." },
     { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/ministerios/door-media.jpg",
       desc: "Creatividad y tecnología para el evangelio.", desc_en: "Creativity and technology for the gospel." },
-    { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", photo: "assets/img/ministerios/door-seguridad.jpg",
+    { key: "seguridad", name: "Seguridad", name_en: "Security", icon: "lock", leaders: "Alex Seda", page: "seguridad.html", photo: "assets/img/ministerios/door-seguridad.jpg",
       desc: "Un lugar seguro para cada familia.", desc_en: "A safe place for every family." }
   ],
 
@@ -722,6 +722,10 @@ window.RDS = {
     ],
     testimonies: []
   },
+
+  /* Seguridad (seguridad.html). form: enlace del formulario de Breeze cuando exista.
+     Mientras esté vacío, los botones llevan a "Conectarme" en contacto.html. */
+  security: { form: "" },
 
   /* Servicio & ProTemplo (servicio.html). form: voluntarios en Breeze (público).
      sale: próxima venta. Mientras sea null no aparece nada. Ejemplo:
