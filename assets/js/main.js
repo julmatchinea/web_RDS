@@ -898,7 +898,7 @@
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
     // Sin álbumes todavía: tarjetas "Próximamente"
@@ -939,7 +939,7 @@
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women, cb: D.men }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1368,7 +1368,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero,aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero, cbHero: D.men && D.men.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
         || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1840,10 +1840,11 @@
   // Ujieres: los botones «Únete al equipo» abren el formulario público de Breeze
   // Damas: formulario de registro y paneles que se abren (al tocar o pasar el mouse; si nadie toca, avanzan solos)
   if (D.women && D.women.form) $$("[data-wm-form]").forEach(a => { a.href = D.women.form; a.target = "_blank"; a.rel = "noopener"; });
-  $$("[data-wm-pans]").forEach(box => {
-    const ps = $$(".wm-pan", box);
+  if (D.men && D.men.form) $$("[data-cb-form]").forEach(a => { a.href = D.men.form; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-wm-pans], [data-cb-do]").forEach(box => {   // Caballeros usa lo mismo: cada opción enciende su foto grande
+    const ps = $$(".wm-pan, .cb-it", box), pics = $$(".cb-stage img", box);
     let k = 0, touched = false;
-    const show = i => { k = i; ps.forEach((p, j) => { p.classList.toggle("is-on", j === i); p.setAttribute("aria-expanded", j === i); }); };
+    const show = i => { k = i; ps.forEach((p, j) => { p.classList.toggle("is-on", j === i); p.setAttribute("aria-expanded", j === i); }); pics.forEach((p, j) => p.classList.toggle("is-on", j === i)); };
     ps.forEach((p, i) => {
       p.addEventListener("click", () => { touched = true; show(i); });
       p.addEventListener("focus", () => { touched = true; show(i); });

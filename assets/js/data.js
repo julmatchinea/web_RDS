@@ -458,7 +458,7 @@ window.RDS = {
       desc: "Creciendo juntos en fe y propósito.", desc_en: "Growing together in faith and purpose." },
     { key: "damas", name: "Damas", name_en: "Women", icon: "heart", leaders: "Yajaira Burgos", page: "damas.html", photo: "assets/img/ministerios/door-damas.jpg",
       desc: "Mujeres que se fortalecen en Cristo.", desc_en: "Women strengthened together in Christ." },
-    { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/ministerios/door-caballeros.jpg",
+    { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", page: "caballeros.html", photo: "assets/img/ministerios/door-caballeros.jpg",
       desc: "Hombres que lideran con integridad.", desc_en: "Men who lead with integrity." },
     { key: "matrimonios", name: "Matrimonios", name_en: "Marriages", icon: "rings", leaders: "Pastores Carlos & Ana Aparcedo", leaders_en: "Pastors Carlos & Ana Aparcedo", page: "matrimonios.html", photo: "assets/img/ministerios/door-matrimonios.jpg",
       desc: "Matrimonios firmes en la Palabra y el amor.", desc_en: "Marriages grounded in the Word and love." },
@@ -686,6 +686,22 @@ window.RDS = {
       { title: "Un día para celebrarlas", title_en: "A day to celebrate them", date: "Celebración de las madres en el parque · 10 de mayo de 2025", date_en: "Mothers' celebration at the park · May 10, 2025",
         photos: ["madres-01@50% 40%", "madres-02@22% 40%", "madres-03@82% 40%", "madres-04@50% 40%", "madres-05@85% 40%", "madres-06@85% 40%", "madres-07@50% 40%", "madres-08@55% 40%",
                  "madres-09@35% 40%", "madres-10@50% 50%", "madres-11@50% 30%", "madres-12@55% 60%", "madres-13@50% 40%"],
+        videos: [] }
+    ],
+    testimonies: []
+  },
+
+  /* Caballeros (caballeros.html): igual que Damas. hero: fotos de la portada (assets/img/caballeros/). */
+  men: {
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad884",   // público: «RDS_Ministerio Hombres» (el mismo del código QR)
+    hero: ["retiro-14", "retiro-11", "retiro-07", "retiro-04"],
+    albums: [
+      { title: "Alrededor del fuego", title_en: "Around the fire", date: "Retiro de Caballeros", date_en: "Men's retreat",
+        photos: ["retiro-01", "retiro-02@40% 40%", "retiro-03@80% 40%", "retiro-04@50% 40%", "retiro-05", "retiro-06@60% 30%", "retiro-07", "retiro-08@62% 40%", "retiro-09@75% 40%", "retiro-10@30% 40%",
+                 "retiro-11@14% 40%", "retiro-12@60% 50%", "retiro-13"],
+        videos: [] },
+      { title: "Día del Padre", title_en: "Father's Day", date: "Celebración de los padres · 14 de junio de 2025", date_en: "Fathers' celebration · June 14, 2025",
+        photos: ["padres-01@50% 40%", "padres-02@42% 40%", "padres-03@50% 60%", "padres-04@50% 30%", "padres-05@60% 50%", "padres-06", "padres-07@50% 50%", "padres-08@30% 50%", "padres-09@55% 60%"],
         videos: [] }
     ],
     testimonies: []
