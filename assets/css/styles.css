@@ -3434,8 +3434,12 @@ html[lang="en"] .ad-read q { quotes: "“" "”"; }
 .sg-hero .hero-ctas { margin-top: 1.4rem; }
 .sg-hero .btn-outline, .sg-house .btn-outline { color: #fff; }
 
-.sg-story { background: var(--noche); color: #fff; padding: clamp(4.5rem, 11vw, 9rem) 0; }
-.sg-story-p { margin: 0; max-width: 25ch; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 4.3vw, 3.5rem); line-height: 1.16; letter-spacing: -.035em; }
+.sg-story { position: relative; overflow: hidden; background: var(--noche); color: #fff; padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(3.5rem, 6vw, 5rem); }
+.sg-story > img { position: absolute; top: 0; right: 0; width: 74%; clip-path: inset(0 0 0 3%); height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.86) saturate(.72);
+  -webkit-mask: linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, .35) 26%, #000 48%), linear-gradient(0deg, transparent 8%, #000 52%); -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, .35) 26%, #000 48%), linear-gradient(0deg, transparent 8%, #000 52%); mask-composite: intersect; }
+.sg-story .container { position: relative; }
+.sg-story-p { margin: 0; max-width: 15ch; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 3.5vw, 3rem); line-height: 1.16; letter-spacing: -.035em; }
 .sg-story-p span { color: #3c4a63; transition: color .5s ease; }
 .sg-story-p span.on { color: #fff; }
 .sg-story blockquote { margin: clamp(2.6rem, 6vw, 4.6rem) 0 1.4rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5.6vw, 4.6rem); line-height: 1.03; letter-spacing: -.05em; color: var(--luz); }
@@ -3507,6 +3511,9 @@ html[lang="en"] .ad-read q { quotes: "“" "”"; }
   .sg-scene > img { object-position: 36% 40%; height: 72%; }
   .sg-scene { background: var(--noche); }
   .sg-scene::after { background: linear-gradient(0deg, var(--noche) 58%, transparent); }
+  .sg-story { padding-top: 0; }
+  .sg-story > img { position: relative; display: block; width: 100%; height: 340px; clip-path: none; object-position: 42% 40%; -webkit-mask: linear-gradient(0deg, transparent, #000 45%); mask: linear-gradient(0deg, transparent, #000 45%); }
+  .sg-story-p { max-width: 24ch; }
   .sg-pans { flex-direction: column; height: 660px; }
   .sg-pan.is-on { flex-grow: 3.6; }
   .sg-pan-t { left: 1.2rem; bottom: 1.1rem; }
