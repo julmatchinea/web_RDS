@@ -472,7 +472,7 @@ window.RDS = {
       desc: "Que cada persona se sienta en casa.", desc_en: "Helping everyone feel at home." },
     { key: "ujieres", name: "Ujieres", name_en: "Ushers", icon: "hello", leaders: "Hnos. Ricardo & Esperanza Salas", leaders_en: "Ricardo & Esperanza Salas", page: "ujieres.html", photo: "assets/img/ministerios/door-ujieres.jpg?v=2",
       desc: "Orden, servicio y una cálida bienvenida.", desc_en: "Order, service and a warm welcome." },
-    { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Lismary Concepción", page: "servicio.html", photo: "assets/img/ministerios/door-servicio.jpg",
+    { key: "servicio", name: "Servicio & ProTemplo", name_en: "Service & ProTemplo", icon: "hands", leaders: "Joel & Liz Mary Concepción", page: "servicio.html", photo: "assets/img/ministerios/door-servicio.jpg?v=2",
       desc: "Preparamos la casa de Dios con excelencia.", desc_en: "Preparing God's house with excellence." },
     { key: "media", name: "Media & Creativo", name_en: "Media & Creative", icon: "camera", leaders: "Kaylee Concepción", photo: "assets/img/ministerios/door-media.jpg",
       desc: "Creatividad y tecnología para el evangelio.", desc_en: "Creativity and technology for the gospel." },
