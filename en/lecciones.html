@@ -30,7 +30,7 @@
       </div>
     </section>
 
-    <!-- LECCIÓN: se llena sola según la fecha (cada una abre su miércoles) -->
+    <!-- LECCIÓN: se llena sola según la fecha (cada una abre el domingo antes de su miércoles, 10:30 a. m.) -->
     <div class="lec-w">
       <section class="lec-now" id="hero"></section>
       <div id="body"></div>
@@ -55,7 +55,7 @@
     var rdsLangPrev = null;
     try { rdsLangPrev = localStorage.getItem("rdsLang"); localStorage.setItem("rdsLang", "en"); } catch (e) {}
   </script>
-  <script src="../assets/js/lecciones.js?v=20261221b"></script>
+  <script src="../assets/js/lecciones.js?v=20261222a"></script>
   <script>
     try { rdsLangPrev === null ? localStorage.removeItem("rdsLang") : localStorage.setItem("rdsLang", rdsLangPrev); } catch (e) {}
   </script>
