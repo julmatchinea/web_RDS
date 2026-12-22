@@ -456,7 +456,7 @@ window.RDS = {
       desc: "Una generación apasionada por Jesús.", desc_en: "A generation passionate about Jesus." },
     { key: "jovenes-adultos", name: "Jóvenes Adultos", name_en: "Young Adults", icon: "users", leaders: "Jael & Johana Paterson", leaders_en: "Jael & Johana Paterson", page: "jovenes-adultos.html", photo: "assets/img/ministerios/door-jovenes-adultos.jpg",
       desc: "Creciendo juntos en fe y propósito.", desc_en: "Growing together in faith and purpose." },
-    { key: "damas", name: "Damas", name_en: "Women", icon: "heart", leaders: "Yajaira Burgos", photo: "assets/img/ministerios/door-damas.jpg",
+    { key: "damas", name: "Damas", name_en: "Women", icon: "heart", leaders: "Yajaira Burgos", page: "damas.html", photo: "assets/img/ministerios/door-damas.jpg",
       desc: "Mujeres que se fortalecen en Cristo.", desc_en: "Women strengthened together in Christ." },
     { key: "caballeros", name: "Caballeros", name_en: "Men", icon: "shield", leaders: "Roberto Santana", photo: "assets/img/ministerios/door-caballeros.jpg",
       desc: "Hombres que lideran con integridad.", desc_en: "Men who lead with integrity." },
@@ -668,6 +668,29 @@ window.RDS = {
   /* Ujieres (ujieres.html) — fotos en assets/img/ujieres/
      form: formulario público de Breeze «RDS_Ministerio Ujieres» (unirse al equipo).
      hero: fotos verticales que cambian dentro de la puerta de la portada (puerta-01…). */
+  /* Damas (damas.html)
+     petals: fotos de los 4 pétalos de la portada. albums: el más nuevo primero ("foto@50% 40%" elige qué parte se ve en el recuadro).
+     testimonies: solo reales y con permiso; mismo formato que en los demás ministerios. */
+  women: {
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/656ad8",   // público: «RDS_Ministerio Damas» (el mismo del código QR)
+    petals: {
+      wmIdentidad: ["petalo-01", "petalo-02", "petalo-03"],
+      wmCaracter: ["petalo-05", "petalo-06", "petalo-04"],
+      wmLlamado: ["petalo-09", "petalo-07", "petalo-08"],
+      wmComunidad: ["petalo-10", "petalo-12", "petalo-11"]
+    },
+    albums: [
+      { title: "Feliz Día de las Madres", title_en: "Happy Mother's Day", date: "Servicio especial · 11 de mayo de 2025", date_en: "Special service · May 11, 2025",
+        photos: ["servicio-01@50% 75%", "servicio-02@20% 50%", "servicio-05@25% 50%", "servicio-04@50% 80%", "servicio-03@80% 70%", "servicio-06@40% 50%"],
+        videos: [] },
+      { title: "Un día para celebrarlas", title_en: "A day to celebrate them", date: "Celebración de las madres en el parque · 10 de mayo de 2025", date_en: "Mothers' celebration at the park · May 10, 2025",
+        photos: ["madres-01@50% 40%", "madres-02@22% 40%", "madres-03@82% 40%", "madres-04@50% 40%", "madres-05@85% 40%", "madres-06@85% 40%", "madres-07@50% 40%", "madres-08@55% 40%",
+                 "madres-09@35% 40%", "madres-10@50% 50%", "madres-11@50% 30%", "madres-12@55% 60%", "madres-13@50% 40%"],
+        videos: [] }
+    ],
+    testimonies: []
+  },
+
   ushers: {
     form: "https://rosadesaronassemblyofgod.breezechms.com/form/c58661",
     hero: ["puerta-01", "puerta-02", "puerta-03", "puerta-04", "puerta-06"],

@@ -898,7 +898,7 @@
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
     // Sin álbumes todavía: tarjetas "Próximamente"
@@ -910,9 +910,9 @@
     box.innerHTML = (data.albums || []).map((a, ai) => {
       // cuántas fotos se ven al inicio para llenar las filas: 11 si hay una tarjeta de video, 13 si no
       const cut = (a.videos || []).length || a.soon ? 11 : 13;   // a.soon: muestra la tarjeta «Video · Próximamente»
-      const photos = (a.photos || []).map((n, i) => `
+      const photos = (a.photos || []).map(p => p.split("@")).map(([n, pos], i) => `
         <button type="button" class="mt-ph reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}${i >= cut ? " is-more" : ""}" data-lightbox="${B}assets/img/${dir}/${n}.jpg" aria-label="${L("Ver foto", "View photo")}">
-          <img src="${B}assets/img/${dir}/${n}.jpg" alt="" loading="lazy">
+          <img src="${B}assets/img/${dir}/${n}.jpg" alt="" loading="lazy"${pos ? ` style="object-position:${pos}"` : ""}>
         </button>`).join("");
       const vids = (a.videos || []).length
         ? a.videos.map(v => `<figure class="mt-vid reveal">${v.file ? `<video class="mt-file" src="${asset(v.file)}" ${v.poster ? `poster="${asset(v.poster)}"` : ""} controls playsinline preload="none"></video>` : videoHTML(v.id, tx(v, "caption"))}<figcaption>${tx(v, "caption")}</figcaption></figure>`).join("")
@@ -939,7 +939,7 @@
     // Historias: tarjetas que se deslizan; mientras no haya, invitación a compartir
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$("[data-stories]").forEach(box => {
-      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions }[box.dataset.stories];
+      const src = { ya: D.youngAdults, mat: D.marriage, ev: D.evangelism, mis: D.missions, wm: D.women }[box.dataset.stories];
       const list = (src && src.testimonies) || [];
       if (!list.length) {
         box.classList.add("is-empty");
@@ -1368,7 +1368,7 @@
      empezando por la foto que ya trae la tarjeta. Solo avanza cuando la tarjeta se ve. */
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
-      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero,aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle]
+      const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero,aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
         || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1838,6 +1838,23 @@
     }, 2800);
   });
   // Ujieres: los botones «Únete al equipo» abren el formulario público de Breeze
+  // Damas: formulario de registro y paneles que se abren (al tocar o pasar el mouse; si nadie toca, avanzan solos)
+  if (D.women && D.women.form) $$("[data-wm-form]").forEach(a => { a.href = D.women.form; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-wm-pans]").forEach(box => {
+    const ps = $$(".wm-pan", box);
+    let k = 0, touched = false;
+    const show = i => { k = i; ps.forEach((p, j) => { p.classList.toggle("is-on", j === i); p.setAttribute("aria-expanded", j === i); }); };
+    ps.forEach((p, i) => {
+      p.addEventListener("click", () => { touched = true; show(i); });
+      p.addEventListener("focus", () => { touched = true; show(i); });
+      p.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { touched = true; show(i); } });
+    });
+    show(0);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+      const r = box.getBoundingClientRect();
+      if (!touched && !document.hidden && r.bottom > 0 && r.top < innerHeight) show((k + 1) % ps.length);
+    }, 4500);
+  });
   if (D.ushers && D.ushers.form) $$("[data-uj-form]").forEach(a => { a.href = D.ushers.form; a.target = "_blank"; a.rel = "noopener"; });
   renderMissions();
   renderAlbums();

@@ -2832,6 +2832,133 @@ body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav .nav-top:hover 
   .uj-door-badge { animation: none; }
 }
 
+/* ===================== DAMAS (damas.html) ===================== */
+/* Identidad: rosa vivo y dorado. La portada es una rosa de cuatro pétalos con fotos (Rosa de Sarón). */
+.wm-page { --rosa: #c2185b; --rosa-2: #e8387a; --vino: #6d0f3c; }
+.wm-page .eyebrow { color: var(--rosa); }
+.wm-page .yt-head h2 em { background: linear-gradient(100deg, var(--rosa), #f0567f); -webkit-background-clip: text; background-clip: text; }
+.wm-hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 82% 45%, #ef4b86, transparent 58%), linear-gradient(125deg, #5a0b33 0%, #a3134e 55%, #d3265f 100%); padding: clamp(7.5rem, 12vw, 9rem) 0 clamp(4rem, 7vw, 5.5rem); }
+.wm-hero-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.wm-hero h1 { color: #fff; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.045em; margin: 1.2rem 0; }
+.wm-hero h1 em { display: block; font-style: normal; color: var(--gold-300); }
+.wm-hero .lead { color: #fff; max-width: 36ch; }
+.wm-hero .hero-ctas { margin-top: 1.6rem; }
+.wm-hero .btn-outline, .wm-cta .btn-outline { color: #fff; }
+.wm-hero .btn-gold, .wm-care .btn-gold, .wm-cta .btn-gold, .wm-page .ya-story-invite .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--vino); }
+.wm-hero .btn-gold:hover, .wm-care .btn-gold:hover, .wm-cta .btn-gold:hover, .wm-page .ya-story-invite .btn-gold:hover { background: #fff; border-color: #fff; color: var(--vino); }
+.wm-hero .yt-chip { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); }
+.wm-meet { display: flex; align-items: center; gap: .6rem; margin: 1.6rem 0 0; font-weight: 700; }
+.wm-meet span { display: grid; color: var(--gold-300); }
+.wm-meet svg { width: 22px; height: 22px; }
+.wm-rose { position: relative; justify-self: center; width: min(100%, 490px); aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wm-petal { position: relative; margin: 0; overflow: hidden; border: 4px solid rgba(255, 255, 255, .9); box-shadow: 0 30px 60px -28px rgba(60, 0, 30, .9); transition: transform .55s var(--ease), filter .45s, box-shadow .45s; }
+.wm-petal:nth-child(1) { border-radius: 50% 50% 22px 50%; transform-origin: 100% 100%; }
+.wm-petal:nth-child(2) { border-radius: 50% 50% 50% 22px; transform-origin: 0 100%; }
+.wm-petal:nth-child(3) { border-radius: 50% 22px 50% 50%; transform-origin: 100% 0; }
+.wm-petal:nth-child(4) { border-radius: 22px 50% 50% 50%; transform-origin: 0 0; }
+.wm-petal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wm-petal img.cy { opacity: 0; transform: scale(1.1); transition: opacity 1.1s ease, transform 6s ease-out; }
+.wm-petal img.cy.on { opacity: 1; transform: scale(1); }
+.wm-petal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(90, 11, 51, .8), transparent 48%); pointer-events: none; }
+.wm-petal figcaption { position: absolute; left: 0; right: 0; bottom: 11%; z-index: 1; text-align: center; font-weight: 800; font-size: clamp(1rem, 1.6vw, 1.3rem); color: #fff; }
+.wm-heart { position: absolute; left: 50%; top: 50%; z-index: 3; display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--gold); color: var(--vino); border: 5px solid #fff; box-shadow: 0 16px 34px -12px rgba(60, 0, 30, .8); pointer-events: none; animation: wmBeat 2.6s ease-in-out infinite; }
+.wm-heart svg { width: 38px; height: 38px; }
+@keyframes wmBeat { 0%, 40%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } 32% { transform: scale(1.06); } }
+@media (hover: hover) {
+  .wm-rose:has(.wm-petal:hover) .wm-petal:not(:hover) { filter: saturate(.55) brightness(.7); transform: scale(.95); }
+  .wm-petal:hover { transform: scale(1.08); z-index: 2; box-shadow: 0 40px 70px -24px rgba(60, 0, 30, 1); }
+}
+.wm-quote { background: var(--gold); color: var(--vino); padding: clamp(2.6rem, 5vw, 3.8rem) 0; text-align: center; }
+.wm-quote p { margin: 0 auto; max-width: 34ch; font-family: var(--font-display); font-size: clamp(1.35rem, 2.9vw, 2.15rem); font-weight: 700; line-height: 1.28; letter-spacing: -.02em; text-wrap: balance; }
+.wm-quote em { font-style: normal; font-weight: 800; color: #a3134e; }
+
+/* Paneles que se abren */
+.wm-pans { display: flex; gap: 12px; height: 500px; }
+.wm-pan { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: 26px; overflow: hidden; cursor: pointer; color: #fff; text-align: left; font: inherit; background: var(--vino); transition: flex-grow .7s var(--ease); }
+.wm-pan.is-on { flex-grow: 4.6; cursor: default; }
+.wm-pan > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.8) brightness(.8); }
+.wm-pan.is-on > img { transform: scale(1.04); filter: none; }
+.wm-pan::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(90, 11, 51, .95), rgba(90, 11, 51, .35) 48%, transparent 75%); }
+.wm-pan:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+.wm-pan-in { position: absolute; left: 0; bottom: 0; z-index: 2; width: 100%; padding: 1.5rem; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 1rem; align-items: center; }
+.wm-pan-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--rosa); transition: background .4s, color .4s; }
+.wm-pan.is-on .wm-pan-ico { background: var(--gold); color: var(--vino); }
+.wm-pan-ico svg { width: 26px; height: 26px; }
+.wm-pan-t { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; white-space: nowrap; }
+.wm-pan-p { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .4s; }
+.wm-pan-p > span { overflow: hidden; font-size: 1.08rem; line-height: 1.5; max-width: 46ch; }
+.wm-pan.is-on .wm-pan-p { grid-template-rows: 1fr; opacity: 1; transition-delay: .15s; }
+.wm-pan.is-on .wm-pan-p > span { padding-top: .9rem; }
+@media (min-width: 901px) {
+  .wm-pan:not(.is-on) .wm-pan-in { left: 50%; width: 56px; padding: 0 0 1.5rem; margin-left: -28px; }
+  .wm-pan:not(.is-on) .wm-pan-t { position: absolute; left: 50%; bottom: 100px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-size: 1.35rem; }
+  .wm-pan:not(.is-on) .wm-pan-p { display: none; }
+}
+
+/* Acompañamiento */
+.wm-care { overflow: hidden; color: #fff; background: linear-gradient(130deg, #4a0a2c, #8f1248); }
+.wm-care-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.wm-page .wm-care .eyebrow { color: var(--gold-300); }
+.wm-care h2 { color: #fff; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.06; letter-spacing: -.035em; }
+.wm-care h2 em { font-style: normal; color: var(--gold-300); }
+.wm-care .lead { color: rgba(255, 255, 255, .92); }
+.wm-care-ph { margin: 0; overflow: hidden; aspect-ratio: 1 / 1.05; border-radius: 50% 50% 50% 26px; border: 5px solid rgba(255, 255, 255, .9); }
+.wm-care-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.wm-care-ph:hover img { transform: scale(1.07); }
+.wm-prom { list-style: none; margin: 1.6rem 0 2rem; padding: 0; display: grid; gap: .8rem; }
+.wm-prom li { display: flex; gap: 1rem; align-items: center; padding: .95rem 1.1rem; border-radius: 18px; background: rgba(255, 255, 255, .1); transition: transform .35s var(--ease), background .35s; }
+.wm-prom li:hover { transform: translateX(8px); background: rgba(255, 255, 255, .18); }
+.wm-prom li > span { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--vino); }
+.wm-prom svg { width: 23px; height: 23px; }
+.wm-prom b { display: block; font-size: 1.08rem; }
+
+/* Lecciones de los miércoles */
+.wm-les { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.8rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.8rem, 4vw, 3.4rem); border-radius: 30px; background: #fde7ef; }
+.wm-les h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.06; letter-spacing: -.035em; color: var(--vino); }
+.wm-les p { color: var(--ink); margin: 0 0 1.5rem; }
+.wm-week { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.wm-week li { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 20px; background: #fff; color: var(--ink); transition: transform .35s var(--ease), box-shadow .35s; }
+.wm-week li:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -20px rgba(194, 24, 91, .6); }
+.wm-week li > span { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--rosa); color: #fff; }
+.wm-week svg { width: 25px; height: 25px; }
+.wm-week b { display: block; color: var(--vino); font-size: 1.1rem; }
+
+/* Proverbios 31:30 */
+.wm-verse { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: min(86vh, 760px); color: #fff; }
+.wm-verse > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.wm-verse::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(74, 10, 44, .97) 8%, rgba(74, 10, 44, .72) 36%, transparent 66%); }
+.wm-verse .container { position: relative; z-index: 2; padding-bottom: clamp(2.4rem, 5vw, 4rem); }
+.wm-verse blockquote { margin: 0 0 .8rem; max-width: 26ch; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.55rem, 3.6vw, 2.8rem); line-height: 1.14; letter-spacing: -.03em; }
+.wm-verse cite { font-style: normal; font-weight: 700; color: var(--gold-300); }
+.wm-page .mt-count { color: var(--rosa); background: rgba(194, 24, 91, .1); }
+.wm-leader-photo img { aspect-ratio: 4 / 4.6; object-position: 50% 20%; border-radius: 50% 50% 26px 50%; box-shadow: 18px 18px 0 var(--rosa); }
+.wm-page .ya-story-invite { background: linear-gradient(135deg, #8f1248, #d3265f); }
+.wm-page .ya-story-invite p { color: #fff; }
+.wm-cta { background: linear-gradient(125deg, #6d0f3c, #d3265f); }
+.wm-cta h2 span { background: none; color: var(--gold-300); }
+.wm-cta p { color: #fff; }
+
+@media (max-width: 900px) {
+  .wm-hero-in, .wm-care-in, .wm-les { grid-template-columns: 1fr; }
+  .wm-rose { width: min(100%, 460px); margin-top: .5rem; }
+  .wm-care-ph { width: min(100%, 460px); justify-self: center; }
+  .wm-pans { flex-direction: column; height: auto; }
+  .wm-pan { flex: none; height: 92px; transition: height .6s var(--ease); }
+  .wm-pan.is-on { height: 330px; }
+  .wm-pan-in { padding: 1.1rem 1.2rem; } .wm-pan-t { white-space: normal; line-height: 1.1; }
+}
+@media (max-width: 700px) {
+  .wm-rose { gap: 8px; }
+  .wm-heart { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-width: 4px; }
+  .wm-heart svg { width: 28px; height: 28px; }
+  .wm-verse { min-height: 560px; }
+  .wm-leader-photo img { box-shadow: 10px 10px 0 var(--rosa); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-heart { animation: none; }
+  .wm-petal, .wm-pan, .wm-pan > img { transition: none; }
+}
+
 /* ===================== MINISTERIOS (ministerios.html): 15 puertas en filas completas ===================== */
 #lista .min-grid:has(.door-card) { grid-template-columns: repeat(5, 1fr); gap: 2.2rem 1.1rem; }
 #lista .door { --f: 11px; margin-bottom: 20px; }
