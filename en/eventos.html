@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261222l">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261222m">
 </head>
 <body>
   <div id="site-header"></div>
@@ -46,6 +46,14 @@
       </div>
     </section>
 
+    <!-- EL AÑO COMPLETO: meses, filtros por ministerio y foto que cambia (data.js → events) -->
+    <section id="ano" class="section on-sand">
+      <div class="container">
+        <div class="section-head"><div class="reveal"><span class="eyebrow">Calendar <span data-year-n>2027</span></span><h2>The whole year at a glance</h2><p class="lead">Pick a month, or choose your ministry to see all its dates.</p></div></div>
+        <div data-year></div>
+      </div>
+    </section>
+
     <section id="comunidad" class="section cm-wrap">
       <div class="container cm">
         <div class="cm-text reveal">
@@ -53,7 +61,7 @@
           <h2>How we serve our community</h2>
           <p class="lead">In November 2026, the RDS team went out to serve at our <b>Turkey Drive</b>: we gave turkeys to families in Fort Myers and prayed with those who asked.</p>
           <p>We believe God's love shows up in action. Come serve with us at the next outreach!</p>
-          <div class="cm-next"><small>Next outreach</small><b>CAS Toy Drive · Toy Giveaway</b><span>Saturday, December 19 · RDS Fort Myers</span></div>
+          <div class="cm-next" data-next-cat="comunidad"><small>Next outreach</small><b>Community Health Outreach</b><span>Sunday, January 31, 2027 · RDS Fort Myers</span></div>
           <div class="hero-ctas"><a class="btn btn-gold" href="contacto.html">I want to serve</a><a class="btn btn-outline" href="#calendario">See it on the calendar</a></div>
         </div>
         <figure class="cm-grid reveal reveal-d1">
@@ -67,7 +75,7 @@
         </figure>
       </div>
     </section>
-    <section id="calendario" class="section on-sand">
+    <section id="calendario" class="section">
       <div class="container">
         <div class="cal-toolbar">
           <h2 data-cal-title></h2>
@@ -88,7 +96,7 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261222l"></script>
-  <script src="../assets/js/main.js?v=20261222l"></script>
+  <script src="../assets/js/data.js?v=20261222m"></script>
+  <script src="../assets/js/main.js?v=20261222m"></script>
 </body>
 </html>

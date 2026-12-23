@@ -94,3 +94,13 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
   **No publica nada sin tu aprobación.**
 - **Tú (o el equipo de Media):** envías el enlace del domingo si algo no está claro, confirmas
   horas de eventos, mandas el tema del mes, los devocionales y las fotos nuevas.
+
+## Calendario del año (Eventos)
+
+- Todas las fechas están en un solo lugar: `assets/js/data.js` → `events`. Al cambiar una fecha ahí, cambia sola en
+  Eventos (año, próximos y calendario), en la página del ministerio ("Aparta la fecha"), en Evangelismo ("Próximas salidas"),
+  en Servicio y ProTemplo (próximo domingo) y en "Próximo alcance". Las fechas que pasan se quitan solas de los ministerios.
+- `cat` es el color; `min` son las páginas de ministerio donde sale; `end` es el último día; `tentative: true` escribe "Fecha tentativa".
+- `instead: true` ocupa el lugar del servicio normal de ese día; `closed: true` = no hay servicio (24 de noviembre de 2027).
+- Servicios Unidos de Ministerios: último miércoles de cada mes desde el 31 de marzo de 2027. No hay en noviembre.
+- En diciembre de 2027 hay que cargar el calendario de 2028: la sección cambia de año sola cuando ya no quedan fechas de 2027.

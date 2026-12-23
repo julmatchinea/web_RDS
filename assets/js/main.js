@@ -82,6 +82,8 @@
     d.setHours(h, m, 0, 0);
     return d;
   }
+  const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const dayOf = str => { const [y, m, d] = str.split("-").map(Number); return new Date(y, m - 1, d); };
   function serviceStatus() {
     const now = churchNow();
     let liveNow = null, next = null;
@@ -89,6 +91,7 @@
       for (const offset of [-7, 0, 7]) {
         const base = new Date(now); base.setDate(base.getDate() + offset);
         const start = occurrence(s, base);
+        if (D.events.some(e => e.closed && ymdOf(start) === e.date)) continue; // ese día no hay servicio
         const end = new Date(start.getTime() + s.dur * 60000);
         if (now >= start && now < end) liveNow = { s, start, end };
         if (start > now && (!next || start < next.start)) next = { s, start };
@@ -808,8 +811,10 @@
     // Próximas salidas: solo las que no han pasado; si no hay, una tarjeta para invitar
     $$("[data-ev-news]").forEach(g => {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const next = (E.announcements || []).filter(a => { const [y, m, d] = a.date.split("-").map(Number); return new Date(y, m - 1, d) >= today; })
-        .sort((a, b) => a.date.localeCompare(b.date));
+      // salidas de data.js → evangelism.announcements + las del calendario (events con min: ["evangelismo"])
+      const cal = D.events.filter(e => e.cat === "comunidad" && (e.min || []).includes("evangelismo")).map(e => ({ ...e, time: e.time ? fmtTime(e.time) : L("hora por confirmar", "time TBA"), text: e.desc, text_en: e.desc_en, photo: e.img }));
+      const next = [...(E.announcements || []), ...cal].filter(a => { const [y, m, d] = a.date.split("-").map(Number); return new Date(y, m - 1, d) >= today; })
+        .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
       const fmt = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(L("es-ES", "en-US"), { weekday: "long", day: "numeric", month: "long" }); };
       const formHref = E.form || "contacto.html";
       const ext = E.form ? ' target="_blank" rel="noopener"' : "";
@@ -822,7 +827,7 @@
           <div class="ev-news-body"><span class="ev-news-tag">${L("Próxima salida", "Next outreach")}</span>
             <h3>${tx(a, "title")}</h3>
             <p class="ev-news-when"><span>${fmt(a.date)}</span>${a.time ? " · " + a.time : ""}${tx(a, "place") ? "<br>" + tx(a, "place") : ""}</p>
-            ${tx(a, "text") ? `<p>${tx(a, "text")}</p>` : ""}
+            ${tx(a, "text") ? `<p>${tx(a, "text")}</p>` : ""}${a.tentative ? tentative(a) + "<br>" : ""}
             <a class="btn btn-gold" href="${formHref}"${ext}>${L("Quiero ir", "I want to go")}</a></div>
           <span class="glare" aria-hidden="true"></span>
         </article>`;
@@ -990,31 +995,54 @@
   }
 
   /* ---------- Eventos: servicios recurrentes + especiales ---------- */
+  // Color y nombre de cada tipo de actividad (data.js → events[].cat)
+  const CATS = {
+    iglesia: L("Toda la iglesia", "Whole church"), unido: L("Servicios unidos", "United services"), comunidad: L("Comunidad", "Community"),
+    damas: L("Damas", "Women"), caballeros: L("Caballeros", "Men"), jovenes: L("Jóvenes", "Youth"), ninos: L("Niños", "Kids"),
+    matrimonios: L("Matrimonios", "Marriages"), capacitacion: L("Capacitación", "Training"), protemplo: "ProTemplo", seccion: L("Sección y Distrito", "Section & District")
+  };
+  const catOf = e => CATS[e.cat] ? e.cat : "iglesia";
+  const evOf = e => ({ ...e, raw: e, title: tx(e, "title"), tag: tx(e, "tag") || CATS[catOf(e)], place: tx(e, "place"), desc: tx(e, "desc"), img: asset(e.img), date: dayOf(e.date), last: dayOf(e.end || e.date), special: true });
+  const onDay = (e, d) => d >= e.date && d <= (e.last || e.date);
+  const dayMon = d => EN ? `${MON_SHORT[d.getMonth()]} ${d.getDate()}` : `${d.getDate()} ${MON_SHORT[d.getMonth()].toLowerCase()}`;
+  // "12" · "12–13" · "29 jun – 3 jul"
+  function evDays(e) {
+    const a = e.date, b = e.last || a;
+    if (+a === +b) return `${a.getDate()}`;
+    return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()}` : `${dayMon(a)} – ${dayMon(b)}`;
+  }
+  const evWeek = e => cap(DAYS[e.date.getDay()]) + (e.last && +e.last !== +e.date ? L(" a ", " to ") + DAYS[e.last.getDay()] : "");
   function buildEvents(from, to) {
     const list = [];
+    const own = D.events.map(evOf);
     const d = new Date(from); d.setHours(0, 0, 0, 0);
     while (d <= to) {
-      D.services.forEach(s => {
-        if (d.getDay() === s.day) list.push({ date: new Date(d), time: s.time, title: tx(s, "name"), desc: tx(s, "desc"), place: L("Santuario principal", "Main sanctuary"), special: false });
+      // un evento con "instead" o "closed" ocupa el lugar del servicio normal de ese día
+      if (!own.some(e => (e.instead || e.closed) && onDay(e, d))) D.services.forEach(s => {
+        if (d.getDay() === s.day) list.push({ date: new Date(d), last: new Date(d), time: s.time, title: tx(s, "name"), desc: tx(s, "desc"), place: L("Santuario principal", "Main sanctuary"), special: false });
       });
       d.setDate(d.getDate() + 1);
     }
-    D.events.forEach(e => {
-      const [y, m, dd] = e.date.split("-").map(Number);
-      const dt = new Date(y, m - 1, dd);
-      if (dt >= from && dt <= to) list.push({ ...e, title: tx(e, "title"), tag: tx(e, "tag"), place: tx(e, "place"), desc: tx(e, "desc"), img: asset(e.img), date: dt, special: true });
-    });
+    own.forEach(e => { if (e.last >= from && e.date <= to) list.push(e); });
     return list.sort((a, b) => a.date - b.date || (b.special - a.special) || (a.time || "99").localeCompare(b.time || "99"));
   }
-  const evTime = e => fmtTime(e.time);
+  const evTime = e => e.closed ? "" : fmtTime(e.time);
   const evLabel = e => (e.time ? fmtTime(e.time) + " " : "") + e.title;
+  // "Hora y lugar por confirmar" en vez de repetirlo dos veces
+  const noPlace = e => /^(Lugar )?por confirmar$|^Location TBA$/i.test(e.place || "");
+  const evInfo = (e, week) => {
+    const both = !e.time && noPlace(e) && !e.closed;
+    return [week ? evWeek(e) : "", both ? L("Hora y lugar por confirmar", "Time and place TBA") : evTime(e), both ? "" : e.place].filter(Boolean).join(" · ");
+  };
+  const evMeta = e => [evWeek(e), evTime(e)].filter(Boolean).join(" · ");
+  const tentative = e => e.tentative ? `<span class="ev-tent">${L("Fecha tentativa", "Tentative date")}</span>` : "";
   function renderUpcoming() {
     $$("[data-upcoming]").forEach(g => {
       const now = churchNow(); const start = new Date(now); start.setHours(0, 0, 0, 0);
       const end = new Date(start); end.setDate(end.getDate() + 21);
       let evs = buildEvents(start, end).filter(e => {
-        const [h, m] = (e.time || "23:59").split(":").map(Number);
-        const t = new Date(e.date); t.setHours(h, m); return t > now;
+        const [h, m] = (e.time && +e.last === +e.date ? e.time : "23:59").split(":").map(Number);
+        const t = new Date(e.last); t.setHours(h, m); return t > now;
       });
       // Primero los eventos especiales, luego los servicios semanales que quepan
       const limit = +g.dataset.limit || 6;
@@ -1022,12 +1050,12 @@
       const regular = evs.filter(e => !e.special).slice(0, Math.max(2, limit - specials.length));
       evs = [...specials, ...regular].sort((a, b) => a.date - b.date).slice(0, limit);
       g.innerHTML = evs.map(e => `
-        <a class="event-card${e.special ? " special" : ""}" href="eventos.html">
-          <div class="ev-head"><small>${MON_SHORT[e.date.getMonth()]}</small><b>${e.date.getDate()}</b><span>${cap(DAYS[e.date.getDay()])}</span></div>
+        <a class="event-card${e.special ? ` special cat-${catOf(e)}` : ""}" href="eventos.html${e.special ? "#ano" : "#calendario"}">
+          <div class="ev-head"><small>${MON_SHORT[e.date.getMonth()]}</small><b${+e.last !== +e.date ? ' class="is-range"' : ""}>${evDays(e)}</b><span>${evWeek(e)}</span></div>
           <div class="body">
-            ${e.special ? `<span class="pill gold">${e.tag || L("Evento especial", "Special event")}</span>` : `<span class="pill">${L("Cada semana", "Every week")}</span>`}
+            ${e.special ? `<span class="pill cat">${e.tag}</span>` : `<span class="pill">${L("Cada semana", "Every week")}</span>`}
             <h3>${e.title}</h3>
-            <div class="meta"><span>${cap(DAYS[e.date.getDay()])} · ${evTime(e)}</span><span>${e.place || "RDS Fort Myers"}</span></div>
+            <div class="meta"><span>${evInfo({ ...e, place: e.closed ? "" : e.place || "RDS Fort Myers" }, true)}</span>${tentative(e)}</div>
           </div>
         </a>`).join("");
     });
@@ -1049,20 +1077,20 @@
       let html = DAYS_SHORT.map(d => `<div class="dow">${d}</div>`).join("");
       for (let i = 0; i < 42; i++) {
         const d = new Date(gridStart); d.setDate(gridStart.getDate() + i);
-        const dayEvs = evs.filter(e => e.date.toDateString() === d.toDateString());
+        const dayEvs = evs.filter(e => onDay(e, d));
         html += `<div class="day${d.getMonth() !== m ? " out" : ""}${d.getTime() === today.getTime() ? " today" : ""}">
           <span class="num">${d.getDate()}</span>
-          ${dayEvs.map(e => `<span class="ev${e.special ? " special" : ""}" title="${e.title} · ${evTime(e)}">${evLabel(e)}</span>`).join("")}
+          ${dayEvs.map(e => `<span class="ev${e.special ? ` special cat-${catOf(e)}` : ""}${+e.last !== +e.date ? " is-long" : ""}" title="${[e.title, evMeta(e)].join(" · ")}">${evLabel(e)}</span>`).join("")}
         </div>`;
       }
       host.innerHTML = html;
       if (agenda) {
-        const monthEvs = evs.filter(e => e.date.getMonth() === m && e.date >= today);
+        const monthEvs = evs.filter(e => e.date <= new Date(y, m + 1, 0) && e.last >= first && e.last >= today);
         agenda.innerHTML = monthEvs.map(e => `
-          <div class="agenda-item">
-            <div class="d"><small>${DAYS_SHORT[e.date.getDay()]}</small><b>${e.date.getDate()}</b><small>${MON_SHORT[e.date.getMonth()]}</small></div>
-            <div><h3>${e.title} ${e.special ? `<span class="pill gold">${e.tag || L("Especial", "Special")}</span>` : ""}</h3><p>${evTime(e)} · ${e.place || L("Santuario principal", "Main sanctuary")}${e.desc ? " — " + e.desc : ""}</p></div>
-            <a class="btn btn-outline" href="${icsHref(e)}" download="rds-evento.ics">${L("Agregar al calendario", "Add to calendar")}</a>
+          <div class="agenda-item${e.special ? ` cat-${catOf(e)}` : ""}">
+            <div class="d"><small>${DAYS_SHORT[e.date.getDay()]}</small><b${+e.last !== +e.date ? ' class="is-range"' : ""}>${evDays(e)}</b><small>${MON_SHORT[e.date.getMonth()]}</small></div>
+            <div><h3>${e.title} ${e.special ? `<span class="pill cat">${e.tag}</span>` : ""} ${tentative(e)}</h3>${e.closed ? "" : `<p>${evInfo({ ...e, place: e.place || L("Santuario principal", "Main sanctuary") })}${e.desc ? " — " + e.desc : ""}</p>`}</div>
+            ${e.closed ? "" : `<a class="btn btn-outline" href="${icsHref(e)}" download="rds-evento.ics">${L("Agregar al calendario", "Add to calendar")}</a>`}
           </div>`).join("") || `<p>${L("No hay más eventos este mes.", "No more events this month.")}</p>`;
       }
     };
@@ -1079,19 +1107,109 @@
     const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     const f = d => `${ymd(d)}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
     let when;
-    if (e.time) {
+    if (e.time && (!e.last || +e.last === +e.date)) {
       const [h, mi] = e.time.split(":").map(Number);
       const s = new Date(e.date); s.setHours(h, mi);
       const en = new Date(s.getTime() + 90 * 60000);
       when = [`DTSTART;TZID=${TZ}:${f(s)}`, `DTEND;TZID=${TZ}:${f(en)}`];
     } else {
-      const next = new Date(e.date); next.setDate(next.getDate() + 1);
+      const next = new Date(e.last || e.date); next.setDate(next.getDate() + 1);
       when = [`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(next)}`];
     }
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RDS//ES", "BEGIN:VEVENT",
       ...when, `SUMMARY:${e.title} — ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}`,
-      `LOCATION:${D.church.mapsQuery}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      `LOCATION:${/confirmar|TBA/.test(e.place || "") ? e.place : /Downtown|Buckingham/.test(e.place || "") ? e.place : D.church.mapsQuery}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  }
+
+  /* ---------- El año completo (eventos.html#ano) ----------
+     Los meses arriba, los ministerios como filtros, y la foto cambia con la actividad que se señala.
+     Un enlace como eventos.html?ver=damas#ano abre la página ya filtrada. */
+  const inCat = (e, c) => catOf(e) === c || (e.min || []).includes({ protemplo: "servicio", capacitacion: "discipulado" }[c] || c);
+  function initYear() {
+    const box = $("[data-year]");
+    if (!box) return;
+    const now = churchNow(); const today = new Date(now); today.setHours(0, 0, 0, 0);
+    const left = D.events.map(evOf).filter(e => e.last >= today);
+    if (!left.length) { box.closest("section").hidden = true; return; }
+    const Y = left.reduce((a, e) => e.date < a.date ? e : a).date.getFullYear();
+    const all = D.events.map(evOf).filter(e => e.date.getFullYear() === Y).sort((a, b) => a.date - b.date || (a.time || "99").localeCompare(b.time || "99"));
+    const inMonth = (e, m) => e.date <= new Date(Y, m + 1, 0) && e.last >= new Date(Y, m, 1);
+    $$("[data-year-n]").forEach(x => { x.textContent = Y; });
+    let month = Y === now.getFullYear() ? now.getMonth() : 0, cat = "";
+    while (month < 11 && !all.some(e => inMonth(e, month) && e.last >= today)) month++;
+    const q = new URLSearchParams(location.search).get("ver");
+    if (q && CATS[q]) cat = q;
+    box.innerHTML = `
+      <div class="yr-months" role="group" aria-label="${L("Meses", "Months")}">${MONTHS.map((n, m) => `<button type="button" data-m="${m}" aria-label="${cap(n)}"><b>${MON_SHORT[m]}</b><small>${all.filter(e => inMonth(e, m)).length}</small></button>`).join("")}</div>
+      <div class="yr-cats" role="group" aria-label="${L("Filtrar por ministerio", "Filter by ministry")}"><button type="button" data-c="">${L("Todo", "All")}</button>${Object.keys(CATS).filter(c => all.some(e => inCat(e, c))).map(c => `<button type="button" class="cat-${c}" data-c="${c}">${CATS[c]}</button>`).join("")}</div>
+      <div class="yr-body"><figure class="yr-stage" aria-hidden="true"><img alt=""><img alt=""><figcaption></figcaption></figure><div class="yr-side"><h3 class="yr-title" aria-live="polite"></h3><ol class="yr-list"></ol></div></div>`;
+    const pics = $$(".yr-stage img", box), figc = $(".yr-stage figcaption", box), ol = $(".yr-list", box);
+    let front = 0, shown = [], seq = 0;
+    const stage = i => {
+      const e = shown[i]; if (!e) return;
+      $$("li", ol).forEach((li, j) => li.classList.toggle("is-on", j === i));
+      const my = ++seq, im = new Image();
+      im.onload = () => {
+        if (my !== seq) return;
+        front = 1 - front; pics[front].src = im.src;
+        pics.forEach((p, j) => p.classList.toggle("is-on", j === front));
+      };
+      im.src = e.img;
+      figc.className = `cat-${catOf(e)}`;
+      figc.innerHTML = `<span class="yr-big">${evDays(e)}</span><span><small>${cap(MONTHS[e.date.getMonth()])}</small><b>${e.title}</b></span>`;
+    };
+    const draw = () => {
+      shown = cat ? all.filter(e => inCat(e, cat)) : all.filter(e => inMonth(e, month));
+      $$("[data-m]", box).forEach(b => {
+        const m = +b.dataset.m; b.setAttribute("aria-pressed", !cat && m === month);
+        b.classList.toggle("is-empty", !!cat && !shown.some(e => inMonth(e, m)));
+      });
+      $$("[data-c]", box).forEach(b => b.setAttribute("aria-pressed", b.dataset.c === cat));
+      $(".yr-title", box).innerHTML = cat ? `${CATS[cat]} <span>${Y}</span>` : `${cap(MONTHS[month])} <span>${Y}</span>`;
+      ol.classList.toggle("is-tight", shown.length > 6);
+      ol.innerHTML = shown.map((e, i) => `
+        <li class="cat-${catOf(e)}${e.last < today ? " is-past" : ""}${e.closed ? " is-closed" : ""}" style="--i:${Math.min(i, 8)}">
+          <div class="yr-d"><b class="${+e.last !== +e.date ? "is-range" : ""}">${evDays(e)}</b><small>${cat ? MON_SHORT[e.date.getMonth()] : DAYS_SHORT[e.date.getDay()] + (+e.last !== +e.date ? "–" + DAYS_SHORT[e.last.getDay()] : "")}</small></div>
+          <div class="yr-t"><span class="yr-tag">${e.tag}</span>${tentative(e)}<h4>${e.title}</h4><p>${e.closed ? L("Disfruta el día con tu familia.", "Enjoy the day with your family.") : evInfo(e, cat)}</p>${e.desc ? `<p class="yr-desc">${e.desc}</p>` : ""}</div>
+          ${e.closed || e.last < today ? "" : `<a class="yr-add" href="${icsHref(e)}" download="rds-evento.ics" title="${L("Agregar a mi calendario", "Add to my calendar")}" aria-label="${L("Agregar a mi calendario", "Add to my calendar")}: ${e.title}">${I.calendar}</a>`}
+        </li>`).join("");
+      $$("li", ol).forEach((li, i) => { li.addEventListener("mouseenter", () => stage(i)); li.addEventListener("click", () => stage(i)); li.addEventListener("focusin", () => stage(i)); });
+      stage(Math.max(0, shown.findIndex(e => e.last >= today)));
+    };
+    $$("[data-m]", box).forEach(b => b.addEventListener("click", () => { month = +b.dataset.m; cat = ""; draw(); }));
+    $$("[data-c]", box).forEach(b => b.addEventListener("click", () => { cat = b.dataset.c; draw(); }));
+    draw();
+    if (location.hash === "#ano" && q) setTimeout(() => $("#ano").scrollIntoView(), 60);
+  }
+
+  /* ---------- Fechas de cada ministerio (data-min-dates="damas" …) y próximo alcance ---------- */
+  function renderMinistryDates() {
+    const today = churchNow(); today.setHours(0, 0, 0, 0);
+    const next = D.events.map(evOf).filter(e => e.last >= today && !e.closed).sort((a, b) => a.date - b.date);
+    $$("[data-min-dates]").forEach(sec => {
+      const k = sec.dataset.minDates, list = next.filter(e => (e.min || []).includes(k) || (sec.dataset.also || "").split(" ").includes(e.cat));
+      if (!list.length) { sec.hidden = true; return; }
+      const grid = $("[data-dates]", sec), max = +sec.dataset.max || 8;
+      grid.classList.add("md-n" + Math.min(list.length, max));
+      grid.innerHTML = list.slice(0, max).map((e, i) => `
+        <a class="md-card cat-${catOf(e)} reveal ${i % 4 ? "reveal-d" + Math.min(i % 4, 3) : ""}" href="eventos.html${CATS[k] ? "?ver=" + k : ""}#ano">
+          <img src="${e.img}" alt="" loading="lazy">
+          <span class="md-date"><b class="${+e.last !== +e.date ? "is-range" : ""}">${evDays(e)}</b><small>${cap(MONTHS[e.date.getMonth()])}</small></span>
+          <span class="md-body"><small>${e.tag}</small><b>${e.title}</b><span>${evInfo(e, true)}</span>${tentative(e)}</span>
+        </a>`).join("");
+    });
+    $$("[data-next-cat]").forEach(box => {
+      const e = next.find(x => x.cat === box.dataset.nextCat);
+      if (!e) { box.hidden = true; return; }
+      const when = e.date.toLocaleDateString(L("es-ES", "en-US"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      box.innerHTML = `<small>${L("Próximo alcance", "Next outreach")}</small><b>${e.title}</b><span>${cap(when)}${e.place ? " · " + e.place : ""}</span>${tentative(e)}`;
+    });
+    // Servicio y ProTemplo: los próximos domingos de venta
+    $$("[data-sv-sale]").forEach(box => {
+      const list = next.filter(e => e.cat === "protemplo"); if (!list.length || (D.service && D.service.sale)) return;
+      box.innerHTML = `<div class="sv-sale"><div><small>${L("Próximo domingo ProTemplo", "Next ProTemplo Sunday")}</small><h3>${EN ? `${MONTHS[list[0].date.getMonth()]} ${list[0].date.getDate()}` : `${list[0].date.getDate()} de ${MONTHS[list[0].date.getMonth()]}`}</h3></div>${list.length > 1 ? `<p><b>${L("Y después", "Then")}</b><br>${list.slice(1).map(e => dayMon(e.date)).join(" · ")}</p>` : ""}</div>`;
+    });
   }
 
   /* ---------- Tema del mes ---------- */
@@ -2098,6 +2216,8 @@
   renderStories();
   renderUpcoming();
   renderMonthTheme();
+  initYear();
+  renderMinistryDates();
   initCalendar();
   initHeader();
   initLive();
