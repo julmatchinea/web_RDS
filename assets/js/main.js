@@ -904,7 +904,7 @@
   function renderAlbums() {
     // Álbumes: fotos (con lupa) + videos; se ven 11 fotos (llenan las filas) y el botón muestra el resto
   $$("[data-albums]").forEach(box => {
-    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"], ho: [D.hospitality, "hospitalidad"], sv: [D.service, "servicio"] }[box.dataset.albums];
+    const src = { mat: [D.marriage, "matrimonios"], ev: [D.evangelism, "evangelismo"], mis: [D.missions, "misiones"], uj: [D.ushers, "ujieres"], wm: [D.women, "damas"], cb: [D.men, "caballeros"], ad: [D.worship, "adoracion"], ho: [D.hospitality, "hospitalidad"], sv: [D.service, "servicio"], kids: [D.kids, "ninos"] }[box.dataset.albums];
     if (!src || !src[0]) return;
     const [data, dir] = src;
     // Sin álbumes todavía: tarjetas "Próximamente"

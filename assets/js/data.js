@@ -343,9 +343,21 @@ window.RDS = {
     ofrenda: ["ofrenda-01", "ofrenda-02", "ofrenda-03", "ofrenda-04"]
   },
 
+  // Iglesia de Niños → Momentos: álbumes (assets/img/ninos/…). "foto@50% 80%" = qué parte se ve en el recuadro.
+  // Solo fotos con permiso de los padres. El más nuevo primero.
+  kids: {
+    albums: [
+      { title: "Navidad en la Iglesia de Niños", title_en: "Christmas at Children’s Church", date: "20 de diciembre de 2026", date_en: "December 20, 2026",
+        photos: ["navidad-01@60% 50%", "navidad-02@50% 90%", "navidad-03@50% 90%", "navidad-04@45% 60%", "navidad-05@50% 90%", "navidad-06@50% 90%",
+                 "navidad-07@60% 50%", "navidad-08@50% 90%", "navidad-09@50% 90%", "navidad-10@50% 90%", "navidad-11@50% 90%", "navidad-12@50% 90%", "navidad-13@40% 50%"] },
+      { title: "VBS · Rainforest Falls", title_en: "VBS · Rainforest Falls", date: "Julio de 2026", date_en: "July 2026",
+        photos: ["vbs26-01@70% 50%", "vbs26-02@88% 50%", "vbs26-03@45% 50%", "vbs26-04@30% 60%", "vbs26-05@55% 50%", "vbs26-06@12% 60%", "vbs26-07@60% 60%", "vbs26-08@15% 50%", "vbs26-09@42% 50%"] }
+    ]
+  },
+
   // Portadas con fotos que se funden: Iglesia de Niños (assets/img/ninos/portada-NN.jpg, 1000x750)
   // y Discipulado (assets/img/discipulado/portada-NN.jpg, 720x960)
-  kidsHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05"],
+  kidsHero: ["portada-01", "portada-07", "portada-02", "portada-06", "portada-03", "portada-04", "portada-05"],
   discHero: ["portada-01", "portada-02", "portada-03", "portada-04", "portada-05", "portada-06", "portada-07", "portada-08", "portada-09"],
   // Discipulado → Escuela de Servidores: fotos del Taller de Servidores (assets/img/discipulado/taller-NN.jpg, 1200x900)
   discTaller: ["taller-01", "taller-02", "taller-03", "taller-04", "taller-05", "taller-06"],
@@ -495,7 +507,7 @@ window.RDS = {
     /* Diciembre 2027 */
     { date: "2027-12-04", time: "", title: "Celebración de Navidad de la Sección 3", title_en: "Section 3 Christmas Celebration", cat: "seccion", place: "Lugar por confirmar", place_en: "Location TBA", img: "assets/img/fotos/f09.jpg" },
     { date: "2027-12-11", time: "", title: "Taller de Capacitación con el Pastor Chinea", title_en: "Training Workshop with Pastor Chinea", cat: "capacitacion", min: ["discipulado"], place: "RDS Fort Myers", img: "assets/img/discipulado/taller-01.jpg", desc: "Formación para líderes y servidores de RDS.", desc_en: "Training for RDS leaders and servants." },
-    { date: "2027-12-12", time: "", title: "Fiesta de Navidad de la Iglesia de Niños", title_en: "Children’s Church Christmas Party", cat: "ninos", min: ["ninos"], place: "RDS Fort Myers", img: "assets/img/ninos/portada-02.jpg", desc: "Los niños celebran el nacimiento de Jesús.", desc_en: "The kids celebrate the birth of Jesus." },
+    { date: "2027-12-12", time: "", title: "Fiesta de Navidad de la Iglesia de Niños", title_en: "Children’s Church Christmas Party", cat: "ninos", min: ["ninos"], place: "RDS Fort Myers", img: "assets/img/ninos/navidad-02.jpg", desc: "Los niños celebran el nacimiento de Jesús.", desc_en: "The kids celebrate the birth of Jesus." },
     { date: "2027-12-13", end: "2027-12-17", time: "", title: "Toy Drive · Preparación", title_en: "Toy Drive · Preparation", cat: "comunidad", place: "RDS Fort Myers", img: "assets/img/comunidad/turkey-04.jpg", desc: "Preparamos los juguetes para la entrega.", desc_en: "Getting the toys ready for the giveaway.", tentative: true },
     { date: "2027-12-18", time: "", title: "Toy Drive · Entrega de juguetes", title_en: "Toy Drive · Toy Giveaway", cat: "comunidad", min: ["evangelismo"], place: "RDS Fort Myers", img: "assets/img/fotos/f20.jpg", desc: "Entrega de juguetes a las familias de la comunidad.", desc_en: "Giving toys to families in our community.", tentative: true },
     { date: "2027-12-29", time: "19:30", title: "Servicio Unido de Ministerios", title_en: "United Ministries Service", cat: "unido", place: "RDS Fort Myers", img: "assets/img/fotos/f17.jpg", desc: "Todos los ministerios adoramos juntos. Esta noche no hay lección de grupo.", desc_en: "All ministries worship together. No group lesson tonight.", instead: true }

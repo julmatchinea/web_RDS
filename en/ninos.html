@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261222m">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261222n">
 </head>
 <body>
   <div id="site-header"></div>
@@ -33,7 +33,7 @@
           <a class="btn btn-outline" href="#primera-visita">Your first visit</a>
         </div>
         <nav class="ab-jump" aria-label="On this page">
-          <a href="#primera-visita">First visit</a><a href="#grupos">Age groups</a><a href="#seguridad">Safety</a><a href="#vision">Vision</a><a href="#familias">For parents</a><a href="#sirve">Serve</a>
+          <a href="#primera-visita">First visit</a><a href="#grupos">Age groups</a><a href="#seguridad">Safety</a><a href="#vision">Vision</a><a href="#familias">For parents</a><a href="#momentos">Moments</a><a href="#sirve">Serve</a>
         </nav>
         <figure class="hero-fig"><div class="hero-fig-in" data-cycle="kidsHero" data-dir="ninos"><img src="../assets/img/ninos/portada-01.jpg" alt="Children at Kids Church showing their drawings" width="1000" height="750" fetchpriority="high"></div></figure>
       </div>
@@ -64,21 +64,21 @@
         </div>
         <div class="kids-ages">
           <article class="kids-age reveal" style="--c:var(--gold)">
-            <div class="kids-age-top"><b>0–2</b><span>years</span></div>
+            <div class="kids-age-top has-ph"><img src="../assets/img/ninos/edad-bebes.jpg" alt="Teachers with a little one" loading="lazy" style="object-position:50% 40%"><b>0–2</b><span>years</span></div>
             <div class="kids-age-body">
               <h3>Babies</h3>
               <p>Loving care and a calm environment, with songs and simple gestures for their first steps in faith.</p>
             </div>
           </article>
           <article class="kids-age reveal reveal-d1" style="--c:var(--royal-600)">
-            <div class="kids-age-top"><b>3–5</b><span>years</span></div>
+            <div class="kids-age-top has-ph"><img src="../assets/img/ninos/edad-preescolar.jpg" alt="Little ones with their teachers" loading="lazy" style="object-position:50% 40%"><b>3–5</b><span>years</span></div>
             <div class="kids-age-body">
               <h3>Preschool</h3>
               <p>Bible stories, songs and activities to get to know Jesus while playing, learning and worshiping together.</p>
             </div>
           </article>
           <article class="kids-age reveal reveal-d2" style="--c:var(--navy-900)">
-            <div class="kids-age-top"><b>6–10</b><span>years · 1st to 5th grade</span></div>
+            <div class="kids-age-top has-ph"><img src="../assets/img/ninos/edad-primaria.jpg" alt="Elementary kids with their teachers" loading="lazy" style="object-position:50% 40%"><b>6–10</b><span>years · 1st to 5th grade</span></div>
             <div class="kids-age-body">
               <h3>Elementary</h3>
               <p>God's Word at their level, hands-on worship and friendships that grow in faith week after week.</p>
@@ -159,6 +159,17 @@
       </div>
     </section>
 
+    <!-- MOMENTOS: álbumes de fotos (data.js → kids.albums). Solo con permiso de los padres -->
+    <section id="momentos" class="section on-sand">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Moments</span><h2>Joy you can see on their faces</h2></div>
+          <a class="link-arrow" href="https://www.instagram.com/iglesiardsag/" target="_blank" rel="noopener">Follow us on Instagram</a>
+        </div>
+        <div class="mt-albums" data-albums="kids"></div>
+      </div>
+    </section>
+
     <!-- FECHAS DEL AÑO: salen solas de data.js → events con min: ["ninos"] -->
     <section id="fechas" class="section" data-min-dates="ninos">
       <div class="container">
@@ -182,7 +193,7 @@
     <div style="height:clamp(3rem,6vw,5rem)"></div>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261222m"></script>
-  <script src="../assets/js/main.js?v=20261222m"></script>
+  <script src="../assets/js/data.js?v=20261222n"></script>
+  <script src="../assets/js/main.js?v=20261222n"></script>
 </body>
 </html>
