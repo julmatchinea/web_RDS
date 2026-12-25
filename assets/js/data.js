@@ -406,6 +406,23 @@ window.RDS = {
       desc: "Comenzamos el fin de semana buscando el rostro de Dios.", desc_en: "We start the weekend seeking the face of God.", live: false }
   ],
 
+  /* Portada de Eventos: cada foto va con la fecha de un evento de la lista de abajo (events).
+     El calendario transparente pasa a ese mes y marca el día. Las fechas que pasan se quitan solas. */
+  eventsHero: [
+    { date: "2027-01-29", img: "assets/img/damas/servicio-03.jpg" },
+    { date: "2027-01-31", img: "assets/img/comunidad/turkey-02.jpg" },
+    { date: "2027-02-12", img: "assets/img/matrimonios/grupo.jpg" },
+    { date: "2027-03-19", img: "assets/img/adoracion/culto-06.jpg" },
+    { date: "2027-03-28", img: "assets/img/fotos/f10.jpg" },
+    { date: "2027-04-23", img: "assets/img/caballeros/retiro-14.jpg" },
+    { date: "2027-05-09", img: "assets/img/damas/servicio-01.jpg" },
+    { date: "2027-06-19", img: "assets/img/caballeros/padres-01.jpg" },
+    { date: "2027-07-17", img: "assets/img/damas/madres-01.jpg" },
+    { date: "2027-07-31", img: "assets/img/evangelismo/caminata-12.jpg" },
+    { date: "2027-10-30", img: "assets/img/fotos/f05.jpg" },
+    { date: "2027-12-12", img: "assets/img/ninos/navidad-01.jpg" }
+  ],
+
   /* Eventos especiales: agrega aquí. date: "AAAA-MM-DD" · time: "HH:MM" (déjalo "" si la hora no está confirmada)
      - end: último día, si dura varios días.
      - cat: color y filtro del calendario: iglesia, unido, comunidad, damas, caballeros, jovenes, ninos, matrimonios, capacitacion, protemplo, seccion.

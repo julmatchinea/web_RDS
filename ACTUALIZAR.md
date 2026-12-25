@@ -104,3 +104,4 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
 - `instead: true` ocupa el lugar del servicio normal de ese día; `closed: true` = no hay servicio (24 de noviembre de 2027).
 - Servicios Unidos de Ministerios: último miércoles de cada mes desde el 31 de marzo de 2027. No hay en noviembre.
 - En diciembre de 2027 hay que cargar el calendario de 2028: la sección cambia de año sola cuando ya no quedan fechas de 2027.
+- Portada de Eventos: `data.js` → `eventsHero` (fecha del evento + foto horizontal). El calendario transparente marca ese día solo.

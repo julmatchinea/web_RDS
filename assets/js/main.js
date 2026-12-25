@@ -1183,6 +1183,55 @@
     if (location.hash === "#ano" && q) setTimeout(() => $("#ano").scrollIntoView(), 60);
   }
 
+  /* ---------- Portada de Eventos: fotos que se funden y un calendario transparente ----------
+     Cada foto trae el mes y el día de su evento (data.js → eventsHero). */
+  function initEventsHero() {
+    const hero = $("[data-ev-cover]");
+    if (!hero) return;
+    const today = churchNow(); today.setHours(0, 0, 0, 0);
+    const all = D.events.map(evOf);
+    const slides = (D.eventsHero || []).map(h => { const e = all.find(x => x.raw.date === h.date && !x.closed); return e && { e, img: asset(h.img) }; }).filter(s => s && s.e.last >= today);
+    const cal = $(".ec-cal", hero), cap2 = $(".ec-next", hero), bg = $(".bg", hero);
+    if (!slides.length) { cal.hidden = cap2.hidden = true; return; }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let k = -1, busy = false, hover = false, month = "";
+    const show = n => {
+      if (busy) return;
+      busy = true;
+      const s = slides[n], e = s.e, im = new Image();
+      im.alt = "";
+      const go = () => {
+        busy = false; k = n;
+        if (im.naturalWidth) {
+          bg.appendChild(im); void im.offsetWidth; im.classList.add("on");
+          $$("img", bg).slice(0, -2).forEach(x => x.remove());
+        }
+        const y = e.date.getFullYear(), m = e.date.getMonth(), key = y + "-" + m;
+        const first = new Date(y, m, 1).getDay(), total = new Date(y, m + 1, 0).getDate();
+        const mine = all.filter(x => !x.closed && x.date <= new Date(y, m, total) && x.last >= new Date(y, m, 1));
+        let cells = "";
+        for (let i = 0; i < 42; i++) {
+          const d = i - first + 1, day = new Date(y, m, d), out = d < 1 || d > total;
+          const other = !out && mine.some(x => onDay(x, day));
+          cells += `<span class="${out ? "is-out" : onDay(e, day) ? "is-now" : other ? "has-ev" : ""}">${out ? "" : d}</span>`;
+        }
+        cal.className = `ec-cal cat-${catOf(e)}${key !== month ? " is-turn" : ""}`;
+        month = key;
+        cal.innerHTML = `<div class="ec-sheet"><p><b>${cap(MONTHS[m])}</b> ${y}</p><div class="ec-grid">${DAYS_SHORT.map(d => `<i>${d}</i>`).join("")}${cells}</div></div>`;
+        cap2.className = `ec-next cat-${catOf(e)}`;
+        cap2.innerHTML = `<span class="ec-day"><b>${evDays(e)}</b><small>${MON_SHORT[m]}</small></span><span class="ec-what"><b>${e.title}</b><small>${evInfo(e, true)}</small></span><a class="yr-add" href="${icsHref(e)}" download="rds-evento.ics" title="${L("Agregar a mi calendario", "Add to my calendar")}" aria-label="${L("Agregar a mi calendario", "Add to my calendar")}: ${e.title}">${I.calendar}</a>`;
+        new Image().src = slides[(n + 1) % slides.length].img;   // deja lista la siguiente
+      };
+      im.onload = im.onerror = go; im.src = s.img;
+    };
+    show(0);
+    if (still || slides.length < 2) return;
+    // se detiene mientras la persona señala la actividad, para que alcance a tocar el botón
+    cap2.addEventListener("mouseenter", () => { hover = true; }); cap2.addEventListener("mouseleave", () => { hover = false; });
+    cap2.addEventListener("focusin", () => { hover = true; }); cap2.addEventListener("focusout", () => { hover = false; });
+    setInterval(() => { if (!hover && !document.hidden && hero.getBoundingClientRect().bottom > 80) show((k + 1) % slides.length); }, 5000);
+  }
+
   /* ---------- Fechas de cada ministerio (data-min-dates="damas" …) y próximo alcance ---------- */
   function renderMinistryDates() {
     const today = churchNow(); today.setHours(0, 0, 0, 0);
@@ -2216,6 +2265,7 @@
   renderStories();
   renderUpcoming();
   renderMonthTheme();
+  initEventsHero();
   initYear();
   renderMinistryDates();
   initCalendar();
