@@ -117,68 +117,70 @@
   const otherLang = EN ? "../" + page : "en/" + page;
   const langLink = cls => `<a class="${cls}" href="${otherLang}" hreflang="${EN ? "es" : "en"}" lang="${EN ? "es" : "en"}" aria-label="${EN ? "Ver en español" : "View in English"}">${EN ? "ES" : "EN"}</a>`;
 
-  /* Barra principal: los que tienen "items" se despliegan */
+  /* Barra principal: cinco secciones. "items" es lo que se despliega en el menú;
+     "foot" es la lista del pie de página, que añade las partes de cada página. */
   const MENU = [
-    { t: L("Inicio", "Home"), h: "index.html" },
-    { t: L("Localización", "Location"), h: "visita.html#mapa" },
-    // Nosotros es un solo enlace: la página tiene sus propios botones para ir a cada parte
-    { t: L("Nosotros", "About"), h: "nosotros.html" },
-    // Menú de arriba: solo páginas distintas. Las partes de una página (Qué esperar, Avísanos,
-    // Preguntas, Presentación de niños) siguen en el pie de página (foot) y dentro de cada página.
-    { t: L("Próximos pasos", "Next steps"), h: "visita.html", items: [
+    { t: L("Visítanos", "Visit us"), h: "visita.html", items: [
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
-      ["ninos.html", L("Iglesia de Niños", "Children's Church")],
-      ["discipulado.html", L("Discipulado", "Discipleship")],
-      ["bautismo.html", L("Bautismo y presentación de niños", "Baptism & child dedication")],
-      ["ministerios.html", L("Ministerios", "Ministries")],
-      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
-      ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
-      ["biblia.html", L("Biblia en un año", "Bible in a year")],
-      ["ministerios.html#mca", "Millennium Christian Academy"],
-      ["contacto.html", L("Contáctanos", "Contact us")]
+      ["visita.html#horarios", L("Horarios de servicio", "Service times")],
+      ["visita.html#mapa", L("Localización", "Location")],
+      ["ninos.html", L("Iglesia de Niños", "Children's Church")]
     ], foot: [
       ["visita.html", L("Planifica tu visita", "Plan your visit")],
       ["visita.html#que-esperar", L("Qué esperar", "What to expect")],
       ["visita.html#avisanos", L("Avísanos que vienes", "Let us know you're coming")],
-      ["hospitalidad.html", L("Hospitalidad", "Hospitality")],
-      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")],
+      ["visita.html#horarios", L("Horarios de servicio", "Service times")],
+      ["visita.html#mapa", L("Localización", "Location")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
-      ["discipulado.html", L("Discipulado", "Discipleship")],
-      ["bautismo.html", L("Bautismo", "Baptism")],
-      ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
+      ["hospitalidad.html", L("Hospitalidad", "Hospitality")],
+      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")]
+    ]},
+    { t: L("Nosotros", "About"), h: "nosotros.html", items: [
+      ["nosotros.html", L("Quiénes somos", "Who we are")],
       ["ministerios.html", L("Ministerios", "Ministries")],
-      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
-      ["contacto.html#oracion", L("Pide oración", "Ask for prayer")],
-      ["biblia.html", L("Biblia en un año", "Bible in a year")],
+      ["ministerios.html#mca", "Millennium Christian Academy"],
+      ["contacto.html", L("Contáctanos", "Contact us")]
+    ], foot: [
+      ["nosotros.html#identidad", L("Quiénes somos", "Who we are")],
+      ["nosotros.html#mision", L("Misión y visión", "Mission & vision")],
+      ["nosotros.html#historia", L("Nuestra historia", "Our story")],
+      ["creemos.html", L("Lo que creemos", "What we believe")],
+      ["nosotros.html#liderazgo", L("Nuestros pastores", "Our pastors")],
+      ["nosotros.html#equipo", L("Liderazgo", "Leadership")],
+      ["nosotros.html#testimonios", L("Historias de gracia", "Stories of grace")],
+      ["ministerios.html", L("Ministerios", "Ministries")],
       ["ministerios.html#mca", "Millennium Christian Academy"],
       ["contacto.html", L("Contáctanos", "Contact us")]
     ]},
+    { t: L("Crece y sirve", "Grow & serve"), h: "lecciones.html", items: [
+      ["lecciones.html", L("Lecciones de Grupos", "Group Lessons")],
+      ["discipulado.html", L("Discipulado", "Discipleship")],
+      ["biblia.html", L("Biblia en un año", "Bible in a year")],
+      ["bautismo.html", L("Bautismo y presentación de niños", "Baptism & child dedication")],
+      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")]
+    ], foot: [
+      ["lecciones.html", L("Lecciones de Grupos", "Group Lessons")],
+      ["discipulado.html", L("Discipulado", "Discipleship")],
+      ["biblia.html", L("Biblia en un año", "Bible in a year")],
+      ["bautismo.html", L("Bautismo", "Baptism")],
+      ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
+      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
+      ["contacto.html#oracion", L("Pide oración", "Ask for prayer")]
+    ]},
     { t: L("Eventos", "Events"), h: "eventos.html", items: [
       ["eventos.html#proximos", L("Próximos eventos", "Upcoming events")],
-      ["eventos.html#tema-del-mes", L("Tema del mes", "Theme of the month")],
-      ["eventos.html#calendario", L("Calendario", "Calendar")],
-      ["visita.html#horarios", L("Horarios de servicio", "Service times")]
+      ["eventos.html#ano", L("Calendario", "Calendar")],
+      ["eventos.html#tema-del-mes", L("Tema del mes", "Theme of the month")]
     ]},
-    { t: L("En línea", "Online"), h: "mensajes.html", live: true, items: [
+    { t: L("Mensajes", "Messages"), h: "mensajes.html", live: true, items: [
       [LIVE_HREF, L("Ver en vivo", "Watch live")],
-      ["mensajes.html", L("Mensajes", "Messages")],
-      [D.links.youtube, "YouTube", true],
-      [D.links.facebook, "Facebook", true],
-      [D.links.instagram, "Instagram", true]
+      ["mensajes.html", L("Mensajes anteriores", "Past messages")]
     ]},
-    { t: L("Lecciones de Grupos", "Group Lessons"), short: L("Lecciones", "Lessons"), h: "lecciones.html" },
-    { t: L("Donar", "Give"), h: "ofrendar.html", btn: true }
+    { t: L("Pide oración", "Ask for prayer"), h: "contacto.html#oracion", btn: "nav-pray" },
+    { t: L("Donar", "Give"), h: "ofrendar.html", btn: "btn btn-gold nav-give" }
   ];
-  // Pie de página: Nosotros conserva su columna con las partes de la página
-  const GROUPS = [[L("Nosotros", "About"), [
-    ["nosotros.html#identidad", L("Quiénes somos", "Who we are")],
-    ["nosotros.html#mision", L("Misión y visión", "Mission & vision")],
-    ["nosotros.html#historia", L("Nuestra historia", "Our story")],
-    ["creemos.html", L("Lo que creemos", "What we believe")],
-    ["nosotros.html#liderazgo", L("Nuestros pastores", "Our pastors")],
-    ["nosotros.html#equipo", L("Liderazgo", "Leadership")],
-    ["nosotros.html#testimonios", L("Historias de gracia", "Stories of grace")]
-  ]], ...MENU.filter(m => m.items).map(m => [m.t, m.foot || m.items])];
+  // Pie de página: los mismos cinco grupos del menú
+  const GROUPS = MENU.filter(m => m.items).map(m => [m.t, m.foot || m.items]);
   const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
   const here = h => h.split("#")[0] === page;
 
@@ -186,10 +188,10 @@
     const host = $("#site-header");
     if (!host) return;
     const nav = MENU.map((m, i) => {
-      if (m.btn) return `<a class="btn btn-gold nav-give" href="${m.h}">${m.t}</a>`;
-      const label = m.live ? `<span class="live-dot" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${m.t}</span></span>` : m.short || m.t;
+      if (m.btn) return `<a class="${m.btn}" href="${m.h}">${m.t}</a>`;
+      const label = m.live ? `<span class="live-dot" data-live-pill><span class="dot" aria-hidden="true"></span><span data-live-text>${m.t}</span></span>` : m.t;
       if (!m.items) return `<a class="nav-top" href="${m.h}"${here(m.h) && !m.h.includes("#") ? ' aria-current="page"' : ""}>${label}</a>`;
-      const on = m.items.some(([h]) => here(h)) ? " is-current" : "";
+      const on = here(m.h) || (m.foot || m.items).some(([h]) => !h.includes("#") && here(h)) ? " is-current" : "";
       return `<div class="nav-item${on}">
           <button class="nav-top" type="button" aria-expanded="false" aria-controls="sub-${i}">${label}<span class="caret" aria-hidden="true"></span></button>
           <div class="sub" id="sub-${i}"><ul>${m.items.map(groupLink).join("")}</ul></div>
@@ -221,8 +223,7 @@
             : `<a class="acc-link" href="${m.h}">${m.t}</a>`).join("")}</nav>
           <div class="menu-foot">
             <a class="btn btn-gold" href="ofrendar.html">${L("Donar", "Give")}</a>
-            <a class="btn btn-outline" href="visita.html">${L("Planifica tu visita", "Plan your visit")}</a>
-            <a class="menu-lang" href="${otherLang}" lang="${EN ? "es" : "en"}">${EN ? "Español" : "English"}</a>
+            <a class="btn btn-outline" href="contacto.html#oracion">${L("Pide oración", "Ask for prayer")}</a>
             <div class="socials">${socials()}</div>
           </div>
         </div>
@@ -328,7 +329,7 @@
       const { now, liveNow, next } = serviceStatus();
       const live = liveNow && liveNow.s.live;
       $$("[data-live-pill]").forEach(p => p.classList.toggle("is-live", !!live));
-      $$("[data-live-text]").forEach(t => t.textContent = live ? L("En vivo ahora", "Live now") : L("En línea", "Online"));
+      $$("[data-live-text]").forEach(t => t.textContent = live ? L("En vivo ahora", "Live now") : L("Mensajes", "Messages"));
       $$("[data-countdown]").forEach(el => {
         if (liveNow) {
           el.innerHTML = `<b>${L("¡Estamos reunidos ahora!", "We're gathered right now!")}</b> ${tx(liveNow.s, "name")}${liveNow.s.live ? ` · <a href="mensajes.html#en-vivo" style="color:inherit">${L("Míralo en vivo", "Watch live")}</a>` : ""}`;

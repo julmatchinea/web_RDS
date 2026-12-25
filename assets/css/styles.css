@@ -4026,3 +4026,28 @@ html[lang="en"] .ad-read q { quotes: "“" "”"; }
   .ec-next { width: auto; margin-top: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ec-act, .ec-sheet, .ec-grid .is-now, .yr-add::after, .yr-add svg { animation: none !important; } .yr-add::after { opacity: 0; } }
+
+/* ===== Menú de cinco secciones ===== */
+.main-nav a.nav-pray { display: inline-flex; align-items: center; margin-left: .7rem; padding: calc(.8rem - 1.5px) 1.15rem; border: 1.5px solid currentColor; border-radius: 4px; color: var(--navy-900); font-size: 1rem; font-weight: 600; line-height: inherit; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+.main-nav a.nav-pray::after { content: none; }
+.main-nav a.nav-pray:hover { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav a.nav-pray { color: #fff; border-color: rgba(255, 255, 255, .7); }
+body.hdr-over:not(.menu-open) .site-header:not(.solid) .main-nav a.nav-pray:hover { background: #fff; border-color: #fff; color: var(--navy-900); text-shadow: none; }
+.main-nav a.nav-give { margin-left: .5rem; }
+.sub a { padding: .7rem 1.2rem; }
+/* La barra se aclara igual que el panel cuando el menú está abierto */
+body.menu-open .site-header:not(.solid)::before, body.hdr-over.menu-open .site-header::before { background: rgba(246, 250, 253, .8); }
+/* Menú del celular: dos botones iguales y las redes centradas */
+.mobile-menu .menu-inner { gap: 1.8rem; }
+.menu-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem .8rem; padding-top: 0; border-top: 0; }
+.menu-foot .btn { justify-content: center; text-align: center; }
+.menu-foot .socials { grid-column: 1 / -1; justify-content: center; margin: 0; }
+/* Pie de página: cinco grupos y la columna de la iglesia */
+@media (min-width: 1021px) { .footer-top { grid-template-columns: repeat(5, auto) 285px; gap: 1.4rem; justify-content: space-between; } }
+@media (min-width: 1021px) and (max-width: 1240px) { .footer-top { grid-template-columns: repeat(5, auto); } .footer-brand { grid-column: 1 / -1; } }
+.newsletter { max-width: 100%; }
+.footer-brand .newsletter input { min-width: 0; width: 100%; }
+/* Inicio: cuatro accesos directos */
+.hl-cards { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .hl-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .hl-cards { grid-template-columns: 1fr; } }
