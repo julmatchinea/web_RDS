@@ -353,7 +353,7 @@ window.RDS = {
   // Tarjetas de "Siguientes pasos" en Inicio (assets/img/pasos/…, 1000x720): giran como la de Bautismo
   stepCards: {
     famNinos: ["ninos/navidad-01", "ninos/vbs26-01", "ninos/navidad-07", "ninos/vbs26-05"],
-    famJovenes: ["jovenes/foto-03", "ministerios/mo-jov-1", "jovenes/foto-02", "jovenes/foto-05"],
+    famJovenes: ["jovenes/foto-03", "ministerios/mo-jov-1", "jovenes/grupo-01", "jovenes/foto-05"],
     famYa: ["jovenes-adultos/portada-01", "jovenes-adultos/portada-02", "jovenes-adultos/portada-04", "jovenes-adultos/portada-03"],
     famMat: ["matrimonios/grupo", "matrimonios/sep-05", "matrimonios/sep-01", "matrimonios/sep-03"],
     famDamas: ["damas/servicio-01", "damas/madres-04", "damas/madres-01", "damas/servicio-03"],
@@ -628,7 +628,7 @@ window.RDS = {
   welcomeNote: "", welcomeNote_en: "",
 
   /* Nosotros · Historias de gracia. SOLO testimonios reales y con permiso de la persona.
-     Mientras la lista esté vacía se ven tarjetas de "Próximamente". Formato:
+     Mientras la lista esté vacía se ve la invitación a contar tu historia; con el primero salen las tarjetas. Formato:
      { name: "Ana y Luis", detail: "Miembros desde 2015", detail_en: "Members since 2015",
        photo: "assets/img/testimonios/ana-luis.jpg",   // o video: "códigoDeYouTube"
        text: "Párrafo corto del testimonio…", text_en: "Short paragraph…" }, */
@@ -643,12 +643,15 @@ window.RDS = {
      Mientras haya pocas, se completan con tarjetas de "Próximamente" hasta llenar las filas. */
   youth: {
     meet: "Miércoles · 7:30 pm · Gimnasio de la iglesia", meet_en: "Wednesdays · 7:30 PM · Church gym",
-    stack: ["foto-01", "foto-02", "foto-03", "foto-05", "foto-04"],
+    stack: ["grupo-01", "voces-04", "teclado-01", "foto-05", "foto-04"],
+    /* 6 fotos (o videos) llenan la cuadrícula; con más, sigue completándose. slides: otras fotos que van cambiando en ese recuadro */
     moments: [
-      { photo: "assets/img/jovenes/foto-03.jpg", caption: "Adoración", caption_en: "Worship" },
-      { photo: "assets/img/jovenes/foto-02.jpg", caption: "La Palabra", caption_en: "The Word" },
-      { photo: "assets/img/jovenes/foto-05.jpg", caption: "Encuentro con Dios", caption_en: "Meeting God" },
-      { photo: "assets/img/jovenes/foto-01.jpg", caption: "Amistad", caption_en: "Friendship" }
+      { photo: "assets/img/jovenes/grupo-01.jpg", slides: ["grupo-01", "foto-03"], caption: "Una generación unida", caption_en: "One generation, together" },
+      { photo: "assets/img/jovenes/palabra-01.jpg", caption: "Sirviendo", caption_en: "Serving" },
+      { photo: "assets/img/jovenes/teclado-01.jpg", caption: "Talento para Dios", caption_en: "Talent for God" },
+      { photo: "assets/img/jovenes/voces-01.jpg", slides: ["voces-01", "voces-02", "voces-03"], caption: "Adoración", caption_en: "Worship" },
+      { photo: "assets/img/jovenes/foto-01.jpg", caption: "Amistad", caption_en: "Friendship" },
+      { photo: "assets/img/jovenes/foto-05.jpg", caption: "Encuentro con Dios", caption_en: "Meeting God" }
     ]
   },
 

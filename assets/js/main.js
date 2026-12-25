@@ -598,23 +598,29 @@
       if (!id) { sec.hidden = true; return; }
       $("[data-welcome-video]", sec).innerHTML = videoHTML(id, L("Un mensaje de nuestros pastores", "A message from our pastors"));
     });
-    // Testimonios reales (con permiso). Mientras no haya, se ven tarjetas de "próximamente"
+    // Testimonios reales (con permiso). Mientras no haya, se ve la invitación a compartir
     $$("[data-testimonies]").forEach(g => {
       const list = D.testimonies || [];
+      if (!list.length) {
+        g.className = "ts-open reveal";
+        g.innerHTML = `
+          <div class="ts-open-ph" data-cycle="slides" data-dir="nosotros" data-slides="portada-04|historia-04|portada-06"><img src="${B}assets/img/nosotros/portada-04.jpg" alt="${L("Dos hermanas se abrazan en la iglesia", "Two women hug at church")}" loading="lazy"></div>
+          <div class="ts-open-in">
+            <h3>${L("¿Qué ha hecho Dios en tu vida?", "What has God done in your life?")}</h3>
+            <p>${L("Una oración contestada, una sanidad, una familia restaurada… Tu historia puede darle esperanza a alguien que hoy la necesita.", "An answered prayer, a healing, a restored family… Your story can give hope to someone who needs it today.")}</p>
+            <a class="btn btn-gold" href="contacto.html">${L("Cuéntanos tu historia", "Tell us your story")}</a>
+            <small>${L("Solo la compartiremos aquí con tu permiso.", "We will only share it here with your permission.")}</small>
+          </div>`;
+        return;
+      }
       const media = t => t.video ? videoHTML(t.video, tx(t, "name"))
         : t.photo ? `<img src="${asset(t.photo)}" alt="${tx(t, "name")}" loading="lazy">`
         : `<span class="ts-initial" aria-hidden="true">${tx(t, "name").trim()[0] || ""}</span>`;
-      const cards = list.length ? list.map((t, i) => `
+      const cards = list.map((t, i) => `
         <article class="ts-card reveal ${i % 3 ? "reveal-d" + (i % 3) : ""}">
           <div class="ts-media${t.video ? " has-video" : ""}">${media(t)}</div>
           <blockquote>${tx(t, "text")}</blockquote>
           <p class="ts-name">${tx(t, "name")}${t.detail ? `<span>${tx(t, "detail")}</span>` : ""}</p>
-        </article>`).join("")
-        : [["camera", L("Foto o video", "Photo or video")], ["heart", L("Una vida restaurada", "A restored life")], ["users", L("Una familia transformada", "A transformed family")]].map(([ic, t], i) => `
-        <article class="ts-card ts-soon reveal ${i ? "reveal-d" + i : ""}">
-          <div class="ts-media"><span class="ts-ico">${I[ic] || ""}</span><span class="ts-tag">${L("Próximamente", "Coming soon")}</span></div>
-          <blockquote>${t}</blockquote>
-          <p class="ts-name">${L("Historias reales de nuestra familia RDS", "Real stories from our RDS family")}</p>
         </article>`).join("");
       g.innerHTML = cards + `
         <a class="ts-card ts-invite reveal reveal-d3" href="contacto.html">
@@ -679,23 +685,15 @@
       c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
     });
 
-    // Momentos: fotos o videos reales; se completa con tarjetas "Próximamente" hasta 8
+    // Momentos: fotos o videos reales; con slides, el recuadro va cambiando de foto
     $$("[data-yt-moments]").forEach(g => {
       const list = Y.moments || [];
       const real = list.map((m, i) => {
         const cap = tx(m, "caption");
         const media = m.video ? videoHTML(m.video, cap) : `<img src="${asset(m.photo)}" alt="${cap}" loading="lazy">`;
-        return `<figure class="yt-mo tilt reveal ${i % 4 ? "reveal-d" + (i % 4) : ""}"${m.video ? "" : ` data-lightbox="${asset(m.photo)}"`}>${media}<figcaption>${cap}</figcaption><span class="glare" aria-hidden="true"></span></figure>`;
+        return `<figure class="yt-mo tilt reveal ${i % 4 ? "reveal-d" + (i % 4) : ""}"${m.video ? "" : ` data-lightbox="${asset(m.photo)}"`}${m.slides ? ` data-cycle="slides" data-dir="jovenes" data-slides="${m.slides.join("|")}"` : ""}>${media}<figcaption>${cap}</figcaption><span class="glare" aria-hidden="true"></span></figure>`;
       });
-      const soon = [L("Retiros", "Retreats"), L("Noches de adoración", "Worship nights"), L("Alcance", "Outreach"), L("Grupos pequeños", "Small groups"), L("Eventos", "Events"), L("Campamento", "Camp"), L("Servicio", "Service"), L("Amigos", "Friends")];
-      // en computadora la 1.ª foto ocupa 2 filas y la 4.ª dos columnas: se completa hasta llenar filas de 4
-      const cells = real.length + (real.length >= 1 ? 1 : 0) + (real.length >= 4 ? 1 : 0);
-      const extra = Math.min(soon.length, Math.max(12, Math.ceil(cells / 4) * 4) - cells);
-      const empty = soon.slice(0, extra).map((s, i) => `
-        <figure class="yt-mo yt-mo-soon reveal ${(real.length + i) % 4 ? "reveal-d" + ((real.length + i) % 4) : ""}">
-          <span class="yt-mo-ico">${I.camera}</span><b>${s}</b><small>${L("Próximamente", "Coming soon")}</small>
-        </figure>`);
-      g.innerHTML = real.concat(empty).join("");
+      g.innerHTML = real.join("");
     });
 
     // Luz que sigue al dedo o al ratón en las secciones oscuras
@@ -1581,6 +1579,7 @@
   function initCycle() {
     $$("[data-cycle]").forEach((card, ci) => {
       const list = { bautismo: D.baptismCards, ninos: D.kidsCards, kidsHero: D.kidsHero, discHero: D.discHero, discTaller: D.discTaller, giveHero: D.giveHero, minHero: D.minHero, aboutHero: D.aboutHero, yaHero: D.yaHero, matHero: D.marriage && D.marriage.hero, evHero: D.evangelism && D.evangelism.hero, miHero: D.missions && D.missions.hero, ujHero: D.ushers && D.ushers.hero, cbHero: D.men && D.men.hero, adHero: D.worship && D.worship.hero, hoHero: D.hospitality && D.hospitality.hero, aboutStory: D.aboutStory, giveServe: D.giveServe }[card.dataset.cycle] || (D.stepCards || {})[card.dataset.cycle] || (D.minMosaic || {})[card.dataset.cycle] || ((D.women || {}).petals || {})[card.dataset.cycle]
+        || (card.dataset.slides && card.dataset.slides.split("|"))
         || (/^mi-\d+$/.test(card.dataset.cycle) && ((D.missions.projects || [])[+card.dataset.cycle.slice(3)] || {}).slides) || [];
       const first = $("img", card);
       if (!first || list.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
