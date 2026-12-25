@@ -22,25 +22,40 @@ window.RDS = {
     whatsappVisitMsg_en: "Hi, I am interested in visiting Rosa de Sarón AG and would like more information.",
     address: "13235 Palm Beach Blvd",
     city: "Fort Myers, FL 33905",
-    mapsQuery: "13235 Palm Beach Blvd, Fort Myers, FL 33905",
-    theme2026: { title: "Año de las Bondades del Señor", title_en: "Year of the Lord’s Goodness", verse: "Tú coronas el año con tus bienes, y tus nubes destilan grosura.", verse_en: "You crown the year with your bounty, and your carts overflow with abundance.", ref: "Salmos 65:11", ref_en: "Psalm 65:11" }
+    mapsQuery: "13235 Palm Beach Blvd, Fort Myers, FL 33905"
   },
 
-  /* Tema del mes (aparece en Inicio y Eventos). month: 0 = enero … 11 = diciembre */
-  monthTheme: {
-    year: 2026, month: 11,
-    title: "Gozo",
-    title_en: "Joy",
-    verse: "Alégrense siempre en el Señor; otra vez digo: ¡Alégrense!",
-    verse_en: "Rejoice in the Lord always! Again I will say, rejoice!",
-    ref: "Filipenses 4:4",
-    ref_en: "Philippians 4:4",
-    flyer: "assets/img/eventos-diciembre-2026.jpg"
-  },
+  /* Temas del mes (Inicio y Eventos). month: 0 = enero … 11 = diciembre.
+     Cada uno entra solo el día 1 de su mes: añade el siguiente a la lista. Si no hay versículo, déjalo en "". */
+  monthThemes: [
+    {
+      year: 2026, month: 11,
+      title: "Gozo",
+      title_en: "Joy",
+      verse: "Alégrense siempre en el Señor; otra vez digo: ¡Alégrense!",
+      verse_en: "Rejoice in the Lord always! Again I will say, rejoice!",
+      ref: "Filipenses 4:4",
+      ref_en: "Philippians 4:4",
+      flyer: "assets/img/eventos-diciembre-2026.jpg"
+    },
+    {
+      year: 2027, month: 0,
+      title: "Con Dios por Delante", title_en: "With God Leading the Way",
+      verse: "", verse_en: "", ref: "", ref_en: "",
+      note: "¡Sigamos adelante juntos en este nuevo año!", note_en: "Let’s keep moving forward together this new year!",
+      flyer: "assets/img/eventos-enero-2027.jpg"
+    }
+  ],
 
-  /* Serie de mensajes actual (aparece junto al último mensaje en Inicio).
-     Si hay una serie de prédicas con nombre propio, cámbiala aquí. */
-  currentSeries: { title: "Año de las Bondades del Señor", title_en: "Year of the Lord’s Goodness", note: "Tema 2026", note_en: "2026 theme" },
+  /* Tema del año (franja de Inicio y "Serie actual" en Mensajes). Cambia solo el 1 de enero. */
+  yearThemes: [
+    { year: 2026, title: "Año de las Bondades del Señor", title_en: "Year of the Lord’s Goodness",
+      verse: "Tú coronas el año con tus bienes, y tus nubes destilan grosura.", verse_en: "You crown the year with your bounty, and your carts overflow with abundance.", ref: "Salmos 65:11", ref_en: "Psalm 65:11",
+      photos: ["fotos/f18", "fotos/f05", "fotos/f10"] },
+    { year: 2027, title: "Mi servicio, Su Gloria", title_en: "My Service, His Glory",
+      verse: "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.", verse_en: "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.", ref: "Colosenses 3:23", ref_en: "Colossians 3:23",
+      photos: ["ministerios/portada-08", "ministerios/portada-09", "ministerios/portada-02", "ministerios/portada-06"] }
+  ],
 
   /* Declaración de fe (pie de página) — BORRADOR: revisar con el Pastor */
   /* Devocionales de RDS para la página "Biblia en un año".
@@ -337,6 +352,12 @@ window.RDS = {
 
   // Tarjetas de "Siguientes pasos" en Inicio (assets/img/pasos/…, 1000x720): giran como la de Bautismo
   stepCards: {
+    famNinos: ["ninos/navidad-01", "ninos/vbs26-01", "ninos/navidad-07", "ninos/vbs26-05"],
+    famJovenes: ["jovenes/foto-03", "ministerios/mo-jov-1", "jovenes/foto-02", "jovenes/foto-05"],
+    famYa: ["jovenes-adultos/portada-01", "jovenes-adultos/portada-02", "jovenes-adultos/portada-04", "jovenes-adultos/portada-03"],
+    famMat: ["matrimonios/grupo", "matrimonios/sep-05", "matrimonios/sep-01", "matrimonios/sep-03"],
+    famDamas: ["damas/servicio-01", "damas/madres-04", "damas/madres-01", "damas/servicio-03"],
+    famCab: ["caballeros/retiro-14", "caballeros/retiro-10", "caballeros/padres-01", "caballeros/retiro-12"],
     disc: ["disc-01", "disc-02", "disc-03", "disc-04"],
     sirve: ["sirve-01", "sirve-02", "sirve-03", "sirve-04", "sirve-05"],
     visita: ["visita-01", "visita-03", "visita-04", "visita-05"],
@@ -603,6 +624,8 @@ window.RDS = {
   /* Nosotros · Video de bienvenida de los pastores (60-90 s).
      Pon aquí el código de YouTube (lo que va después de watch?v=) y la sección aparece sola. Vacío = oculta. */
   welcomeVideo: "",
+  /* Inicio · Palabras de bienvenida de los pastores (dos o tres frases). Vacío = se ve el texto de Nosotros. */
+  welcomeNote: "", welcomeNote_en: "",
 
   /* Nosotros · Historias de gracia. SOLO testimonios reales y con permiso de la persona.
      Mientras la lista esté vacía se ven tarjetas de "Próximamente". Formato:

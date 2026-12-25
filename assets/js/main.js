@@ -1233,6 +1233,32 @@
     setInterval(() => { if (!hover && !document.hidden && hero.getBoundingClientRect().bottom > 80) show((k + 1) % slides.length); }, 5000);
   }
 
+  /* ---------- Inicio: bienvenida de los pastores y próximos encuentros ---------- */
+  function initHome() {
+    const box = $("[data-home-welcome]"), note = $("[data-welcome-note]");
+    if (box && D.welcomeVideo) {
+      const poster = $("img", box).getAttribute("src");
+      box.classList.add("has-video");
+      box.innerHTML = videoHTML(D.welcomeVideo, L("Un mensaje de nuestros pastores", "A message from our pastors"), { poster });
+      initVideos(box);
+    }
+    if (note && tx(D, "welcomeNote")) { note.innerHTML = `<blockquote></blockquote>`; $("blockquote", note).textContent = tx(D, "welcomeNote"); }
+    const sec = $("[data-home-next]");
+    if (!sec) return;
+    const today = churchNow(); today.setHours(0, 0, 0, 0);
+    // actividades de nuestra iglesia (las de Sección y las capacitaciones quedan en el calendario)
+    const list = D.events.map(evOf).filter(e => e.last >= today && !e.closed && !["seccion", "capacitacion"].includes(e.cat)).sort((a, b) => a.date - b.date).slice(0, 3);
+    if (!list.length) { sec.hidden = true; return; }
+    const cover = e => { const h = (D.eventsHero || []).find(x => x.date === e.raw.date); return h ? asset(h.img) : e.img; };
+    $(".hn-grid", sec).innerHTML = list.map((e, i) => `
+      <article class="hn-card cat-${catOf(e)} reveal ${i ? "reveal-d" + i : ""}" style="--i:${i}">
+        <img src="${cover(e)}" alt="" loading="lazy">
+        <span class="hn-date"><b class="${+e.last !== +e.date ? "is-range" : ""}">${evDays(e)}</b><small>${cap(MONTHS[e.date.getMonth()])}</small></span>
+        <div class="hn-body"><small>${e.tag}</small><h3><a href="eventos.html#ano">${e.title}</a></h3><p>${evInfo(e, true)}</p>${tentative(e)}</div>
+        <a class="yr-add" href="${icsHref(e)}" download="rds-evento.ics" title="${L("Agregar a mi calendario", "Add to my calendar")}" aria-label="${L("Agregar a mi calendario", "Add to my calendar")}: ${e.title}">${I.calendar}</a>
+      </article>`).join("");
+  }
+
   /* ---------- Fechas de cada ministerio (data-min-dates="damas" …) y próximo alcance ---------- */
   function renderMinistryDates() {
     const today = churchNow(); today.setHours(0, 0, 0, 0);
@@ -1262,6 +1288,20 @@
     });
   }
 
+  /* ---------- Temas del mes y del año: se escoge el que toca según la fecha ---------- */
+  function pickThemes() {
+    const now = churchNow(), key = t => t.year * 12 + (t.month || 0);
+    const pick = (list, k) => [...(list || [])].sort((a, b) => key(a) - key(b)).filter(t => key(t) <= k).pop() || (list || [])[0];
+    D.monthTheme = pick(D.monthThemes, now.getFullYear() * 12 + now.getMonth());
+    const y = D.yearTheme = pick(D.yearThemes, now.getFullYear() * 12);
+    D.currentSeries = y && { ...y, note: `Tema ${y.year}`, note_en: `${y.year} theme` };
+    const sec = $("[data-year-theme]");
+    if (!sec || !y) return;
+    $$("[data-yt]", sec).forEach(x => { x.textContent = x.dataset.yt === "year" ? y.year : tx(y, x.dataset.yt); });
+    D.stepCards.yearTheme = y.photos;
+    $("img", sec).src = `${B}assets/img/${y.photos[0]}.jpg`;
+  }
+
   /* ---------- Tema del mes ---------- */
   function renderMonthTheme() {
     const t = D.monthTheme;
@@ -1279,12 +1319,15 @@
         else if (k === "flyer") { x.src = asset(t.flyer); if (x.parentElement.dataset.lightbox !== undefined) x.parentElement.dataset.lightbox = asset(t.flyer); }
         else x.textContent = tx(t, k);
       });
+      // Mes sin versículo: en su lugar va la frase del volante
+      const bq = $("blockquote", el);
+      if (bq && !t.verse) { if (t.note) bq.textContent = tx(t, "note"); else bq.hidden = true; }
       const list = $("[data-mt-events]", el);
       if (list) {
         const evs = D.events.filter(e => { const [y, m] = e.date.split("-").map(Number); return y === t.year && m - 1 === t.month; });
         list.innerHTML = evs.map(e => {
           const d = new Date(...e.date.split("-").map((n, i) => i === 1 ? n - 1 : +n));
-          return `<li><span class="d">${d.getDate()}</span><span><b>${tx(e, "title")}</b><small>${e.tag ? tx(e, "tag") + " · " : ""}${cap(DAYS[d.getDay()])}</small></span></li>`;
+          return `<li><span class="d${e.end ? " is-range" : ""}">${evDays(evOf(e))}</span><span><b>${tx(e, "title")}</b><small>${e.tag ? tx(e, "tag") + " · " : ""}${cap(DAYS[d.getDay()])}</small></span></li>`;
         }).join("");
       }
     });
@@ -1979,6 +2022,7 @@
     if (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)) setTimeout(toDev, 60);
   }
 
+  pickThemes();
   /* ---------- Inicio ---------- */
   renderHeader();
   initDropdowns();
@@ -2267,6 +2311,7 @@
   renderUpcoming();
   renderMonthTheme();
   initEventsHero();
+  initHome();
   initYear();
   renderMinistryDates();
   initCalendar();
@@ -2300,7 +2345,7 @@
       if (mt.flyer) $(".hp-front img", m).src = asset(mt.flyer);
       $(".hp-front b", m).textContent = tx(mt, "title");
       $(".hp-front span", m).textContent = `${months[mt.month]} ${mt.year}`;
-      $(".hp-back b", m).textContent = EN ? `“${tx(mt, "verse")}”` : `«${tx(mt, "verse")}»`;
+      $(".hp-back b", m).textContent = !mt.verse ? tx(mt, "note") : EN ? `“${tx(mt, "verse")}”` : `«${tx(mt, "verse")}»`;
       $(".hp-back span", m).textContent = tx(mt, "ref");
     }
     // una segunda copia de las tarjetas para que la cinta no tenga fin

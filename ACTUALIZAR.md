@@ -105,3 +105,10 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
 - Servicios Unidos de Ministerios: último miércoles de cada mes desde el 31 de marzo de 2027. No hay en noviembre.
 - En diciembre de 2027 hay que cargar el calendario de 2028: la sección cambia de año sola cuando ya no quedan fechas de 2027.
 - Portada de Eventos: `data.js` → `eventsHero` (fecha del evento + foto horizontal). El calendario transparente marca ese día solo.
+
+## Inicio: temas y bienvenida (todo en `assets/js/data.js`)
+- Tema del mes: añade el siguiente a `monthThemes` (año, mes, título, versículo y volante). Entra solo el día 1.
+- Tema del año: `yearThemes`. Cambia solo el 1 de enero.
+- Video de bienvenida de los pastores: pon el código de YouTube en `welcomeVideo`. Aparece en Inicio y en Nosotros.
+- Palabras de los pastores: `welcomeNote` y `welcomeNote_en`. Vacío = se ve el texto de Nosotros.
+- Próximos encuentros: salen solos del calendario (`events`).

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261225b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261225c">
 </head>
 <body class="home">
   <div id="site-header"></div>
@@ -32,41 +32,107 @@
     <section class="hl-hero" aria-label="La congregación de Rosa de Sarón adorando juntos">
       <div class="hl-hero-copy">
         <h1>Bienvenido<br>a casa</h1>
-        <a class="btn btn-gold" href="visita.html">¿Nuevo en RDS?</a>
+        <p class="hl-when"><span>Domingos 10:30 am</span><span>Miércoles 7:30 pm</span></p>
+        <a class="hl-where" href="visita.html#mapa">13235 Palm Beach Blvd, Fort Myers</a>
+        <div class="hl-ctas"><a class="btn btn-gold" href="visita.html">Planifica tu visita</a><a class="btn hl-live" href="mensajes.html#en-vivo">Ver en vivo</a></div>
       </div>
     </section>
 
     <!-- 2. TRES TARJETAS SOBRE FOTO -->
     <section class="hl-band">
       <div class="container hl-cards">
-        <article class="hl-card">
-          <h2>Planifica tu visita</h2>
-          <p>¡Nos encantaría verte este domingo a las 10:30 am!</p>
-          <a class="btn btn-white" href="visita.html">Cómo llegar</a>
-        </article>
-        <article class="hl-card">
-          <h2>Mensajes recientes</h2>
-          <p>Mira el último mensaje o vive el servicio completo en línea.</p>
-          <a class="btn btn-white" href="mensajes.html">Ver ahora</a>
-        </article>
-        <article class="hl-card">
-          <h2>Biblia en un año</h2>
-          <p>Pasa tiempo en la Palabra de Dios con nuestro plan de lectura diario.</p>
-          <a class="btn btn-white" href="biblia.html">Empezar a leer</a>
-        </article>
-        <article class="hl-card">
-          <h2>Lecciones de Grupos</h2>
-          <p>La enseñanza de cada semana para adultos, jóvenes adultos, jóvenes y juveniles.</p>
-          <a class="btn btn-white" href="lecciones.html">Ver lecciones</a>
-        </article>
+        <a class="hq q-red" href="mensajes.html">
+          <img src="assets/img/fotos/f14.jpg" alt="" loading="lazy">
+          <span class="hq-txt"><b>Mensajes</b><span>Escucha el último mensaje o vuelve a uno anterior.</span><em>Ver mensajes</em></span>
+        </a>
+        <a class="hq q-gold" href="biblia.html">
+          <img src="assets/img/biblia/biblia-01.jpg" alt="" loading="lazy">
+          <span class="hq-txt"><b>Biblia en un año</b><span>Una lectura para cada día, a tu ritmo.</span><em>Empezar a leer</em></span>
+        </a>
+        <a class="hq q-blue" href="lecciones.html">
+          <img src="assets/img/discipulado/portada-09.jpg" alt="" loading="lazy">
+          <span class="hq-txt"><b>Lecciones de Grupos</b><span>La enseñanza de cada semana para tu grupo.</span><em>Ver lecciones</em></span>
+        </a>
+        <a class="hq q-plum" href="contacto.html#oracion">
+          <img src="assets/img/fotos/f20.jpg" alt="" loading="lazy">
+          <span class="hq-txt"><b>Pide oración</b><span>Cuéntanos tu petición. Oramos por ti.</span><em>Enviar petición</em></span>
+        </a>
       </div>
     </section>
     </div><!-- /hl-stage -->
 
-    <!-- 3. ÚLTIMO MENSAJE + MISIÓN + APP -->
+    <!-- 3. BIENVENIDA DE LOS PASTORES: foto y texto; el video entra solo al llenar welcomeVideo en data.js,
+         y sus palabras al llenar welcomeNote -->
+    <section class="section hw">
+      <div class="container hw-grid">
+        <div class="hw-media reveal" data-home-welcome><img src="assets/img/pastores-feliciano.jpg" alt="Dr. Rev. Jimiro Feliciano y Lucy Feliciano, pastores principales de RDS" loading="lazy"></div>
+        <div class="hw-txt reveal reveal-d1">
+          <span class="eyebrow">Nuestros pastores</span>
+          <h2 data-fill="seniorPastors.name"></h2>
+          <div data-welcome-note><p class="lead">Durante más de tres décadas, los pastores Jimiro y Lucy Feliciano han dedicado sus vidas a servir, enseñar y pastorear con amor a la familia de Rosa de Sarón.</p>
+          <p>Su pasión es ver personas transformadas por el evangelio y equipadas para cumplir el propósito de Dios.</p></div>
+          <a class="btn btn-dark" href="nosotros.html#liderazgo">Conoce a nuestros pastores</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARA TU FAMILIA: paneles que se abren al pasar el mouse (fotos en data.js → stepCards.fam…) -->
+    <section class="section hf-sec">
+      <div class="container">
+        <div class="hf-head reveal"><span class="eyebrow">Para tu familia</span><h2>Hay un lugar para cada uno</h2></div>
+        <div class="hf-row">
+          <a class="hf cat-ninos" href="ninos.html" data-cycle="famNinos" data-dir=".">
+            <img src="assets/img/ninos/navidad-01.jpg" alt="" loading="lazy">
+            <span class="hf-txt"><b>Iglesia de Niños</b><span>Un lugar seguro y lleno de gozo donde los niños conocen a Jesús.</span></span><span class="hl-go" aria-hidden="true"></span>
+          </a>
+          <a class="hf cat-jovenes" href="jovenes.html" data-cycle="famJovenes" data-dir=".">
+            <img src="assets/img/jovenes/foto-03.jpg" alt="" loading="lazy">
+            <span class="hf-txt"><b>Jóvenes</b><span>Una generación apasionada por Dios: adoración, Palabra y amistad.</span></span><span class="hl-go" aria-hidden="true"></span>
+          </a>
+          <a class="hf cat-ya" href="jovenes-adultos.html" data-cycle="famYa" data-dir=".">
+            <img src="assets/img/jovenes-adultos/portada-01.jpg" alt="" loading="lazy">
+            <span class="hf-txt"><b>Jóvenes Adultos</b><span>Comunidad para crecer en la fe, el propósito y las relaciones.</span></span><span class="hl-go" aria-hidden="true"></span>
+          </a>
+          <a class="hf cat-matrimonios" href="matrimonios.html" data-cycle="famMat" data-dir=".">
+            <img src="assets/img/matrimonios/grupo.jpg" alt="" loading="lazy">
+            <span class="hf-txt"><b>Matrimonios</b><span>Matrimonios fuertes con principios bíblicos y comunión entre parejas.</span></span><span class="hl-go" aria-hidden="true"></span>
+          </a>
+          <a class="hf cat-damas" href="damas.html" data-cycle="famDamas" data-dir=".">
+            <img src="assets/img/damas/servicio-01.jpg" alt="" loading="lazy">
+            <span class="hf-txt"><b>Damas</b><span>Mujeres que se fortalecen en Cristo.</span></span><span class="hl-go" aria-hidden="true"></span>
+          </a>
+          <a class="hf cat-caballeros" href="caballeros.html" data-cycle="famCab" data-dir=".">
+            <img src="assets/img/caballeros/retiro-14.jpg" alt="" loading="lazy">
+            <span class="hf-txt"><b>Caballeros</b><span>Hombres que lideran con integridad.</span></span><span class="hl-go" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRÓXIMOS ENCUENTROS: se llena solo desde el calendario (data.js → events) -->
+    <section class="section hn" data-home-next>
+      <div class="container">
+        <div class="hn-head reveal"><div><span class="eyebrow">Próximos encuentros</span><h2>Aparta la fecha</h2></div><a class="btn btn-white" href="eventos.html#ano">Ver el calendario</a></div>
+        <div class="hn-grid"></div>
+      </div>
+    </section>
+
+    <!-- TEMA DEL AÑO: sale de data.js → yearThemes y cambia solo cada 1 de enero -->
+    <section class="ht" data-year-theme>
+      <div class="ht-txt reveal">
+        <span class="eyebrow">Tema <span data-yt="year">2027</span></span>
+        <h2 data-yt="title"></h2>
+        <p><span data-yt="verse"></span> <b data-yt="ref"></b></p>
+        <a class="btn btn-dark" href="ministerios.html#servicio">Sirve en un equipo</a>
+      </div>
+      <div class="ht-ph" data-cycle="yearTheme" data-dir="."><img src="assets/img/ministerios/portada-08.jpg" alt=""></div>
+    </section>
+
+    <!-- 6. ÚLTIMO MENSAJE Y ANUNCIOS -->
     <section class="section hl-latest">
       <div class="container hl-latest-grid">
         <div class="hl-latest-main">
+          <span class="eyebrow">Último mensaje</span>
           <div class="hl-latest-head"><h2 class="hl-title" data-msg-feature-title>Último mensaje</h2><p class="hl-meta" data-msg-feature-speaker></p></div>
           <!-- video del mensaje destacado (data.js → messages[0]); se reproduce sin sonido un fragmento (campo preview) -->
           <div class="hl-video reveal" data-msg-feature data-preview></div>
@@ -86,45 +152,12 @@
       </div>
     </section>
 
-    <!-- 4. PARA TU FAMILIA -->
-    <section class="section hl-family">
-      <div class="container">
-        <h2 class="hl-kicker">Para tu familia</h2>
-        <div class="hl-fam-grid">
-          <a class="hl-fam reveal" href="ninos.html">
-            <span class="hl-fam-ico" data-icon="kids"></span>
-            <span><b>Iglesia de Niños</b>Un lugar seguro y lleno de gozo donde los niños, de bebés a 5.º grado, conocen a Jesús cada domingo y miércoles.</span>
-            <span class="hl-arrow" aria-hidden="true"></span>
-          </a>
-          <a class="hl-fam reveal reveal-d1" href="jovenes.html">
-            <span class="hl-fam-ico" data-icon="youth"></span>
-            <span><b>Jóvenes</b>Una generación apasionada por Dios: adoración, Palabra y amistad.</span>
-            <span class="hl-arrow" aria-hidden="true"></span>
-          </a>
-          <a class="hl-fam reveal" href="jovenes-adultos.html">
-            <span class="hl-fam-ico" data-icon="users"></span>
-            <span><b>Jóvenes Adultos</b>Comunidad para crecer en la fe, el propósito y las relaciones.</span>
-            <span class="hl-arrow" aria-hidden="true"></span>
-          </a>
-          <a class="hl-fam reveal reveal-d1" href="matrimonios.html">
-            <span class="hl-fam-ico" data-icon="rings"></span>
-            <span><b>Matrimonios</b>Matrimonios fuertes con principios bíblicos y comunión entre parejas.</span>
-            <span class="hl-arrow" aria-hidden="true"></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CINTA DE ANUNCIOS: se mueve sola, se puede arrastrar con el mouse o el dedo, y cada tarjeta se voltea al pasar por el centro -->
+    <div class="container hp-head"><h2>Lo que está pasando en RDS</h2></div>
     <section class="hl-promos" aria-label="Anuncios">
       <div class="hl-track">
         <a class="hl-promo c-gold" href="eventos.html#tema-del-mes" data-promo="month">
           <span class="hp-front"><img src="assets/img/eventos-diciembre-2026.jpg" alt="" loading="lazy" draggable="false"><small>Tema del mes</small><b>Gozo</b><span>Diciembre 2026</span></span>
           <span class="hp-back" aria-hidden="true"><small>Tema del mes</small><b>«Alégrense siempre en el Señor; otra vez digo: ¡Alégrense!»</b><span>Filipenses 4:4</span><em>Ver el mes</em></span>
-        </a>
-        <a class="hl-promo c-navy" href="eventos.html#tema-del-mes">
-          <span class="hp-front"><img src="assets/img/promos/gozo.jpg" alt="" loading="lazy" draggable="false"><small>Tema 2026</small><b>Año de las Bondades del Señor</b><span>Salmos 65:11</span></span>
-          <span class="hp-back" aria-hidden="true"><small>Tema 2026</small><b>«Tú coronas el año con tus bienes.»</b><span>Salmos 65:11</span><em>Conoce el tema</em></span>
         </a>
         <a class="hl-promo c-red" href="eventos.html#ano">
           <span class="hp-front"><img src="assets/img/fotos/f10.jpg" alt="" loading="lazy" draggable="false"><small>2027</small><b>Calendario del año</b><span>Mira todas las fechas</span></span>
@@ -149,26 +182,21 @@
       </div>
     </section>
 
-    <!-- 6. SIGUIENTES PASOS -->
+    <!-- 7. SIGUIENTES PASOS -->
     <section class="section hl-steps">
-      <div class="container hl-steps-grid">
+      <div class="container hl-steps-grid hs-grid">
+        <div class="hl-step hl-step-solid reveal"><b>Toma tu<br>siguiente paso.</b></div>
         <a class="hl-step reveal" href="bautismo.html" data-cycle="bautismo">
           <img src="assets/img/bautismo/bautismo-02.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Bautismo</b>Celebra tu decisión de seguir a Jesús.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
-        <!-- Discipulado -->
         <a class="hl-step reveal reveal-d1" href="discipulado.html" data-cycle="disc" data-dir="pasos">
           <img src="assets/img/pasos/disc-01.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Discipulado</b>Discípulos que hacen discípulos.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
-        <div class="hl-step hl-step-solid reveal"><b>Toma tu<br>siguiente paso.</b></div>
         <a class="hl-step reveal reveal-d1" href="ministerios.html#servicio" data-cycle="sirve" data-dir="pasos">
           <img src="assets/img/pasos/sirve-01.jpg" alt="" loading="lazy">
           <span class="hl-step-txt"><b>Sirve en un equipo</b>Usa tus dones para hacer la diferencia.</span><span class="hl-go" aria-hidden="true"></span>
-        </a>
-        <a class="hl-step reveal" href="visita.html" data-cycle="visita" data-dir="pasos">
-          <img src="assets/img/pasos/visita-01.jpg" alt="" loading="lazy">
-          <span class="hl-step-txt"><b>Planifica tu visita</b>Horarios, dirección y qué esperar.</span><span class="hl-go" aria-hidden="true"></span>
         </a>
         <a class="hl-step reveal reveal-d1" href="ofrendar.html" data-cycle="ofrenda" data-dir="pasos">
           <img src="assets/img/pasos/ofrenda-01.jpg" alt="" loading="lazy">
@@ -179,7 +207,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261225b"></script>
-  <script src="assets/js/main.js?v=20261225b"></script>
+  <script src="assets/js/data.js?v=20261225c"></script>
+  <script src="assets/js/main.js?v=20261225c"></script>
 </body>
 </html>
