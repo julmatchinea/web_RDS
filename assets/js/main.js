@@ -114,7 +114,7 @@
   const LIVE_HREF = "mensajes.html#en-vivo";
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   // Enlace a la misma página en el otro idioma
-  const otherLang = EN ? "../" + page : "en/" + page;
+  const otherLang = $(".nf") ? "en/index.html" : EN ? "../" + page : "en/" + page;
   const langLink = cls => `<a class="${cls}" href="${otherLang}" hreflang="${EN ? "es" : "en"}" lang="${EN ? "es" : "en"}" aria-label="${EN ? "Ver en español" : "View in English"}">${EN ? "ES" : "EN"}</a>`;
 
   /* Barra principal: cinco secciones. "items" es lo que se despliega en el menú;

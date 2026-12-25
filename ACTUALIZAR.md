@@ -75,10 +75,12 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
       Video del encuentro «El amor puede permanecer» → `marriage.albums[0].videos`. Testimonios de parejas (con permiso) → `marriage.testimonies`.
       Cada nuevo taller o encuentro se añade como un álbum nuevo en `marriage.albums` (el más nuevo primero).
 - [x] Devocionales: cargadas las series 03 «El año se está acabando» (20–26 dic) y 04 «El pasado atrás, lo nuevo por venir» (27 dic – 2 ene 2027). Preparar la serie 05 (desde el 3 de enero) antes del 26 de diciembre.
-- [ ] Comprimir las fotos más pesadas y poner la vista previa para compartir en las demás páginas
-- [ ] Al lanzar: quitar `noindex` de las páginas
-- [ ] Dominio propio (GoDaddy): conectarlo después de lo anterior; no cancelar Wix hasta comprobarlo
-      y cuidar los registros del correo. Al cambiar, actualizar las direcciones `og:` de las páginas
+- [x] Vista previa para compartir en todas las páginas: una foto por página en `assets/img/compartir/` (1200×630)
+- [x] `noindex` quitado, `sitemap.xml` y `robots.txt` listos para Google
+- [ ] Comprimir el video `assets/video/evangelismo-caminata.mp4` (12 MB)
+- [ ] Dominio rosadesaron.com: el DNS está en Wix. Cambiar SOLO los registros A de la raíz y el CNAME de `www`.
+      No tocar MX ni TXT (correo de Google) y no cancelar Wix mientras el DNS siga allí.
+      `about-us`, `connect`, `contact` y `giving-1` llevan de la web vieja a la nueva: no borrar.
 
 ## Cada año · diciembre
 
