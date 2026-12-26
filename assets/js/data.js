@@ -664,7 +664,7 @@ window.RDS = {
       desc: "Músicos y cantores que nos guían a Su presencia.", desc_en: "Musicians and singers leading us into His presence." },
     { key: "evangelismo", name: "Evangelismo", name_en: "Evangelism", icon: "megaphone", leaders: "Néstor & Karem Hernández", page: "evangelismo.html", photo: "assets/img/ministerios/door-evangelismo.jpg",
       desc: "Llevamos a Jesús a nuestra comunidad.", desc_en: "Taking Jesus to our community." },
-    { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Iliana Martínez", page: "misiones.html", photo: "assets/img/ministerios/door-misiones.jpg",
+    { key: "misiones", name: "Misiones", name_en: "Missions", icon: "globe", leaders: "Daniel & Ileana Martínez", page: "misiones.html", photo: "assets/img/ministerios/door-misiones.jpg",
       desc: "Llevamos el evangelio a las naciones.", desc_en: "Taking the gospel to the nations." },
     { key: "hospitalidad", name: "Hospitalidad", name_en: "Hospitality", icon: "home", leaders: "Pastores Fernando & María Costas", leaders_en: "Pastors Fernando & María Costas", page: "hospitalidad.html", photo: "assets/img/ministerios/door-hospitalidad.jpg",
       desc: "Que cada persona se sienta en casa.", desc_en: "Helping everyone feel at home." },
