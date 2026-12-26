@@ -913,7 +913,7 @@ window.RDS = {
   /* Adoración (adoracion.html). form: cuando exista el formulario en Breeze, pegar aquí el enlace;
      mientras esté vacío, los botones abren Contacto → Conectarme. hero: fotos de la portada. */
   worship: {
-    form: "",
+    form: "https://rosadesaronassemblyofgod.breezechms.com/form/16bac65321",
     hero: ["equipo-03", "equipo-01", "culto-04", "culto-07"],
     albums: [
       { title: "Domingos en casa", title_en: "Sundays at home", date: "Nuestros servicios", date_en: "Our services",
@@ -928,11 +928,11 @@ window.RDS = {
 
   /* Media & Creativo (media.html). form: enlace del formulario de Breeze cuando exista.
      Mientras esté vacío, los botones llevan a "Conectarme" en contacto.html. El video es el primero de "messages". */
-  media: { form: "" },
+  media: { form: "https://rosadesaronassemblyofgod.breezechms.com/form/16bac6532185" },
 
   /* Seguridad (seguridad.html). form: enlace del formulario de Breeze cuando exista.
      Mientras esté vacío, los botones llevan a "Conectarme" en contacto.html. */
-  security: { form: "" },
+  security: { form: "https://rosadesaronassemblyofgod.breezechms.com/form/16bac653218528" },
 
   /* Servicio & ProTemplo (servicio.html). form: voluntarios en Breeze (público).
      sale: próxima venta. Mientras sea null no aparece nada. Ejemplo:
