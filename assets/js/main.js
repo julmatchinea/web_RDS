@@ -157,7 +157,8 @@
       ["discipulado.html", L("Discipulado", "Discipleship")],
       ["biblia.html", L("Biblia en un año", "Bible in a year")],
       ["bautismo.html", L("Bautismo y presentación de niños", "Baptism & child dedication")],
-      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")]
+      ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
+      ["app.html", L("Nuestra App", "Our App")]
     ], foot: [
       ["lecciones.html", L("Lecciones de Grupos", "Group Lessons")],
       ["discipulado.html", L("Discipulado", "Discipleship")],
@@ -165,6 +166,7 @@
       ["bautismo.html", L("Bautismo", "Baptism")],
       ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
+      ["app.html", L("Nuestra App", "Our App")],
       ["contacto.html#oracion", L("Pide oración", "Ask for prayer")]
     ]},
     { t: L("Eventos", "Events"), h: "eventos.html", items: [
@@ -2303,6 +2305,33 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(st.indexOf(e.target)); }), { rootMargin: "-48% 0px -48% 0px" });
     st.forEach(s => io.observe(s));
   });
+  /* ---------- Nuestra App (app.html) ----------
+     Cada teléfono ve su tienda; copiar el nombre y el código postal; lista que cambia la foto. */
+  if ($(".ap-page")) {
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) document.body.classList.add("is-android");
+    else if (/iphone|ipad|ipod/i.test(ua)) document.body.classList.add("is-ios");
+    $$("[data-copy-text]").forEach(btn => btn.addEventListener("click", async () => {
+      const say = $(".ap-copy-s", btn);
+      try { await navigator.clipboard.writeText(btn.dataset.copyText); } catch (e) {
+        const t = document.createElement("textarea"); t.value = btn.dataset.copyText; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+      }
+      btn.classList.add("is-ok"); say.textContent = L("Copiado", "Copied");
+      setTimeout(() => { btn.classList.remove("is-ok"); say.textContent = L("Copiar", "Copy"); }, 2000);
+    }));
+    $$("[data-ap-feats]").forEach(box => {
+      const items = $$(".ap-feat", box), pics = $$(".ap-stage img", box);
+      const show = i => {
+        items.forEach((x, j) => { x.classList.toggle("is-on", j === i); $(".ap-feat-b", x).setAttribute("aria-expanded", String(j === i)); });
+        pics.forEach((p, j) => p.classList.toggle("is-on", j === i));
+      };
+      items.forEach((x, i) => {
+        const b = $(".ap-feat-b", x);
+        b.addEventListener("click", () => show(i));
+        if (matchMedia("(hover: hover)").matches) b.addEventListener("mouseenter", () => show(i));
+      });
+    });
+  }
   if (D.ushers && D.ushers.form) $$("[data-uj-form]").forEach(a => { a.href = D.ushers.form; a.target = "_blank"; a.rel = "noopener"; });
   renderMissions();
   renderAlbums();

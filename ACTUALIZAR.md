@@ -74,7 +74,7 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
 - [ ] Evangelismo: testimonios reales en `evangelism.testimonies`, con permiso de la persona. Evitar fotos donde se reconozca a personas sin hogar sin su permiso.
       Video del encuentro «El amor puede permanecer» → `marriage.albums[0].videos`. Testimonios de parejas (con permiso) → `marriage.testimonies`.
       Cada nuevo taller o encuentro se añade como un álbum nuevo en `marriage.albums` (el más nuevo primero).
-- [x] Devocionales: cargadas las series 03 «El año se está acabando» (20–26 dic) y 04 «El pasado atrás, lo nuevo por venir» (27 dic – 2 ene 2027). Preparar la serie 05 (desde el 3 de enero) antes del 26 de diciembre.
+- [x] Devocionales: cargadas las series 03 «El año se está acabando» (20–26 dic) y 04 «El pasado atrás, lo nuevo por venir» (27 dic – 2 ene 2027). Cargada la serie 05 «Mi Servicio, Su Gloria» (3–9 ene 2027). Preparar la serie 06 (desde el 10 de enero) antes del 2 de enero.
 - [x] Vista previa para compartir en todas las páginas: una foto por página en `assets/img/compartir/` (1200×630)
 - [x] `noindex` quitado, `sitemap.xml` y `robots.txt` listos para Google
 - [ ] Comprimir el video `assets/video/evangelismo-caminata.mp4` (12 MB)

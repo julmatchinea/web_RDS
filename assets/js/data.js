@@ -104,6 +104,14 @@ window.RDS = {
       mottoVerse: "«Olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante.»",
       mottoRef: "Filipenses 3:13", mottoRef_en: "Philippians 3:13",
       days: 7
+    },
+    "mi-servicio-su-gloria": {
+      title: "Mi Servicio, Su Gloria", title_en: "My Service, His Glory",
+      subtitle: "Inspirar a cada creyente a descubrir que servir a Dios no es simplemente realizar una tarea dentro de la iglesia, sino vivir una vida de entrega, excelencia, humildad y fidelidad, donde Cristo sea glorificado.",
+      motto: "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.",
+      motto_en: "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.",
+      mottoRef: "Colosenses 3:23 · Tema del año 2027", mottoRef_en: "Colossians 3:23 · Theme of the year 2027",
+      days: 7
     }
   },
   devotionals: {
@@ -309,6 +317,55 @@ window.RDS = {
       passage: "Hebreos 11:8", passage_en: "Hebrews 11:8",
       intro: "Abraham salió de Ur sin conocer todos los detalles del camino. Dejó su tierra, su parentela y su seguridad porque confió en Aquel que lo había llamado. La Escritura dice que salió sin saber a dónde iba. La fe siempre nos impulsa a avanzar más allá de nuestra zona de comodidad, y cada paso de obediencia abre espacio para que Dios cumpla Sus promesas.",
       thought: "No necesitas conocer cada paso para confiar en Dios. Él ya está en el futuro al que te dirige. Lo que hoy parece incierto se convertirá en una prueba de Su fidelidad. Camina con valentía y esperanza. El Señor está guiando tus pasos hacia nuevas oportunidades, nuevas experiencias y una nueva dimensión de crecimiento espiritual que glorificará Su nombre. Así como Abraham llegó a ser padre de multitudes porque obedeció, tu obediencia de hoy será bendición para otros mañana. El pasado fue una escuela; el futuro es una promesa. Toma la mano de Dios y da el siguiente paso con fe. Lo nuevo de Dios te espera. El Dios que llamó a Abraham sigue llamando hoy, y te llama a ti por tu nombre."
+    },
+    "2027-01-03": {
+      series: "mi-servicio-su-gloria", n: 1,
+      title: "Mi Servicio, Su Gloria… Un corazón que sirve para Dios",
+      passage: "Colosenses 3:23-24; 1 Samuel 16:7", passage_en: "Colossians 3:23-24; 1 Samuel 16:7",
+      intro: "No todo servicio nace de un corazón rendido a Dios. Podemos realizar muchas actividades, cumplir responsabilidades y participar en ministerios, pero olvidar para quién lo hacemos. Cuando Samuel fue a ungir al nuevo rey de Israel, Dios le recordó que el hombre mira lo que está delante de sus ojos, pero Jehová mira el corazón. El Señor no solamente observa nuestras acciones; también conoce las motivaciones que las producen. El verdadero servicio comienza cuando dejamos de buscar reconocimiento humano y decidimos honrar a Cristo con todo nuestro corazón.",
+      thought: "Este es un tiempo para volver al altar de las motivaciones. Dios nos llama a servir sin competir, a trabajar sin buscar aplausos y a entregar lo mejor aun cuando nadie nos observe. No permitas que la falta de reconocimiento apague tu pasión. El Padre ve lo que otros no ven y conoce la fidelidad de tus manos; Él es quien recompensa.\n\nQue este año sea una temporada de corazones renovados, donde cada tarea se convierta en adoración y cada esfuerzo en una expresión de amor a Cristo.\n\nCuando tu corazón sirve para Dios, tu servicio comienza a reflejar Su gloria."
+    },
+    "2027-01-04": {
+      series: "mi-servicio-su-gloria", n: 2,
+      title: "Mi Servicio, Su Gloria… Fiel en lo pequeño, preparado para lo grande",
+      passage: "Lucas 16:10; Mateo 25:21", passage_en: "Luke 16:10; Matthew 25:21",
+      intro: "Vivimos en una sociedad que celebra lo grande, lo visible y lo extraordinario. Sin embargo, en el Reino de Dios, la fidelidad no se mide por el tamaño de una responsabilidad, sino por la integridad con que la cumplimos. Jesús enseñó que el que es fiel en lo muy poco, también en lo más es fiel. David cuidaba ovejas antes de gobernar una nación; su preparación comenzó lejos de los escenarios y del reconocimiento.",
+      thought: "No menosprecies lo que Dios ha puesto hoy en tus manos. Quizás tu servicio parezca sencillo, repetitivo o poco visible, pero cada acto de obediencia tiene valor delante del Señor. Este año, permite que Dios fortalezca tu carácter en las responsabilidades cotidianas. Lo pequeño también puede convertirse en un escenario para manifestar Su grandeza.\n\nNo te apresures buscando posiciones; procura crecer en fidelidad. El Señor sabe cuándo confiar nuevas responsabilidades a quienes han aprendido a honrarlo en las actuales. Un día escucharás: «Bien, buen siervo y fiel; sobre poco has sido fiel, sobre mucho te pondré».\n\nLo que haces con fidelidad en lo secreto puede convertirse en un testimonio público de la gloria de Dios."
+    },
+    "2027-01-05": {
+      series: "mi-servicio-su-gloria", n: 3,
+      title: "Mi Servicio, Su Gloria… Llamados a servir, no a ser servidos",
+      passage: "Marcos 10:43-45; Juan 13:14-15", passage_en: "Mark 10:43-45; John 13:14-15",
+      intro: "Jesús, siendo el Señor y Maestro, se ciñó una toalla y se inclinó para lavar los pies de Sus discípulos. Aquella escena transformó para siempre el significado de la grandeza. Luego les dijo que les había dado ejemplo, para que hicieran lo mismo. En el Reino de Dios, servir no es una posición inferior, sino una manifestación del carácter de Cristo. La verdadera autoridad espiritual no se impone mediante títulos; se expresa a través del amor y la humildad.",
+      thought: "Dios está llamando a Su iglesia a recuperar la belleza del servicio desinteresado. No fuimos llamados a construir nuestra propia grandeza, sino a manifestar la grandeza de Aquel que nos salvó. El que quiera hacerse grande entre nosotros será nuestro servidor.\n\nQue este año desaparezcan las barreras del orgullo, la competencia y la indiferencia. Que nuestras manos estén dispuestas a levantar al caído, abrazar al herido y acompañar al necesitado. Una iglesia que sirve con humildad se convierte en un testimonio vivo del Evangelio, y una comunidad que ama así atrae a otros a Cristo.\n\nCuando nos inclinamos para servir a otros, levantamos el nombre de Cristo."
+    },
+    "2027-01-06": {
+      series: "mi-servicio-su-gloria", n: 4,
+      title: "Mi Servicio, Su Gloria… La excelencia también es adoración",
+      passage: "Colosenses 3:23; Daniel 6:3; Proverbios 22:29", passage_en: "Colossians 3:23; Daniel 6:3; Proverbs 22:29",
+      intro: "Servir a Dios con excelencia no significa alcanzar la perfección humana, sino ofrecer lo mejor de nosotros con responsabilidad, preparación y amor. Daniel, exiliado en Babilonia, se distinguió por un espíritu superior en medio de sus responsabilidades, al punto que el rey pensó ponerlo sobre todo el reino. Su compromiso reflejaba una vida íntegra delante de Dios y de los hombres. La excelencia espiritual comienza cuando comprendemos que aun nuestras tareas más sencillas pueden honrar al Señor.",
+      thought: "Este año, Dios nos invita a abandonar la mediocridad, la improvisación innecesaria y la indiferencia. Cada ministerio, cada responsabilidad y cada oportunidad de servir merece nuestra mejor disposición.\n\nPrepárate, aprende, mejora y desarrolla los dones que el Señor te ha confiado. No para impresionar a los hombres, sino para honrar a quien te llamó. Llega a tiempo, cumple lo que prometes y cuida los detalles. Que la iglesia sea reconocida no solamente por lo que hace, sino por el amor, la integridad y la excelencia con que lo realiza.\n\nLa excelencia no busca nuestra gloria; prepara nuestro servicio para reflejar la gloria de Dios."
+    },
+    "2027-01-07": {
+      series: "mi-servicio-su-gloria", n: 5,
+      title: "Mi Servicio, Su Gloria… Diferentes dones, un mismo propósito",
+      passage: "1 Pedro 4:10-11; 1 Corintios 12:4-7", passage_en: "1 Peter 4:10-11; 1 Corinthians 12:4-7",
+      intro: "Dios no nos creó a todos iguales en capacidades, talentos y funciones, pero sí nos llamó a participar de una misma misión. Pablo enseña que hay diversidad de dones, pero el Espíritu es el mismo. Algunos enseñan, otros cantan, administran, interceden, evangelizan o sirven silenciosamente. Cada don encuentra su verdadero propósito cuando se utiliza para edificar el cuerpo de Cristo. Nadie tiene todos los dones, pero todos tenemos algo que aportar.",
+      thought: "Este es un tiempo para despertar los dones que han permanecido inactivos. No compares tu llamado con el de otros ni permitas que la inseguridad te impida servir. Pedro nos exhorta a ministrar cada uno según el don que ha recibido, como buenos administradores de la multiforme gracia de Dios.\n\nLo que Dios depositó en ti tiene valor para Su obra. Pon tus capacidades a disposición del Señor y permite que Él las forme y las utilice. Que durante este año surjan nuevos servidores, se fortalezcan los ministerios y cada miembro descubra su lugar en la misión de la iglesia.\n\nCuando cada uno entrega su don al servicio de Dios, la iglesia crece y Cristo recibe la gloria."
+    },
+    "2027-01-08": {
+      series: "mi-servicio-su-gloria", n: 6,
+      title: "Mi Servicio, Su Gloria… Sirviendo aun cuando nadie nos ve",
+      passage: "Hebreos 6:10; Mateo 6:3-4", passage_en: "Hebrews 6:10; Matthew 6:3-4",
+      intro: "Existen servicios que nunca aparecen en una plataforma, no reciben aplausos y pocas veces son mencionados. Son las oraciones silenciosas, las visitas discretas, las manos que limpian, preparan, organizan y ayudan sin esperar reconocimiento. Sin embargo, ninguno de esos actos pasa inadvertido delante de Dios. Jesús enseñó que el Padre que ve en lo secreto recompensará en público. Él conoce el esfuerzo y el amor de quienes sirven por causa de Su nombre.",
+      thought: "Si alguna vez has sentido que tu esfuerzo no es valorado, recuerda que Dios no es injusto para olvidar tu obra y el trabajo de amor que has mostrado hacia Su nombre. Cada silla acomodada, cada comida preparada y cada oración ofrecida quedan registradas en el cielo.\n\nNo permitas que el cansancio o la indiferencia de otros apaguen tu compromiso. Busca descanso en Su presencia y renueva las fuerzas para continuar. Que este año aprendamos a honrar a quienes sirven silenciosamente y a reconocer que cada miembro tiene un lugar importante en la obra.\n\nEl servicio que permanece oculto a los ojos humanos nunca está oculto ante los ojos de Dios."
+    },
+    "2027-01-09": {
+      series: "mi-servicio-su-gloria", n: 7,
+      title: "Mi Servicio, Su Gloria… Que Él crezca y yo disminuya",
+      passage: "Juan 3:30; Mateo 5:16; 1 Corintios 10:31", passage_en: "John 3:30; Matthew 5:16; 1 Corinthians 10:31",
+      intro: "Juan el Bautista tenía multitudes que lo seguían, pero cuando Jesús comenzó Su ministerio, comprendió una de las verdades más profundas del servicio cristiano: «Es necesario que él crezca, pero que yo mengüe». Nuestra misión no consiste en atraer las miradas hacia nosotros, sino en dirigirlas hacia Cristo. Todo ministerio, talento, logro y oportunidad pierde su verdadero sentido cuando deja de glorificar al Señor.",
+      thought: "Que este año marque una transformación profunda en nuestra manera de servir. Que nuestras palabras anuncien a Cristo, nuestras acciones revelen Su amor y nuestros frutos den testimonio de Su poder. No busquemos construir nombres personales, sino levantar el nombre que es sobre todo nombre.\n\nQue cada familia, ministerio y servidor de Rosa de Sarón sea un instrumento dispuesto en las manos de Dios. Y cuando lleguen las victorias, los testimonios y los frutos de nuestro trabajo, recordemos siempre quién merece la honra. Ya sea que comamos, bebamos o hagamos otra cosa, hagámoslo todo para la gloria de Dios.\n\nQue nuestras manos realicen el servicio, pero que toda la gloria sea solamente para Él."
     }
   },
 
