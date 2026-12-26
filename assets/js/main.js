@@ -23,6 +23,27 @@
   const tagName = t => (EN && TAGS_EN[t]) || t;
   const speaker = s => (EN && s === "Iglesia RDS" ? "RDS Church" : s);
 
+  /* ---------- Modo App ----------
+     Cuando la Church App abre una página con ?app=1 (ej. visita.html?app=1) se esconden el menú, el pie,
+     WhatsApp y los botones de descarga: la App ya tiene su propio menú. Dura mientras la ventana esté abierta
+     y sigue al pasar de una página a otra. ?app=0 lo apaga. */
+  const APP = (() => {
+    const q = new URLSearchParams(location.search).get("app");
+    try {
+      if (q === "1") sessionStorage.setItem("rds-app", "1");
+      if (q === "0") sessionStorage.removeItem("rds-app");
+      return q === "1" || (q !== "0" && sessionStorage.getItem("rds-app") === "1");
+    } catch (e) { return q === "1"; }
+  })();
+  if (APP) {
+    document.documentElement.classList.add("in-app");
+    // Dentro de una app no hay pestañas nuevas: los enlaces externos se abren en la misma ventana
+    document.addEventListener("click", e => {
+      const l = e.target.closest && e.target.closest('a[target="_blank"]');
+      if (l) l.removeAttribute("target");
+    }, true);
+  }
+
   /* ---------- Íconos ---------- */
   const I = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
@@ -299,6 +320,14 @@
   /* ---------- Menú móvil y header al hacer scroll ---------- */
   function initHeader() {
     const header = $(".site-header");
+    // Modo App: en lugar del logo, "Volver" si se llegó desde otra página de la web
+    if (APP && header && document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+      const back = document.createElement("button");
+      back.type = "button"; back.className = "app-back";
+      back.innerHTML = `${I.arrowL}${L("Volver", "Back")}`;
+      back.addEventListener("click", () => history.back());
+      $(".bar", header).prepend(back);
+    }
     const toggle = $(".menu-toggle");
     const menu = $("#mobile-menu");
     const onScroll = () => header && header.classList.toggle("solid", window.scrollY > 40);

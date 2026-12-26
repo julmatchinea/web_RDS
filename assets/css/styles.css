@@ -4261,3 +4261,12 @@ body.menu-open .site-header:not(.solid)::before, body.hdr-over.menu-open .site-h
 @media (max-width: 700px) { .ap-qr { display: none; } .ap-store { flex: 1 1 100%; } .ap-steps .ap-store { flex: 1 1 140px; } }
 @media (prefers-reduced-motion: reduce) { .ap-store, .ap-feat-b, .ap-feat-t, .ap-stage img, .ap-stage img.is-on { transition: none; } }
 .hl-how { display: inline-block; margin-top: .9rem; font-weight: 700; color: var(--navy-900); text-underline-offset: .25em; }
+
+/* ---------- Modo App (?app=1): la Church App ya trae su menú ---------- */
+html.in-app { --header-h: 52px; }
+.in-app .site-header { height: 52px; }
+.in-app .site-header :is(.bar-left, .main-nav, .menu-toggle), .in-app .mobile-menu, .in-app .site-footer, .in-app .wa-float,
+.in-app .hl-app, .in-app .store-badges, .in-app .hl-how { display: none !important; }
+.in-app .header-actions { margin-left: auto; }
+.app-back { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .9rem .4rem .6rem; border: 0; border-radius: 999px; background: #fff; color: var(--navy-900); font-weight: 700; font-size: .95rem; box-shadow: 0 4px 14px -6px rgba(6, 53, 75, .5); }
+.app-back svg { width: 18px; height: 18px; }

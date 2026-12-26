@@ -114,3 +114,9 @@ envían los servidores con el formulario. Antes del día 25, revisar lo nuevo de
 - Video de bienvenida de los pastores: pon el código de YouTube en `welcomeVideo`. Aparece en Inicio y en Nosotros.
 - Palabras de los pastores: `welcomeNote` y `welcomeNote_en`. Vacío = se ve el texto de Nosotros.
 - Próximos encuentros: salen solos del calendario (`events`).
+
+## Modo App
+
+La Church App abre las páginas de la web con `?app=1` al final (ejemplo: `visita.html?app=1`): se esconden el menú, el pie,
+WhatsApp y los botones de descarga, y aparece «Volver». Con una sección va antes del `#`: `eventos.html?app=1#ano`.
+No cambiar los nombres de las páginas: la App apunta a ellas.
