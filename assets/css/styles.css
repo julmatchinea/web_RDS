@@ -4262,6 +4262,44 @@ body.menu-open .site-header:not(.solid)::before, body.hdr-over.menu-open .site-h
 @media (prefers-reduced-motion: reduce) { .ap-store, .ap-feat-b, .ap-feat-t, .ap-stage img, .ap-stage img.is-on { transition: none; } }
 .hl-how { display: inline-block; margin-top: .9rem; font-weight: 700; color: var(--navy-900); text-underline-offset: .25em; }
 
+/* ---------- Grupos de Extensión (grupos.html) ---------- */
+#f-conectar { scroll-margin-top: 190px; }
+.gx-page { --gx: #08784b; }
+.gx-hero { background: var(--gx); }
+.gx-hero h1 { max-width: 11ch; }
+.gx-meet { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; margin: 0 0 2rem; }
+.gx-meet b { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -.03em; color: var(--gold-300); }
+.gx-hero .btn-gold:hover, .gx-end .btn-gold:hover { background: #fff; color: var(--gx); }
+.gx-zones h2, .gx-night h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); letter-spacing: -.045em; margin: 0 0 .7rem; }
+.gx-list { list-style: none; margin: 2.2rem 0 0; padding: 0; border-top: 2px solid var(--navy-900); }
+.gx-list li { border-bottom: 2px solid var(--navy-900); }
+.gx-list a { display: grid; grid-template-columns: 1.5fr 1fr 11rem; align-items: center; gap: 1.5rem; padding: clamp(1.4rem, 3vw, 2.2rem) 0; color: var(--navy-900); text-decoration: none; transition: background .3s, color .3s, padding .35s var(--ease); }
+.gx-list b { font-family: var(--font-display); font-size: clamp(1.9rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -.045em; }
+.gx-when { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 600; }
+.gx-go { display: inline-flex; align-items: center; justify-self: end; gap: .5rem; font-weight: 700; color: var(--gx); transition: color .3s; }
+.gx-go svg { transition: transform .35s var(--ease); }
+.gx-list a:hover, .gx-list a:focus-visible { background: var(--gx); color: #fff; padding-left: 1.5rem; padding-right: 1.5rem; }
+.gx-list a:hover .gx-go, .gx-list a:focus-visible .gx-go { color: var(--gold-300); }
+.gx-list a:hover .gx-go svg { transform: translateX(6px); }
+.gx-note { margin: 1.6rem 0 0; font-size: 1.08rem; color: var(--ink-2); max-width: 62ch; }
+.gx-note a { font-weight: 700; color: var(--gx); text-underline-offset: .25em; }
+.gx-verse { background: var(--gold); color: var(--navy-950); padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.gx-verse p { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 4.2vw, 3.3rem); line-height: 1.12; letter-spacing: -.04em; margin: 0 0 1.3rem; max-width: 24ch; }
+.gx-verse cite { font-style: normal; font-weight: 700; }
+.gx-night .container { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.gx-night dl { margin: 1.8rem 0 0; }
+.gx-night dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.035em; color: var(--gx); }
+.gx-night dd { margin: .2rem 0 1.5rem; font-size: 1.1rem; color: var(--ink-2); max-width: 44ch; }
+.gx-ph { position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 4 / 3; background: var(--navy-900); }
+.gx-ph img { width: 100%; height: 100%; object-fit: cover; }
+.gx-ph img.cy { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.gx-ph img.cy.on { opacity: 1; }
+.gx-end { background: var(--gx); }
+.gx-end p { font-size: 1.15rem; max-width: 46ch; margin: 0 0 1.8rem; }
+@media (max-width: 900px) { .gx-night .container { grid-template-columns: 1fr; } .gx-ph { order: -1; } }
+@media (max-width: 700px) { .gx-list a { grid-template-columns: 1fr; gap: .45rem; } .gx-go { justify-self: start; } .gx-hero h1 { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .gx-list a, .gx-go svg, .gx-ph img.cy { transition: none; } }
+
 /* ---------- Modo App (?app=1): la Church App ya trae su menú ---------- */
 html.in-app { --header-h: 52px; }
 .in-app .site-header { height: 52px; }

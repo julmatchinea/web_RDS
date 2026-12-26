@@ -948,6 +948,18 @@ window.RDS = {
     testimonies: []
   },
 
+  /* GRUPOS DE EXTENSIÓN (grupos.html). Se reúnen en casas de familias y el lugar cambia cada semana:
+     aquí va SOLO el nombre de la zona, nunca direcciones ni nombres de las familias.
+     - meet: día y hora general. Una zona con otro horario lleva su propio "meet".
+     - soon: true → la zona se anuncia como "Próximamente". Para añadir una zona, copia una línea. */
+  groups: {
+    meet: "Martes · 7:30 pm", meet_en: "Tuesdays · 7:30 PM",
+    zones: [
+      { name: "Babcock Ranch", meet: "Martes · 7:00 pm", meet_en: "Tuesdays · 7:00 PM" },
+      { name: "Portico", soon: true }
+    ]
+  },
+
   /* Hospitalidad (hospitalidad.html). form: registro de visitas en Breeze (público). */
   hospitality: {
     form: "https://rosadesaronassemblyofgod.breezechms.com/form/ce077a",

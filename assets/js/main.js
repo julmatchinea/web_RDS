@@ -175,6 +175,7 @@
     ]},
     { t: L("Crece y sirve", "Grow & serve"), h: "lecciones.html", items: [
       ["lecciones.html", L("Lecciones de Grupos", "Group Lessons")],
+      ["grupos.html", L("Grupos de Extensión", "Extension Groups")],
       ["discipulado.html", L("Discipulado", "Discipleship")],
       ["biblia.html", L("Biblia en un año", "Bible in a year")],
       ["bautismo.html", L("Bautismo y presentación de niños", "Baptism & child dedication")],
@@ -182,6 +183,7 @@
       ["app.html", L("Nuestra App", "Our App")]
     ], foot: [
       ["lecciones.html", L("Lecciones de Grupos", "Group Lessons")],
+      ["grupos.html", L("Grupos de Extensión", "Extension Groups")],
       ["discipulado.html", L("Discipulado", "Discipleship")],
       ["biblia.html", L("Biblia en un año", "Bible in a year")],
       ["bautismo.html", L("Bautismo", "Baptism")],
@@ -458,6 +460,23 @@
         v.innerHTML = `<iframe src="${v.dataset.src}" title="${L("Video de Iglesia Rosa de Sarón", "Rosa de Sarón Church video")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       });
     });
+  }
+
+  /* ---------- Grupos de Extensión (grupos.html): lista de zonas ---------- */
+  function initGroups() {
+    const host = $("[data-gx-zones]"), G = D.groups;
+    if (G) $$("[data-gx-meet]").forEach(e => { e.textContent = tx(G, "meet"); });
+    if (host && G) host.innerHTML = (G.zones || []).map(z => `<li><a href="contacto.html?grupo=${encodeURIComponent(z.name)}#f-conectar">
+        <b>${z.name}</b>
+        <span class="gx-when">${z.soon ? L("Próximamente", "Coming soon") : tx(z, "meet") || tx(G, "meet")}</span>
+        <span class="gx-go">${z.soon ? L("Avísame", "Let me know") : L("Quiero participar", "I want to join")}${I.arrowR}</span></a></li>`).join("");
+    // Contacto: si vienes de una zona, "Me interesa" ya queda escogido (contacto.html?grupo=Babcock%20Ranch)
+    const sel = $("#x-int"), q = new URLSearchParams(location.search).get("grupo");
+    if (sel && q !== null) {
+      const zone = ((G && G.zones) || []).find(z => z.name === q);
+      const o = $$("option", sel).find(x => x.hasAttribute("data-gx"));
+      if (o) { if (zone) o.textContent += " · " + zone.name; sel.value = o.value; }
+    }
   }
 
   /* ---------- Vista previa en movimiento (Inicio) ----------
@@ -2375,6 +2394,7 @@
   initHeader();
   initLive();
   initRails();
+  initGroups();
   initTabs();
   initLightbox();
   initForms();
