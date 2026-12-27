@@ -154,8 +154,7 @@
       ["visita.html#mapa", L("Localización", "Location")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["hospitalidad.html", L("Hospitalidad", "Hospitality")],
-      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")],
-      ["iglesia-hispana-fort-myers.html", L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")]
+      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")]
     ]},
     { t: L("Nosotros", "About"), h: "nosotros.html", items: [
       ["nosotros.html", L("Quiénes somos", "Who we are")],
@@ -208,6 +207,10 @@
   // Pie de página: los mismos cinco grupos del menú
   const GROUPS = MENU.filter(m => m.items).map(m => [m.t, m.foot || m.items]);
   const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
+  // Páginas para buscadores (Google): salen a la vista en la línea "Conoce más" del pie. Añade aquí las nuevas.
+  const MORE = [
+    ["iglesia-hispana-fort-myers.html", L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")]
+  ];
   const here = h => h.split("#")[0] === page;
 
   function renderHeader() {
@@ -304,6 +307,7 @@
               <a href="${D.church.phoneHref}">${D.church.phone}</a>
             </address>
             <a class="btn btn-light" href="contacto.html">${L("Contáctanos", "Contact us")}</a>
+            <div class="f-more"><b>${L("Conoce más", "Learn more")}</b><ul>${MORE.map(groupLink).join("")}</ul></div>
             <span class="copy">© ${new Date().getFullYear()} ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")} · ${tx(D.church, "affiliation")}</span>
           </div>
         </div>

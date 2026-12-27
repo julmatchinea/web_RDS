@@ -4379,3 +4379,9 @@ html.in-app { --header-h: 52px; }
 .f-addr a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .footer-bottom:has(.f-addr) { gap: 1.4rem 3rem; }
 @media (max-width: 700px) { .footer-bottom:has(.f-addr) { flex-direction: column; align-items: flex-start; padding-bottom: 5.5rem; } }
+.f-more { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.4rem; font-size: 1rem; color: var(--navy-900); }
+.f-more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
+.f-more a, .f-more a:visited { color: var(--royal-600); text-decoration: underline; text-underline-offset: .25em; }
+.f-more a:hover { color: var(--navy-900); }
+.footer-bottom:has(.f-addr) .copy { flex-basis: 100%; margin-left: 0; }
+@media (max-width: 700px) { .f-more, .footer-bottom:has(.f-addr) .copy { flex-basis: auto; } .f-more, .f-more ul { flex-direction: column; } }
