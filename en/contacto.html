@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact and prayer · Rosa de Sarón Church</title>
-  <meta name="description" content="Write to us, send a prayer request or connect with a ministry at Rosa de Sarón Church.">
+  <title>Contact · Rosa de Sarón Church</title>
+  <meta name="description" content="Write to us or connect with a ministry at Rosa de Sarón Church.">
   <link rel="canonical" href="https://rosadesaron.com/en/contacto.html">
   <link rel="alternate" hreflang="es" href="https://rosadesaron.com/contacto.html">
   <link rel="alternate" hreflang="en" href="https://rosadesaron.com/en/contacto.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rosa de Sarón Church">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Contact and prayer · Rosa de Sarón Church">
-  <meta property="og:description" content="Write to us, send a prayer request or connect with a ministry at Rosa de Sarón Church.">
+  <meta property="og:title" content="Contact · Rosa de Sarón Church">
+  <meta property="og:description" content="Write to us or connect with a ministry at Rosa de Sarón Church.">
   <meta property="og:url" content="https://rosadesaron.com/en/contacto.html">
   <meta property="og:image" content="https://rosadesaron.com/assets/img/compartir/contacto.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226g">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226h">
+  <script>/* La petición de oración tiene su propia página */ if (/^#(f-)?oracion$/.test(location.hash)) location.replace('oracion.html' + location.search);</script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -32,11 +33,11 @@
       <div class="container">
         <span class="eyebrow light">Contact</span>
         <h1>We're here for you</h1>
-        <p class="lead">Write to us, ask for prayer or tell us how you'd like to connect. We'd love to hear from you.</p>
+        <p class="lead">Write to us or tell us how you'd like to connect. We'd love to hear from you.</p>
       </div>
     </section>
 
-    <section class="section on-sand" id="oracion">
+    <section class="section on-sand" id="escribenos">
       <div class="container split" style="align-items:start">
         <div class="reveal">
           <span class="eyebrow">Let's talk</span>
@@ -52,10 +53,10 @@
         <div class="form-card reveal reveal-d1">
           <div class="seg" role="tablist" aria-label="Message type">
             <button role="tab" aria-selected="true" aria-controls="f-contacto" id="tab-c">Message</button>
-            <button role="tab" aria-selected="false" aria-controls="f-oracion" id="tab-o" tabindex="-1">Prayer request</button>
             <button role="tab" aria-selected="false" aria-controls="f-conectar" id="tab-x" tabindex="-1">Connect</button>
           </div>
 
+          <p class="form-note">Need prayer? <a href="oracion.html">Send your request here</a>.</p>
           <form id="f-contacto" role="tabpanel" aria-labelledby="tab-c" data-mailto="Message from the RDS website">
             <div class="form-grid">
               <div><label for="c-nombre">Name</label><input id="c-nombre" name="Name" required autocomplete="name"></div>
@@ -66,16 +67,6 @@
             <div class="form-success" role="status">Thank you for writing! We'll get back to you soon.</div>
           </form>
 
-          <form id="f-oracion" role="tabpanel" aria-labelledby="tab-o" data-mailto="Prayer request" hidden>
-            <div class="form-grid">
-              <div><label for="o-nombre">Name</label><input id="o-nombre" name="Name" autocomplete="name"></div>
-              <div><label for="o-email">Email (optional)</label><input id="o-email" name="Email" type="email" autocomplete="email"></div>
-              <div class="full"><label for="o-pet">What can we pray for?</label><textarea id="o-pet" name="Request" required></textarea></div>
-              <div class="full"><label class="check"><input type="checkbox" name="Confidential" value="Yes"> Keep my request confidential (pastoral team only)</label></div>
-            </div>
-            <button class="btn btn-gold" type="submit" style="margin-top:1rem">Send request</button>
-            <div class="form-success" role="status">We received your request. We'll be praying for you.</div>
-          </form>
 
           <form id="f-conectar" role="tabpanel" aria-labelledby="tab-x" data-mailto="I want to connect at RDS" hidden>
             <div class="form-grid">
@@ -103,7 +94,7 @@
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="../assets/js/data.js?v=20261226g"></script>
-  <script src="../assets/js/main.js?v=20261226g"></script>
+  <script src="../assets/js/data.js?v=20261226h"></script>
+  <script src="../assets/js/main.js?v=20261226h"></script>
 </body>
 </html>

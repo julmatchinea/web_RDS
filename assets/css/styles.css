@@ -4300,6 +4300,38 @@ body.menu-open .site-header:not(.solid)::before, body.hdr-over.menu-open .site-h
 @media (max-width: 700px) { .gx-list a { grid-template-columns: 1fr; gap: .45rem; } .gx-go { justify-self: start; } .gx-hero h1 { max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .gx-list a, .gx-go svg, .gx-ph img.cy { transition: none; } }
 
+/* ---------- Oración (oracion.html) ---------- */
+.or-top { display: grid; grid-template-columns: 1.1fr .9fr; background: #3b1659; }
+.or-photo { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: 720px; background: var(--navy-950); color: #fff; }
+.or-photo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 48% 50%; }
+.or-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(38, 14, 62, .94) 6%, rgba(38, 14, 62, .55) 42%, rgba(38, 14, 62, 0) 75%); }
+.or-txt { padding: clamp(1.5rem, 4vw, 4rem); max-width: 640px; }
+.or-txt h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; margin: 0 0 1rem; color: #fff; }
+.or-txt p { font-size: 1.15rem; margin: 0; max-width: 40ch; }
+.or-form { padding: clamp(1rem, 3vw, 2.5rem) clamp(.4rem, 3vw, 3rem); background: #fff; }
+.or-form iframe { display: block; width: 100%; max-width: 560px; height: 750px; margin: 0 auto; border: 0; }
+.or-alt { margin: .6rem 0 0; text-align: center; font-size: .95rem; color: var(--ink-2); }
+.or-key { max-width: 46ch; margin: 0 auto 1rem; }
+.or-alt a { font-weight: 700; color: #5b2a86; }
+.or-call { background: #5b2a86; color: #fff; padding: clamp(2.6rem, 6vw, 4.5rem) 0; }
+.or-call .container { display: flex; align-items: center; justify-content: space-between; gap: 2rem clamp(2rem, 6vw, 5rem); }
+.or-call h2 { color: #fff; margin: 0 0 .6rem; }
+.or-call p { margin: 0; max-width: 58ch; font-size: 1.08rem; }
+.or-call .btn { flex: none; background: var(--gold); color: var(--navy-950); min-height: 54px; }
+.or-call .btn:hover { background: #fff; }
+.or-verse { background: var(--gold); color: var(--navy-950); padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.or-verse p { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 4.2vw, 3.3rem); line-height: 1.12; letter-spacing: -.04em; margin: 0 0 1.3rem; max-width: 24ch; }
+.or-verse cite { font-style: normal; font-weight: 700; }
+@media (min-width: 901px) { .or-txt { padding-bottom: 210px; } .or-photo::after { background: linear-gradient(0deg, rgba(38, 14, 62, .95) 18%, rgba(38, 14, 62, .6) 52%, rgba(38, 14, 62, 0) 82%); } }
+@media (max-width: 900px) {
+  .or-top { grid-template-columns: 1fr; }
+  .or-photo { min-height: 0; margin-top: calc(-1 * var(--header-h)); padding-top: calc(var(--header-h) + clamp(120px, 34vw, 300px)); }
+  .or-photo img { object-position: 50% 0; height: 82%; }
+  .or-photo::after { background: linear-gradient(0deg, #260e3e 30%, rgba(38, 14, 62, .5) 62%, rgba(38, 14, 62, 0) 90%); }
+  .or-photo { background: #260e3e; }
+  .or-call .container { flex-direction: column; align-items: flex-start; }
+}
+
 /* ---------- Modo App (?app=1): la Church App ya trae su menú ---------- */
 html.in-app { --header-h: 52px; }
 .in-app .site-header { height: 52px; }

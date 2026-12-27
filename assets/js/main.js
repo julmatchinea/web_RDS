@@ -190,7 +190,7 @@
       ["bautismo.html#presentacion", L("Presentación de niños", "Child dedication")],
       ["ministerios.html#servicio", L("Sirve en un equipo", "Serve on a team")],
       ["app.html", L("Nuestra App", "Our App")],
-      ["contacto.html#oracion", L("Pide oración", "Ask for prayer")]
+      ["oracion.html", L("Pide oración", "Ask for prayer")]
     ]},
     { t: L("Eventos", "Events"), h: "eventos.html", items: [
       ["eventos.html#proximos", L("Próximos eventos", "Upcoming events")],
@@ -201,7 +201,7 @@
       [LIVE_HREF, L("Ver en vivo", "Watch live")],
       ["mensajes.html", L("Mensajes anteriores", "Past messages")]
     ]},
-    { t: L("Pide oración", "Ask for prayer"), h: "contacto.html#oracion", btn: "nav-pray" },
+    { t: L("Pide oración", "Ask for prayer"), h: "oracion.html", btn: "nav-pray" },
     { t: L("Donar", "Give"), h: "ofrendar.html", btn: "btn btn-gold nav-give" }
   ];
   // Pie de página: los mismos cinco grupos del menú
@@ -248,7 +248,7 @@
             : `<a class="acc-link" href="${m.h}">${m.t}</a>`).join("")}</nav>
           <div class="menu-foot">
             <a class="btn btn-gold" href="ofrendar.html">${L("Donar", "Give")}</a>
-            <a class="btn btn-outline" href="contacto.html#oracion">${L("Pide oración", "Ask for prayer")}</a>
+            <a class="btn btn-outline" href="oracion.html">${L("Pide oración", "Ask for prayer")}</a>
             <div class="socials">${socials()}</div>
           </div>
         </div>
