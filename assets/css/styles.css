@@ -4385,3 +4385,9 @@ html.in-app { --header-h: 52px; }
 .f-more a:hover { color: var(--navy-900); }
 .footer-bottom:has(.f-addr) .copy { flex-basis: 100%; margin-left: 0; }
 @media (max-width: 700px) { .f-more, .footer-bottom:has(.f-addr) .copy { flex-basis: auto; } .f-more, .f-more ul { flex-direction: column; } }
+
+/* Oración: las fotos se funden despacio, una sobre otra */
+.or-photo img { object-position: 50% 0; }
+.or-photo img.cy { opacity: 0; z-index: -3; transform: scale(1); transition: opacity 0s 1.5s, transform 0s 1.5s; }
+.or-photo img.cy.on { opacity: 1; z-index: -2; transform: scale(1.05); transition: opacity 1.4s ease, transform 6s ease-out; }
+.or-photo::after { inset: -1px; }
