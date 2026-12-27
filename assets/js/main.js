@@ -300,6 +300,7 @@
             <a class="btn btn-light" href="contacto.html">${L("Contáctanos", "Contact us")}</a>
             <a href="${D.church.phoneHref}">${D.church.phone}</a>
             <a href="${maps}" target="_blank" rel="noopener">${D.church.address}, ${D.church.city}</a>
+            <a href="iglesia-hispana-fort-myers.html">${L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")}</a>
             <span class="copy">© ${new Date().getFullYear()} ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")} · ${tx(D.church, "affiliation")}</span>
           </div>
         </div>
