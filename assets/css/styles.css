@@ -4391,3 +4391,25 @@ html.in-app { --header-h: 52px; }
 .or-photo img.cy { opacity: 0; z-index: -3; transform: scale(1); transition: opacity 0s 1.5s, transform 0s 1.5s; }
 .or-photo img.cy.on { opacity: 1; z-index: -2; transform: scale(1.05); transition: opacity 1.4s ease, transform 6s ease-out; }
 .or-photo::after { inset: -1px; }
+
+/* ---------- Iglesia para toda la familia (página para buscadores) ---------- */
+.fm-page { --ap: #a51d2b; --gx: #a51d2b; }
+.fm-hero h1 { font-size: clamp(2.5rem, 4.7vw, 4.4rem); max-width: 13ch; }
+.fm-hero .ap-hero-ph img { object-position: 42% 40%; }
+.fm-hero .btn-gold { background: var(--gold); color: var(--navy-950); }
+.fm-hero .btn-gold:hover { background: #fff; color: #a51d2b; }
+.fm-when ul { grid-template-columns: 1fr 1fr; }
+.fm-when span { max-width: 44ch; }
+.fm-kids { display: grid; grid-template-columns: 1fr 1fr; background: #16804a; color: #fff; }
+.fm-kids-ph { position: relative; min-height: 420px; }
+.fm-kids-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fm-kids-t { padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem); max-width: 720px; }
+.fm-kids h2 { color: #fff; font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.02; letter-spacing: -.045em; margin: 0 0 1rem; }
+.fm-kids-t > p { font-size: 1.15rem; margin: 0 0 2rem; }
+.fm-kids dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; margin: 0 0 2.2rem; }
+.fm-kids dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -.02em; margin-bottom: .25rem; }
+.fm-kids dd { margin: 0; line-height: 1.5; }
+.fm-kids .btn-gold { background: var(--gold); color: var(--navy-950); }
+.fm-kids .btn-gold:hover { background: #fff; color: #13703f; }
+@media (max-width: 900px) { .fm-hero .ap-hero-ph img { top: 66px; height: calc(100% - 66px); } .fm-kids { grid-template-columns: 1fr; } .fm-kids-ph { min-height: 78vw; } .fm-page .ih-who .gx-ph { order: -1; } }
+@media (max-width: 700px) { .fm-when ul, .fm-kids dl { grid-template-columns: 1fr; } .fm-kids dl { gap: 1.2rem; } }

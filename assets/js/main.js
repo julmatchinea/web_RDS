@@ -209,7 +209,8 @@
   const groupLink = ([h, t, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a></li>`;
   // Páginas para buscadores (Google): salen a la vista en la línea "Conoce más" del pie. Añade aquí las nuevas.
   const MORE = [
-    ["iglesia-hispana-fort-myers.html", L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")]
+    ["iglesia-hispana-fort-myers.html", L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")],
+    ["iglesia-para-la-familia-fort-myers.html", L("Iglesia para toda la familia", "A church for the whole family")]
   ];
   const here = h => h.split("#")[0] === page;
 
