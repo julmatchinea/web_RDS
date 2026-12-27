@@ -154,7 +154,8 @@
       ["visita.html#mapa", L("Localización", "Location")],
       ["ninos.html", L("Iglesia de Niños", "Children's Church")],
       ["hospitalidad.html", L("Hospitalidad", "Hospitality")],
-      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")]
+      ["visita.html#preguntas", L("Preguntas frecuentes", "FAQ")],
+      ["iglesia-hispana-fort-myers.html", L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")]
     ]},
     { t: L("Nosotros", "About"), h: "nosotros.html", items: [
       ["nosotros.html", L("Quiénes somos", "Who we are")],
@@ -297,10 +298,12 @@
             </div>
           </div>
           <div class="footer-bottom">
+            <address class="f-addr">
+              <b>${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")}</b>
+              <a href="${maps}" target="_blank" rel="noopener">${D.church.address}<br>${D.church.city}</a>
+              <a href="${D.church.phoneHref}">${D.church.phone}</a>
+            </address>
             <a class="btn btn-light" href="contacto.html">${L("Contáctanos", "Contact us")}</a>
-            <a href="${D.church.phoneHref}">${D.church.phone}</a>
-            <a href="${maps}" target="_blank" rel="noopener">${D.church.address}, ${D.church.city}</a>
-            <a href="iglesia-hispana-fort-myers.html">${L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")}</a>
             <span class="copy">© ${new Date().getFullYear()} ${L("Iglesia Rosa de Sarón", "Rosa de Sarón Church")} · ${tx(D.church, "affiliation")}</span>
           </div>
         </div>
