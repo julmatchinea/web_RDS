@@ -43,7 +43,7 @@ window.RDS = {
       title: "Mi servicio, Su Gloria", title_en: "My Service, His Glory",
       verse: "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.", verse_en: "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.", ref: "Colosenses 3:23", ref_en: "Colossians 3:23",
       note: "¡Sigamos adelante juntos en este nuevo año!", note_en: "Let’s keep moving forward together this new year!",
-      flyer: "assets/img/eventos-enero-2027.jpg"
+      flyer: "assets/img/enero-2027-mi-servicio.jpg"
     }
   ],
 
