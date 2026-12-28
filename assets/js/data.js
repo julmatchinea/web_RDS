@@ -36,7 +36,7 @@ window.RDS = {
       verse_en: "Rejoice in the Lord always! Again I will say, rejoice!",
       ref: "Filipenses 4:4",
       ref_en: "Philippians 4:4",
-      flyer: "assets/img/eventos-diciembre-2026.jpg"
+      flyer: "assets/img/diciembre-2026-fin-de-ano.jpg"
     },
     {
       year: 2027, month: 0,
@@ -520,6 +520,8 @@ window.RDS = {
       desc: "Preparación de los juguetes para la entrega.", desc_en: "Getting the toys ready for the giveaway." },
     { date: "2026-12-19", time: "", title: "CAS Toy Drive · Entrega de juguetes", title_en: "CAS Toy Drive · Toy Giveaway", tag: "Alcance comunitario", tag_en: "Community outreach", place: "RDS Fort Myers", img: "assets/img/fotos/f11.jpg",
       desc: "Entrega de juguetes a las familias de la comunidad.", desc_en: "Giving toys to families in our community." },
+    { date: "2026-12-31", time: "21:30", title: "Servicio Especial de Fin de Año", title_en: "New Year’s Eve Special Service", cat: "iglesia", place: "RDS Fort Myers", img: "assets/img/fotos/f18.jpg",
+      desc: "Despedimos el año juntos, en la casa de Dios.", desc_en: "We close the year together in the house of God." },
     /* Enero 2027 */
     { date: "2027-01-09", time: "", title: "Retiro de Líderes y Pastores de Jóvenes", title_en: "Youth Leaders & Pastors Retreat", cat: "seccion", min: ["jovenes"], place: "Lugar por confirmar", place_en: "Location TBA", img: "assets/img/jovenes/foto-03.jpg" },
     { date: "2027-01-11", end: "2027-01-31", time: "", title: "Ayuno Congregacional", title_en: "Congregational Fast", cat: "iglesia", place: "Toda la iglesia", place_en: "The whole church", img: "assets/img/adoracion/culto-07.jpg", desc: "Comenzamos el año buscando juntos el rostro de Dios.", desc_en: "We begin the year seeking the face of God together." },
