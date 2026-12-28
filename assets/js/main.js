@@ -210,7 +210,9 @@
   // Páginas para buscadores (Google): salen a la vista en la línea "Conoce más" del pie. Añade aquí las nuevas.
   const MORE = [
     ["iglesia-hispana-fort-myers.html", L("Iglesia hispana en Fort Myers", "Hispanic church in Fort Myers")],
-    ["iglesia-para-la-familia-fort-myers.html", L("Iglesia para toda la familia", "A church for the whole family")]
+    ["iglesia-para-la-familia-fort-myers.html", L("Iglesia para toda la familia", "A church for the whole family")],
+    ["iglesia-asambleas-de-dios-fort-myers.html", L("¿Qué es una iglesia Asambleas de Dios?", "What is an Assemblies of God church?")],
+    ["oracion-y-ayuda-fort-myers.html", L("¿Pasas por un momento difícil?", "Going through a hard time?")]
   ];
   const here = h => h.split("#")[0] === page;
 

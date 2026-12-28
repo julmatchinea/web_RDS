@@ -4413,3 +4413,23 @@ html.in-app { --header-h: 52px; }
 .fm-kids .btn-gold:hover { background: #fff; color: #13703f; }
 @media (max-width: 900px) { .fm-hero .ap-hero-ph img { top: 66px; height: calc(100% - 66px); } .fm-kids { grid-template-columns: 1fr; } .fm-kids-ph { min-height: 78vw; } .fm-page .ih-who .gx-ph { order: -1; } }
 @media (max-width: 700px) { .fm-when ul, .fm-kids dl { grid-template-columns: 1fr; } .fm-kids dl { gap: 1.2rem; } }
+
+/* ---------- Páginas para buscadores: Asambleas de Dios, y oración y ayuda ---------- */
+.ag-page { --ap: #1f45b5; --gx: #1f45b5; }
+.ay-page { --ap: #5b2a86; --gx: #5b2a86; }
+.ag-page .fm-hero .btn-gold:hover, .ay-page .fm-hero .btn-gold:hover { color: var(--ap); }
+.ag-truths h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.045em; margin: 0 0 .6rem; }
+.ag-truths dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0 0; }
+.ag-truths dl div { padding: clamp(1.6rem, 3.5vw, 2.8rem); color: #fff; background: #1f45b5; border-radius: 14px; transition: transform .3s var(--ease); }
+.ag-truths dl div:nth-child(2) { background: #13703f; }
+.ag-truths dl div:nth-child(3) { background: #b3261e; }
+.ag-truths dl div:nth-child(4) { background: #5b2a86; }
+.ag-truths dl div:hover { transform: translateY(-4px); }
+.ag-truths dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -.035em; margin-bottom: .6rem; }
+.ag-truths dd { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+.ag-page .ih-who { background: var(--sky-50); }
+.ag-page .ih-faq { background: #fff; }
+.ay-page .ay-call { background: #260e3e; }
+.dsc-level-body .dsc-teach { margin-top: 1rem; color: var(--ink); }
+@media (max-width: 700px) { .ag-truths dl { grid-template-columns: 1fr; } }
+.ay-page .gx-list b { font-size: clamp(1.5rem, 2.7vw, 2.1rem); }
