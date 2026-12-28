@@ -613,11 +613,12 @@ window.RDS = {
      - preview: el segundo donde empieza el fragmento sin sonido que se ve en movimiento
        (por ejemplo 1500 = minuto 25:00). Se repiten unos 45 segundos desde ahí.
      Si el video está en la lista de abajo, toma de ahí el título y la duración. */
-  homeVideo: { id: "jYeVD0Y9qgE", preview: 1500 },
+  homeVideo: { id: "GpTT6NRlFi4", preview: 1500 },
 
   /* Mensajes recientes (YouTube) — el primero aparece destacado.
      Las prédicas son en español: los títulos se muestran igual en las dos versiones. */
   messages: [
+    { id: "GpTT6NRlFi4", title: "Dios Hace Cosa Nueva | Isaias 43:18-19", speaker: "Iglesia RDS", dur: "", tags: ["Servicios"] },
     { id: "jYeVD0Y9qgE", title: "El Verdadero Gozo Está en Cristo | Lucas 2:17-20", speaker: "Iglesia RDS", dur: "", tags: ["Servicios"] },
     { id: "301niCXH9Mo", title: "Un Gozo Que Nadie Te puede Quitar", speaker: "Pastor Fernando Costas", dur: "", tags: ["Servicios"] },
     { id: "noYnUW1sTA0", title: "¡Las siete trompetas del juicio! ¿Qué sucederá cuando suenen?", speaker: "Pastor Julio Chinea", dur: "1:35:21", tags: ["Servicios"] },
