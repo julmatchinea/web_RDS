@@ -118,6 +118,14 @@
         if (start > now && (!next || start < next.start)) next = { s, start };
       }
     });
+    // Los eventos con hora y duración ("dur") también cuentan en "Próximo servicio"
+    D.events.filter(e => e.dur && e.time && !e.closed).forEach(e => {
+      const start = dayOf(e.date), [h, m] = e.time.split(":").map(Number);
+      start.setHours(h, m);
+      const end = new Date(start.getTime() + e.dur * 60000), s = { ...e, name: e.title, name_en: e.title_en };
+      if (now >= start && now < end) liveNow = { s, start, end };
+      if (start > now && (!next || start < next.start)) next = { s, start };
+    });
     return { now, liveNow, next };
   }
 
@@ -1170,7 +1178,7 @@
     if (e.time && (!e.last || +e.last === +e.date)) {
       const [h, mi] = e.time.split(":").map(Number);
       const s = new Date(e.date); s.setHours(h, mi);
-      const en = new Date(s.getTime() + 90 * 60000);
+      const en = new Date(s.getTime() + (e.raw && e.raw.dur || 90) * 60000);
       when = [`DTSTART;TZID=${TZ}:${f(s)}`, `DTEND;TZID=${TZ}:${f(en)}`];
     } else {
       const next = new Date(e.last || e.date); next.setDate(next.getDate() + 1);
@@ -1386,7 +1394,7 @@
         const evs = D.events.filter(e => { const [y, m] = e.date.split("-").map(Number); return y === t.year && m - 1 === t.month; });
         list.innerHTML = evs.map(e => {
           const d = new Date(...e.date.split("-").map((n, i) => i === 1 ? n - 1 : +n));
-          return `<li><span class="d${e.end ? " is-range" : ""}">${evDays(evOf(e))}</span><span><b>${tx(e, "title")}</b><small>${e.tag ? tx(e, "tag") + " · " : ""}${cap(DAYS[d.getDay()])}</small></span></li>`;
+          return `<li><span class="d${e.end ? " is-range" : ""}">${evDays(evOf(e))}</span><span><b>${tx(e, "title")}</b><small>${e.tag ? tx(e, "tag") + " · " : ""}${cap(DAYS[d.getDay()])}${e.time ? " · " + fmtTime(e.time) : ""}</small></span></li>`;
         }).join("");
       }
     });

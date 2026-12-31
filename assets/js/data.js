@@ -503,6 +503,7 @@ window.RDS = {
 
   /* Eventos especiales: agrega aquí. date: "AAAA-MM-DD" · time: "HH:MM" (déjalo "" si la hora no está confirmada)
      - end: último día, si dura varios días.
+     - dur: minutos que dura. Con time y dur, el evento sale en "Próximo servicio" (como los servicios de cada semana).
      - cat: color y filtro del calendario: iglesia, unido, comunidad, damas, caballeros, jovenes, ninos, matrimonios, capacitacion, protemplo, seccion.
      - min: páginas donde también sale la fecha: ["damas"], ["caballeros"], ["jovenes"], ["ninos"], ["matrimonios"], ["misiones"], ["adoracion"], ["discipulado"], ["evangelismo"], ["servicio"].
      - instead: true = ocupa el lugar del servicio normal de ese día. closed: true = ese día no hay servicio. tentative: true = "Fecha tentativa".
@@ -520,7 +521,7 @@ window.RDS = {
       desc: "Preparación de los juguetes para la entrega.", desc_en: "Getting the toys ready for the giveaway." },
     { date: "2026-12-19", time: "", title: "CAS Toy Drive · Entrega de juguetes", title_en: "CAS Toy Drive · Toy Giveaway", tag: "Alcance comunitario", tag_en: "Community outreach", place: "RDS Fort Myers", img: "assets/img/fotos/f11.jpg",
       desc: "Entrega de juguetes a las familias de la comunidad.", desc_en: "Giving toys to families in our community." },
-    { date: "2026-12-31", time: "21:30", title: "Servicio Especial de Fin de Año", title_en: "New Year’s Eve Special Service", cat: "iglesia", place: "RDS Fort Myers", img: "assets/img/fotos/f18.jpg",
+    { date: "2026-12-31", time: "21:30", dur: 180, title: "Servicio Especial de Fin de Año", title_en: "New Year’s Eve Special Service", cat: "iglesia", place: "RDS Fort Myers", img: "assets/img/fotos/f18.jpg",
       desc: "Despedimos el año juntos, en la casa de Dios.", desc_en: "We close the year together in the house of God." },
     /* Enero 2027 */
     { date: "2027-01-09", time: "", title: "Retiro de Líderes y Pastores de Jóvenes", title_en: "Youth Leaders & Pastors Retreat", cat: "seccion", min: ["jovenes"], place: "Lugar por confirmar", place_en: "Location TBA", img: "assets/img/jovenes/foto-03.jpg" },
