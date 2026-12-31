@@ -3,6 +3,7 @@
    Los campos que terminan en _en son la versión en inglés (carpeta /en/).
    Si un campo no tiene _en, la página en inglés usa el texto en español.
    ========================================================= */
+/* Si cambias services o events, corre después: python .github/scripts/eventos.py (los lee la App Faro Pastoral). */
 window.RDS = {
   church: {
     name: "Iglesia Rosa de Sarón",
