@@ -44,7 +44,7 @@ window.RDS = {
       title: "Mi servicio, Su Gloria", title_en: "My Service, His Glory",
       verse: "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.", verse_en: "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.", ref: "Colosenses 3:23", ref_en: "Colossians 3:23",
       note: "¡Sigamos adelante juntos en este nuevo año!", note_en: "Let’s keep moving forward together this new year!",
-      flyer: "assets/img/enero-2027-mi-servicio.jpg"
+      flyer: "assets/img/enero-2027-retiro-23.jpg"
     }
   ],
 
@@ -488,7 +488,7 @@ window.RDS = {
   /* Portada de Eventos: cada foto va con la fecha de un evento de la lista de abajo (events).
      El calendario transparente pasa a ese mes y marca el día. Las fechas que pasan se quitan solas. */
   eventsHero: [
-    { date: "2027-01-29", img: "assets/img/damas/servicio-03.jpg" },
+    { date: "2027-01-23", img: "assets/img/damas/servicio-03.jpg" },
     { date: "2027-01-31", img: "assets/img/comunidad/turkey-02.jpg" },
     { date: "2027-02-12", img: "assets/img/matrimonios/grupo.jpg" },
     { date: "2027-03-19", img: "assets/img/adoracion/culto-06.jpg" },
@@ -527,7 +527,7 @@ window.RDS = {
     /* Enero 2027 */
     { date: "2027-01-09", time: "", title: "Retiro de Líderes y Pastores de Jóvenes", title_en: "Youth Leaders & Pastors Retreat", cat: "seccion", min: ["jovenes"], place: "Lugar por confirmar", place_en: "Location TBA", img: "assets/img/jovenes/foto-03.jpg" },
     { date: "2027-01-11", end: "2027-01-31", time: "", title: "Ayuno Congregacional", title_en: "Congregational Fast", cat: "iglesia", place: "Toda la iglesia", place_en: "The whole church", img: "assets/img/adoracion/culto-07.jpg", desc: "Comenzamos el año buscando juntos el rostro de Dios.", desc_en: "We begin the year seeking the face of God together." },
-    { date: "2027-01-29", end: "2027-01-30", time: "", title: "Retiro de Damas", title_en: "Women’s Retreat", cat: "seccion", min: ["damas"], place: "Lugar por confirmar", place_en: "Location TBA", img: "assets/img/damas/servicio-03.jpg" },
+    { date: "2027-01-23", time: "09:00", title: "Retiro de Damas", title_en: "Women’s Retreat", cat: "seccion", min: ["damas"], place: "Iglesia MITDA · 2439 McGregor Blvd, Fort Myers, FL 33901", img: "assets/img/damas/servicio-03.jpg" },
     { date: "2027-01-31", time: "", title: "Alcance de Salud a la Comunidad", title_en: "Community Health Outreach", cat: "comunidad", min: ["evangelismo"], place: "RDS Fort Myers", img: "assets/img/comunidad/turkey-02.jpg", desc: "Servimos a nuestra comunidad con amor.", desc_en: "We serve our community with love." },
     /* Febrero 2027 */
     { date: "2027-02-06", time: "", title: "Junta de Obreros", title_en: "Workers’ Meeting", cat: "seccion", place: "Lugar por confirmar", place_en: "Location TBA", img: "assets/img/nosotros/portada-03.jpg", desc: "Reunión seccional para ministros y obreros.", desc_en: "Sectional meeting for ministers and workers." },
